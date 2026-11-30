@@ -27,3 +27,15 @@ assert parsed['withdrawn']==1
 assert [a['b'] for a in rows]==['1','2'], rows
 assert all(set(a)=={'project','sector','b','p','f','n','a','r','id'} for a in rows)
 print('Project exporter formats and withdrawn filtering passed')
+
+# The published Алтай file has one sector-4 apartment. A rerun that sees
+# every sector-4 card withdrawn must accept 1 -> 0. A blank sector must not.
+assert module.export_is_suspicious([{'sector':4}],0,{3,4}) is False
+assert module.export_is_suspicious([{'sector':4}],0,{3}) is True
+assert module.export_is_suspicious([{'sector':4}],0,set()) is True
+assert module.export_is_suspicious([],0,{1}) is False
+assert module.export_is_suspicious([],0,set()) is True
+assert module.export_is_suspicious([{'sector':None}]*10,4,set()) is True
+assert module.export_is_suspicious([{'sector':None}]*10,5,set()) is False
+assert module.export_is_suspicious([{'sector':None},{'sector':None}],0,{None}) is False
+print('Verified withdrawal of the last apartment is not a suspicious export')
