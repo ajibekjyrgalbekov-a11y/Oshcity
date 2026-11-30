@@ -28,19 +28,38 @@ SCRAPE = r"""async ({project, seed, sector}) => {
   return {rows:[...rows.values()],matched,withdrawn};
 }"""
 
-def export_is_suspicious(before_rows, after, proven_sectors):
-    """Reject a blank page or a drop of more than half.
+def _drop_is_explained(before_rows, sector_stats):
+    """A short list is real when each stocked sector still returned its cards and withdrawal marks cover the ones that left."""
+    counts={}
+    for row in before_rows:
+        sector=row.get('sector')
+        counts[sector]=counts.get(sector, 0)+1
+    for sector, count in counts.items():
+        stat=sector_stats.get(sector) or {}
+        kept=stat.get('retained', 0)
+        if stat.get('matched', 0)<count or stat.get('withdrawn', 0)<count-kept:
+            return False
+    return bool(counts)
+
+
+def export_is_suspicious(before_rows, after, proven_sectors, sector_stats=None):
+    """Reject a blank page or an unexplained drop of more than half.
 
     Zero is a real result when every sector that still had a free apartment
-    came back with cards and every one of those cards was withdrawn, sold,
-    or booked. Going from the last unit to zero is then expected, not a
-    failed scrape.
+    came back with cards and every card was withdrawn, sold, or booked.
+    A smaller remainder is real on the same evidence: the sector returned at
+    least as many cards as it had published, and withdrawal marks cover the
+    apartments that disappeared. A short page with no withdrawal marks is
+    still rejected.
     """
     before=len(before_rows)
     proven=set(proven_sectors)
+    stats=sector_stats or {}
     if after==0 and before and {row.get('sector') for row in before_rows}<=proven:
         return False
     if after==0 and not before and proven:
+        return False
+    if before and after<before*.5 and _drop_is_explained(before_rows, stats):
         return False
     return after==0 or bool(before and after<before*.5)
 
@@ -50,6 +69,7 @@ def export_projects(page, root, updated):
     terms=json.loads((root/'export/project-terms.json').read_text(encoding='utf-8'))
     all_rows=[]
     proven_empty={}
+    sector_stats={}
     for project in terms['projects']:
         sectors=[1,2,3,4] if project=='41' else [None]
         for sector in sectors:
@@ -75,12 +95,15 @@ def export_projects(page, root, updated):
             print(f'::notice::Project {project}, sector {sector}: matched={result["matched"]}, withdrawn={result["withdrawn"]}, retained={len(retained)}',flush=True)
             if result['matched'] and not rows and result['withdrawn']:
                 proven_empty.setdefault(project, set()).add(sector)
+            sector_stats.setdefault(project, {})[sector]={
+                'matched': result['matched'], 'withdrawn': result['withdrawn'], 'retained': len(retained),
+            }
             all_rows.extend(retained)
     output=root/'site/data/projects.json'
     previous=json.loads(output.read_text(encoding='utf-8')) if output.exists() else {}
     for project in terms['projects']:
         before_rows=[a for a in previous.get('apartments',[]) if a.get('project')==project]
         after=sum(a['project']==project for a in all_rows)
-        if export_is_suspicious(before_rows, after, proven_empty.get(project, ())):
+        if export_is_suspicious(before_rows, after, proven_empty.get(project, ()), sector_stats.get(project)):
             raise RuntimeError(f'Suspicious project export {project}: {after}, was {len(before_rows)}; previous data preserved')
     output.write_text(json.dumps(dict(updated=updated,usdRate=terms['usdRate'],projects=terms['projects'],apartments=all_rows),ensure_ascii=False,separators=(',',':')),encoding='utf-8')

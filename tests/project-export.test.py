@@ -38,4 +38,11 @@ assert module.export_is_suspicious([],0,set()) is True
 assert module.export_is_suspicious([{'sector':None}]*10,4,set()) is True
 assert module.export_is_suspicious([{'sector':None}]*10,5,set()) is False
 assert module.export_is_suspicious([{'sector':None},{'sector':None}],0,{None}) is False
+# Алтай Плюс: 8 cards came back, 7 withdrawn, 1 kept. 5 -> 1 is explained.
+# A one-card page with no withdrawal mark is not.
+explained={None:{'matched':8,'withdrawn':7,'retained':1}}
+assert module.export_is_suspicious([{'sector':None}]*5,1,set(),explained) is False
+assert module.export_is_suspicious([{'sector':None}]*5,1,set(),{None:{'matched':1,'withdrawn':0,'retained':1}}) is True
+# Withdrawals in another sector do not excuse a blank page for the stocked sector.
+assert module.export_is_suspicious([{'sector':4}]*4,1,set(),{3:{'matched':100,'withdrawn':100,'retained':1}}) is True
 print('Verified withdrawal of the last apartment is not a suspicious export')
