@@ -1,4 +1,4 @@
-"""Перепродажа из листа «Кут Инвест» той же Google-таблицы, что кабинет администратора.
+"""Перепродажа из листа «Кут Инвест» отдельной таблицы Кут Инвест.
 
 Список на сайте заменяется тем, что в листе: строка есть — квартира на сайте,
 строки нет — квартиры нет, строка вернулась — квартира возвращается.
@@ -9,8 +9,8 @@ import csv, io, json, os, re, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-# Та же книга, что google/admin/Admin.gs (кабинет читает её по этому id).
-DEFAULT_SHEET_ID = "1B8ToCHkLitTFpdmGH0Pl67EL7oxfZg7rnG9RLb6j1HI"
+# Книга перепродажи. Кабинет администратора читает другую таблицу и здесь не используется.
+DEFAULT_SHEET_ID = "1-9CoZC4Nk3Msxyr0uBQDEXCWI8XxHGp_h2n_9R9WjPs"
 DEFAULT_TAB = "Кут Инвест"
 BISHKEK = timezone(timedelta(hours=6))
 

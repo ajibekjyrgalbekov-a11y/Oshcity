@@ -56,4 +56,6 @@ with tempfile.TemporaryDirectory() as tmp:
     assert saved["usdRate"] == 88
     assert {a["listNo"] for a in saved["apartments"]} == {"007", "12", "3"}
     assert any(a["project"] == "Алтай" and a["curator"] == "Айгуль" for a in saved["apartments"])
+assert "1-9CoZC4Nk3Msxyr0uBQDEXCWI8XxHGp_h2n_9R9WjPs" in sheet.sheet_url()
+assert "1B8ToCHkLitTFpdmGH0Pl67EL7oxfZg7rnG9RLb6j1HI" not in sheet.sheet_url()
 print("Resale sheet import keeps the written № and leaves the file alone when the sheet cannot be read")
