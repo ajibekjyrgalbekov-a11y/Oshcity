@@ -12,7 +12,6 @@
 ФИО покупателей и кураторов не выгружаются.
 """
 import json, os, re, sys, glob, datetime
-from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROFILE = os.path.join(ROOT, "export", "profile")
@@ -27,20 +26,28 @@ SCRAPE_JS = r"""
 async (blocks) => {
   const mine = new Set(blocks);
   const res = {};
+  let matched = 0, form = false;
   for (const st of [1, 3]) for (let r = 1; r <= 6; r++) {
     const url = `/object/49/6013?fname=&fstatus=${st}&fcurator=0&fetaj=0&froom=${r}&blokradio=1`;
-    const html = await (await fetch(url)).text();
+    let response;
+    try { response = await fetch(url); }
+    catch (e) { return {ok:false, error:'fetch', rows:[], matched, form, login:false}; }
+    if (!response.ok) return {ok:false, status:response.status, rows:[], matched, form, login:false};
+    const html = await response.text();
     const doc = new DOMParser().parseFromString(html, 'text/html');
+    if (doc.querySelector('input[name="password"]')) return {ok:false, login:true, rows:[], matched, form};
+    if (doc.querySelector('input[name="fname"], select[name="fstatus"], input[name="froom"]')) form = true;
     for (const raw of doc.body.textContent.split('\n')) {
       const l = raw.trim().replace(/\s+/g, ' ');
       const m = l.match(/^(\S+)-б, (\d+)-под, (-?\d+)-этаж, (\d+)-кв, \(\s*([\d.]+) м2\)$/);
       if (!m) continue;
+      matched++;
       const b = m[1].replace('\\', '/');
       if (!mine.has(b)) continue;
       res[[b, m[2], m[3], m[4]].join('|')] = { b, p: +m[2], f: +m[3], n: +m[4], a: +m[5], r, s: st === 1 ? 'free' : 'booked' };
     }
   }
-  return Object.values(res);
+  return {ok:true, rows:Object.values(res), matched, form, login:false};
 }
 """
 
@@ -143,11 +150,11 @@ SHARE_TMPL = """<!doctype html><html lang="ky"><head><meta charset="utf-8">
 ROOMS_KG = {1: "1 бөлмөлүү", 2: "2 бөлмөлүү", 3: "3 бөлмөлүү", 4: "4 бөлмөлүү"}
 
 
-def write_share_pages(free_rows):
+def write_share_pages(free_rows, kv_dir=None):
     """site/kv/<id>.html — у каждой свободной квартиры своя ссылка с превью для WhatsApp/Telegram."""
     cfg = site_config()
     base = cfg["site"].rstrip("/") + "/"
-    kv = os.path.join(SITE_DATA, "..", "kv")
+    kv = kv_dir or os.path.join(SITE_DATA, "..", "kv")
     os.makedirs(kv, exist_ok=True)
     keep = set()
     for a in free_rows:
@@ -177,9 +184,10 @@ def write_share_pages(free_rows):
             os.remove(os.path.join(kv, fn))
 
 
-def write_site_data(rows, updated):
+def write_site_data(rows, updated, site_data=None):
     """Публичные файлы сайта: по одному файлу на блок, только свободные квартиры."""
-    blocks_dir = os.path.join(SITE_DATA, "blocks")
+    site_data = site_data or SITE_DATA
+    blocks_dir = os.path.join(site_data, "blocks")
     os.makedirs(blocks_dir, exist_ok=True)
     by_block = {}
     for a in rows:
@@ -194,15 +202,21 @@ def write_site_data(rows, updated):
     for fn in os.listdir(blocks_dir):                     # блоки, где всё продано
         if fn.endswith(".json") and fn not in wanted:
             os.remove(os.path.join(blocks_dir, fn))
-    with open(os.path.join(SITE_DATA, "index.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(site_data, "index.json"), "w", encoding="utf-8") as f:
         order = sorted(by_block, key=lambda b: (int(re.match(r"\d+", b).group()), b))
         json.dump({"updated": updated, "blocks": {b: len(by_block[b]) for b in order}},
                   f, ensure_ascii=False, separators=(",", ":"))
-    write_share_pages([a for a in rows if a["s"] == "free"])
+    kv_dir = os.path.normpath(os.path.join(site_data, "..", "kv"))
+    write_share_pages([a for a in rows if a["s"] == "free"], kv_dir)
+
+
+def _playwright():
+    from playwright.sync_api import sync_playwright
+    return sync_playwright()
 
 
 def login():
-    with sync_playwright() as p:
+    with _playwright() as p:
         ctx = p.chromium.launch_persistent_context(PROFILE, channel="chrome", headless=False, no_viewport=True)
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         page.goto(BASE + "/login")
@@ -251,7 +265,7 @@ def export(ci=False):
     if ci and not (os.environ.get("BASE_EMAIL") and os.environ.get("BASE_PASSWORD")):
         log("ОШИБКА: не заданы секреты BASE_EMAIL / BASE_PASSWORD в настройках репозитория.")
         return 2
-    with sync_playwright() as p:
+    with _playwright() as p:
         if ci:
             browser = p.chromium.launch(headless=True)
             ctx = browser.new_context()
@@ -267,25 +281,26 @@ def export(ci=False):
             ctx.close()
             log("ОШИБКА: вход в базу истёк." + ("" if ci else " Запустите: python export/export.py --login"))
             return 2
-        rows = page.evaluate(SCRAPE_JS, blocks)
-        from projects import export_projects
+        payload = page.evaluate(SCRAPE_JS, blocks)
+        from projects import export_projects, fetch_failed
         try:
             export_projects(page, ROOT, now_local().strftime("%Y-%m-%d %H:%M"))
         except Exception as exc:
-            print(f"::error::Bishkek export: {type(exc).__name__}: {str(exc)[:1500]}", flush=True)
-            raise
+            # Один сбой записи файла не должен отменять уже собранный список Оша.
+            print(f"::warning::Bishkek export stopped: {type(exc).__name__}: {str(exc)[:1500]}", flush=True)
         ctx.close()
+
+    if fetch_failed(payload):
+        why = "вход не выполнен" if isinstance(payload, dict) and payload.get("login") else "страница без карточек квартир или ошибка запроса"
+        log(f"ПРЕДУПРЕЖДЕНИЕ: Ош сити не обновлён ({why}). Прежний список сохранён.")
+        print(f"::warning::Osh City fetch failed; previous apartments kept", flush=True)
+        return 0
+    rows = payload.get("rows") or []
 
     rows.sort(key=lambda a: (int(re.match(r"\d+", a["b"]).group()), a["b"], a["p"], a["f"], a["n"]))
     free = sum(a["s"] == "free" for a in rows)
 
     prev = previous_rows()
-    prev_free = sum(a["s"] == "free" for a in prev)
-    # защита от сбоя: если база вдруг вернула пусто или потеряла больше половины квартир — не перезаписываем
-    if free == 0 or (prev_free and free < prev_free * 0.5):
-        log(f"ОШИБКА: подозрительный результат ({free} свободных, было {prev_free}). Сайт не обновлён.")
-        return 3
-
     key = lambda a: (a["b"], a["p"], a["f"], a["n"])
     old_free = {key(a) for a in prev if a["s"] == "free"}
     if prev:
