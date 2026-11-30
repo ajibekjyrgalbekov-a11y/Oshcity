@@ -260,11 +260,12 @@ def previous_rows():
     return rows
 
 
-def export(ci=False):
+def export_installments(ci=False):
+    """Обновить Ош и Бишкек из базы. True — запись сделана (или список Оша сознательно оставлен)."""
     blocks = my_blocks()
     if ci and not (os.environ.get("BASE_EMAIL") and os.environ.get("BASE_PASSWORD")):
         log("ОШИБКА: не заданы секреты BASE_EMAIL / BASE_PASSWORD в настройках репозитория.")
-        return 2
+        return False
     with _playwright() as p:
         if ci:
             browser = p.chromium.launch(headless=True)
@@ -272,7 +273,7 @@ def export(ci=False):
             page = ctx.new_page()
             if not ci_login(page):
                 browser.close()
-                return 2
+                return False
         else:
             ctx = p.chromium.launch_persistent_context(PROFILE, channel="chrome", headless=True)
             page = ctx.new_page()
@@ -280,7 +281,7 @@ def export(ci=False):
         if "/login" in page.url:
             ctx.close()
             log("ОШИБКА: вход в базу истёк." + ("" if ci else " Запустите: python export/export.py --login"))
-            return 2
+            return False
         payload = page.evaluate(SCRAPE_JS, blocks)
         from projects import export_projects, fetch_failed
         try:
@@ -294,7 +295,7 @@ def export(ci=False):
         why = "вход не выполнен" if isinstance(payload, dict) and payload.get("login") else "страница без карточек квартир или ошибка запроса"
         log(f"ПРЕДУПРЕЖДЕНИЕ: Ош сити не обновлён ({why}). Прежний список сохранён.")
         print(f"::warning::Osh City fetch failed; previous apartments kept", flush=True)
-        return 0
+        return True
     rows = payload.get("rows") or []
 
     rows.sort(key=lambda a: (int(re.match(r"\d+", a["b"]).group()), a["b"], a["p"], a["f"], a["n"]))
@@ -315,7 +316,21 @@ def export(ci=False):
     os.replace(tmp, OUT)
     write_site_data(rows, data["updated"])
     log(f"OK: свободных {free}, бронь {len(rows) - free}, ушло с продажи {sold}, новых {sum(1 for a in rows if a.get('new'))}")
-    return 0
+    return True
+
+
+def export(ci=False):
+    """Кнопка обновляет и базу, и перепродажу. Сбой одного не отменяет другое."""
+    try:
+        installment_saved = export_installments(ci)
+    except Exception as exc:
+        print(f"::warning::Installment export stopped: {type(exc).__name__}: {str(exc)[:1500]}", flush=True)
+        installment_saved = False
+    from resale_sheet import update_resale
+    resale_saved = update_resale(ROOT)
+    if installment_saved or resale_saved:
+        return 0
+    return 2
 
 
 if __name__ == "__main__":

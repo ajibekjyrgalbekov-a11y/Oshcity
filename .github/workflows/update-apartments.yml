@@ -1,14 +1,9 @@
 name: Обновить квартиры
-# Запуск с телефона: GitHub → Actions → «Обновить квартиры» → Run workflow.
-# Автоматически каждый день в 08:00 по Бишкеку (02:00 UTC).
-# GitHub Actions может запускать задания с задержкой относительно расписания.
+# Только вручную: GitHub → Actions → «Обновить квартиры» → Run workflow.
+# Ни расписание, ни push в main этот список не обновляют.
+# Публикация уже закоммиченных файлов — отдельный workflow «Публикация сайта».
 on:
-  push:
-    branches: [main]
-    paths: ['export/projects.py', 'export/project-terms.json', 'export/export.py']
   workflow_dispatch:
-  schedule:
-    - cron: "0 2 * * *"
 permissions:
   contents: write
   pages: write
