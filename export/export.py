@@ -320,17 +320,13 @@ def export_installments(ci=False):
 
 
 def export(ci=False):
-    """Кнопка обновляет и базу, и перепродажу. Сбой одного не отменяет другое."""
+    """Кнопка обновляет только рассрочку из базы. Перепродажа не читается и не меняется."""
     try:
-        installment_saved = export_installments(ci)
+        saved = export_installments(ci)
     except Exception as exc:
         print(f"::warning::Installment export stopped: {type(exc).__name__}: {str(exc)[:1500]}", flush=True)
-        installment_saved = False
-    from resale_sheet import update_resale
-    resale_saved = update_resale(ROOT)
-    if installment_saved or resale_saved:
-        return 0
-    return 2
+        saved = False
+    return 0 if saved else 2
 
 
 if __name__ == "__main__":
