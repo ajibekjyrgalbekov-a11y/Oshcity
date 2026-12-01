@@ -1046,6 +1046,12 @@ html.big .infra li span, html.big .infra li b { font-size: 18px; } html.big .inf
 .find .pay-modes { margin-top: 6px; }
 .find .chips { margin-top: 6px; }
 .find-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.find-row .field-sort { grid-column: 1 / -1; }
 .find select { width: 100%; }
 .find-count { margin: 0; font-weight: 800; }
-@media (min-width: 900px) { .find { grid-template-columns: 1fr 1fr; align-items: end; } .find-count { grid-column: 1 / -1; } }
+@media (min-width: 900px) {
+  .find { grid-template-columns: 1fr 1fr; align-items: end; }
+  .find-row { grid-column: 1 / -1; grid-template-columns: 1fr 1fr 1fr; }
+  .find-row .field-sort { grid-column: auto; }
+  .find-count { grid-column: 1 / -1; }
+}
