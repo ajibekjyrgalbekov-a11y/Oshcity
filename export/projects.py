@@ -2,14 +2,21 @@
 import json
 from pathlib import Path
 
+# Plain Алтай (object 41) is no longer sold on this site. The id stays excluded
+# even if it is put back into project-terms.json.
+REMOVED_PROJECTS = {'41'}
+
 SCRAPE = r"""async ({project, seed, sector}) => {
   const rows = new Map();
-  let matched=0,withdrawn=0;
+  let matched=0,withdrawn=0,form=false;
   for (let r=1;r<=3;r++) {
-    const response = await fetch(`${seed}?fname=&fstatus=1&fcurator=0&fetaj=0&froom=${r}&blokradio=1${project==='41'&&sector?'&fsectors='+sector:''}`);
-    if (!response.ok) throw Error('Project fetch failed');
+    let response;
+    try { response = await fetch(`${seed}?fname=&fstatus=1&fcurator=0&fetaj=0&froom=${r}&blokradio=1`); }
+    catch (e) { return {ok:false, error:'fetch', rows:[], matched, withdrawn, form, login:false}; }
+    if (!response.ok) return {ok:false, status:response.status, rows:[], matched, withdrawn, form, login:false};
     const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-    if (doc.querySelector('input[name="password"]')) throw Error('Login expired');
+    if (doc.querySelector('input[name="password"]')) return {ok:false, login:true, rows:[], matched, withdrawn, form};
+    if (doc.querySelector('input[name="fname"], select[name="fstatus"], input[name="froom"]')) form = true;
     const text=doc.body.textContent.replace(/\s+/g,' ');
     const matches=[...text.matchAll(/([\d/\\-]+)-б,\s*(\d+)-под,\s*(-?\d+)-этаж,\s*(\d+)-кв,\s*\(?\s*([\d.]+)\s*м(?:2|²)\)?/g)];
     matched+=matches.length;
@@ -25,62 +32,86 @@ SCRAPE = r"""async ({project, seed, sector}) => {
       rows.set(a.id,a);
     }
   }
-  return {rows:[...rows.values()],matched,withdrawn};
+  return {ok:true, rows:[...rows.values()], matched, withdrawn, form, login:false};
 }"""
 
-def export_is_suspicious(before_rows, after, proven_sectors):
-    """Reject a blank page or a drop of more than half.
+def fetch_failed(result):
+    """A read failed when login, HTTP, or a page with no apartment cards came back.
 
-    Zero is a real result when every sector that still had a free apartment
-    came back with cards and every one of those cards was withdrawn, sold,
-    or booked. Going from the last unit to zero is then expected, not a
-    failed scrape.
+    Cards that are present but sold, booked, or withdrawn are a real empty
+    list. A search page that still has its filter form and simply lists no
+    cards is a real empty list too. A blank or garbled body is not.
     """
-    before=len(before_rows)
-    proven=set(proven_sectors)
-    if after==0 and before and {row.get('sector') for row in before_rows}<=proven:
-        return False
-    if after==0 and not before and proven:
-        return False
-    return after==0 or bool(before and after<before*.5)
+    if not isinstance(result, dict) or result.get('ok') is False or result.get('login'):
+        return True
+    if not result.get('matched') and not result.get('form'):
+        return True
+    return False
+
+
+def active_projects(terms):
+    excluded={str(x) for x in terms.get('excludedProjectIds') or []} | REMOVED_PROJECTS
+    return {pid: meta for pid, meta in terms['projects'].items() if str(pid) not in excluded}
+
+
+def keep_or_replace(previous, project, fetched, failed):
+    """The database list replaces the published one, including a drop to zero.
+
+    A failed read keeps that project's previous apartments. Removed projects
+    are never kept.
+    """
+    if str(project) in REMOVED_PROJECTS:
+        return []
+    if failed:
+        return [a for a in previous if a.get('project')==project]
+    return list(fetched)
+
+
+def _read_project(page, project):
+    """Return (free rows, failed, reason). A short or empty free list is not a failure."""
+    url=f'https://dbbase.kutstroy.kg/object/{project}'
+    page.goto(url,wait_until='networkidle',timeout=60000)
+    if '/login' in page.url:
+        return [], True, 'login expired'
+    links=page.locator(f'a[href*="/object/{project}/"]').evaluate_all("els => els.map(e=>({href:e.getAttribute('href'),text:e.textContent.trim()}))")
+    blocks={x['text']:x['href'] for x in links if x['text'].replace('/','').isdigit()}
+    if not blocks:
+        return [], True, 'no residential blocks on the page'
+    seed=next(iter(blocks.values())).split('?')[0]
+    page.goto('https://dbbase.kutstroy.kg'+seed if seed.startswith('/') else seed,wait_until='networkidle',timeout=60000)
+    if '/login' in page.url:
+        return [], True, 'login expired'
+    result=page.evaluate(SCRAPE,dict(project=project,seed=seed,sector=None))
+    if fetch_failed(result):
+        if result.get('login'):
+            reason='login expired'
+        elif result.get('ok') is False:
+            reason=f"HTTP {result.get('status') or result.get('error') or 'error'}"
+        else:
+            reason='no apartment cards in the response'
+        return [], True, reason
+    retained=[a for a in result['rows'] if a['b'] in blocks]
+    print(f'::notice::Project {project}: matched={result["matched"]}, withdrawn={result["withdrawn"]}, retained={len(retained)}',flush=True)
+    return retained, False, ''
 
 
 def export_projects(page, root, updated):
     root=Path(root)
     terms=json.loads((root/'export/project-terms.json').read_text(encoding='utf-8'))
-    all_rows=[]
-    proven_empty={}
-    for project in terms['projects']:
-        sectors=[1,2,3,4] if project=='41' else [None]
-        for sector in sectors:
-            url=f'https://dbbase.kutstroy.kg/object/{project}'
-            if sector:
-                url+='?kvartal=1'
-            page.goto(url,wait_until='networkidle',timeout=60000)
-            if '/login' in page.url:
-                raise RuntimeError('Project login expired')
-            links=page.locator(f'a[href*="/object/{project}/"]').evaluate_all("els => els.map(e=>({href:e.getAttribute('href'),text:e.textContent.trim()}))")
-            blocks={x['text']:x['href'] for x in links if x['text'].replace('/','').isdigit()}
-            if not blocks:
-                raise RuntimeError(f'No residential blocks for project {project}, sector {sector}')
-            # Search each sector from its block page. Restrict results to its visible blocks.
-            seed=next(iter(blocks.values())).split('?')[0]
-            page.goto('https://dbbase.kutstroy.kg'+seed if seed.startswith('/') else seed,wait_until='networkidle',timeout=60000)
-            if project=='41' and sector==1:
-                unfiltered=page.evaluate(SCRAPE,dict(project=project,seed=seed,sector=None))
-                print(f'::notice::Altai all sectors: matched={unfiltered["matched"]}, withdrawn={unfiltered["withdrawn"]}, without_mark={len(unfiltered["rows"])}',flush=True)
-            result=page.evaluate(SCRAPE,dict(project=project,seed=seed,sector=sector))
-            rows=result['rows']
-            retained=rows if project=='41' else [a for a in rows if a['b'] in blocks]
-            print(f'::notice::Project {project}, sector {sector}: matched={result["matched"]}, withdrawn={result["withdrawn"]}, retained={len(retained)}',flush=True)
-            if result['matched'] and not rows and result['withdrawn']:
-                proven_empty.setdefault(project, set()).add(sector)
-            all_rows.extend(retained)
+    active=active_projects(terms)
     output=root/'site/data/projects.json'
     previous=json.loads(output.read_text(encoding='utf-8')) if output.exists() else {}
-    for project in terms['projects']:
-        before_rows=[a for a in previous.get('apartments',[]) if a.get('project')==project]
-        after=sum(a['project']==project for a in all_rows)
-        if export_is_suspicious(before_rows, after, proven_empty.get(project, ())):
-            raise RuntimeError(f'Suspicious project export {project}: {after}, was {len(before_rows)}; previous data preserved')
-    output.write_text(json.dumps(dict(updated=updated,usdRate=terms['usdRate'],projects=terms['projects'],apartments=all_rows),ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    previous_rows=[a for a in previous.get('apartments',[]) if str(a.get('project')) in active]
+    all_rows=[]
+    for project, meta in active.items():
+        try:
+            fetched, failed, reason=_read_project(page, project)
+        except Exception as exc:
+            fetched, failed, reason=[], True, f'{type(exc).__name__}: {exc}'
+        if failed:
+            kept=keep_or_replace(previous_rows, project, fetched, True)
+            print(f'::warning::Project {project} ({meta.get("name")}): {reason}; kept {len(kept)} previous apartments',flush=True)
+            all_rows.extend(kept)
+        else:
+            all_rows.extend(keep_or_replace(previous_rows, project, fetched, False))
+    output.write_text(json.dumps(dict(updated=updated,usdRate=terms['usdRate'],projects=active,apartments=all_rows),ensure_ascii=False,separators=(',',':')),encoding='utf-8')

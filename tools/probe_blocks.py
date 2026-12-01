@@ -16,7 +16,8 @@ with sync_playwright() as p:
     if not E.ci_login(page):
         sys.exit(2)
     page.goto(E.OBJECT_PAGE, wait_until="domcontentloaded", timeout=60000)
-    rows = page.evaluate(JS, [])
+    payload = page.evaluate(JS, [])
+    rows = payload.get("rows") if isinstance(payload, dict) else payload
     browser.close()
 
 by = collections.defaultdict(list)
