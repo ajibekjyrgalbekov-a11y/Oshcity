@@ -908,7 +908,8 @@
   function bindFind() {
     const sec = $("#find");
     if (!sec) return;
-    const f = { pay: "inst", rooms: 0, budget: Infinity, hand: "", sort: "price" };
+    const f = { pay: "inst", rooms: 0, budget: Infinity, hand: "", area: "", sort: "price" };
+    const FA = window.FindArea;
     let all = null, list = [], shown = 0;
     const hands = [["", "Любой"]].concat(
       Object.entries(CFG.terms || {}).sort((x, y) => x[1].handover.match(/\d{4}/)[0] - y[1].handover.match(/\d{4}/)[0])
@@ -925,21 +926,32 @@
     const cashQ = (a) => a.qCash || (a.qCash = Calc.quote(a, CFG, { cash: true }));
     const view = (a) => (f.pay === "cash" && !a.q.cash ? Object.assign({}, a, { q: cashQ(a) }) : a);
     const priceKey = (a) => (f.pay === "cash" ? usdOf(cashQ(a)) : a.q.monthly);
+    const matches = (a) => {
+      const blk = CFG.blocks[a.b];
+      if (f.pay === "cash" ? !blk.terms : !a.q.canInstall) return false;  // наличные — в новых лотах; рассрочка — где она есть
+      if (f.rooms && (f.rooms === 4 ? a.r < 4 : a.r !== f.rooms)) return false;
+      if (f.hand && (f.hand === "base" ? blk.terms : blk.terms !== f.hand)) return false;
+      if (f.budget !== Infinity && (f.pay === "cash" ? usdOf(cashQ(a)) : a.q.monthly) > f.budget) return false;
+      return true;
+    };
+    const fillAreas = (pool) => {
+      const choices = FA.areaChoices(pool.map((a) => a.a));
+      f.area = FA.keepArea(f.area, choices);
+      const sel = $("#fdArea");
+      sel.innerHTML = `<option value="">Все площади</option>` + choices.map(([key, n]) => `<option value="${key}">${FA.areaLabel(key)} · ${n}</option>`).join("");
+      sel.value = f.area;
+    };
     const apply = () => {
       if (!all) return;
-      list = all.filter((a) => {
-        const blk = CFG.blocks[a.b];
-        if (f.pay === "cash" ? !blk.terms : !a.q.canInstall) return false;  // наличные — в новых лотах; рассрочка — где она есть
-        if (f.rooms && (f.rooms === 4 ? a.r < 4 : a.r !== f.rooms)) return false;
-        if (f.hand && (f.hand === "base" ? blk.terms : blk.terms !== f.hand)) return false;
-        if (f.budget !== Infinity && (f.pay === "cash" ? usdOf(cashQ(a)) : a.q.monthly) > f.budget) return false;
-        return true;
-      });
+      const pool = all.filter(matches);
+      fillAreas(pool);
+      list = f.area ? pool.filter((a) => FA.areaTenths(a.a) === +f.area) : pool;
       const sorts = { price: (x, y) => priceKey(x) - priceKey(y), area: (x, y) => y.a - x.a || priceKey(x) - priceKey(y), floor: (x, y) => y.f - x.f || priceKey(x) - priceKey(y), floorAsc: (x, y) => x.f - y.f || priceKey(x) - priceKey(y) };
       list.sort(sorts[f.sort]);
       shown = 0;
       $("#fdCount").textContent = list.length ? `Найдено ${list.length} ${plural(list.length, "квартира", "квартиры", "квартир")} в ${new Set(list.map((a) => a.b)).size} блоках`
-        : "Под такие условия квартир нет — увеличьте бюджет или выберите другой срок сдачи.";
+        : (f.area ? "Под такую площадь квартир нет — выберите «Все площади» или другой срок сдачи."
+          : "Под такие условия квартир нет — увеличьте бюджет или выберите другой срок сдачи.");
       $("#fdCards").innerHTML = "";
       more();
     };
@@ -982,6 +994,7 @@
     });
     budget.addEventListener("change", () => track("find_budget", { budget: f.pay + ":" + budget.value }));
     $("#fdHand").addEventListener("change", (e) => { f.hand = e.target.value; apply(); });
+    $("#fdArea").addEventListener("change", (e) => { f.area = e.target.value; apply(); });
     $("#fdSort").addEventListener("change", (e) => { f.sort = e.target.value; apply(); });
     $("#fdMore").addEventListener("click", more);
     $("#fdCards").addEventListener("click", (e) => {
