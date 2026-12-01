@@ -33,7 +33,8 @@
     const unit = state.byBlockUnit[a.b]?.[`${a.n}/${area}/${a.r}`];
     const e = unit && (!unit.maxFloor || a.f <= unit.maxFloor) ? unit : state.byBlock[a.b]?.[area];
     const plan = e && state.plans.get(e.plan);
-    const tolerance = e === unit && e?.typical && [1, 2, 3].includes(a.r) ? 200 : 0;
+    // tol — допуск в м², записанный в самой записи (чертежи из PDF по номеру квартиры, tools/pdf_units)
+    const tolerance = e === unit && e?.typical ? (e.tol != null ? Math.round(e.tol * 100) : [1, 2, 3].includes(a.r) ? 200 : 0) : 0;
     return plan && !e.approx && plan.rooms === a.r && Math.abs(Math.round(plan.area * 100) - Math.round(a.a * 100)) <= tolerance ? e : null;
   }
   function layoutFor(a) {
