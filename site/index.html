@@ -58,8 +58,9 @@
         <label class="field"><span id="fdBudgetL">В месяц до: <b id="fdBudgetOut">любой суммы</b></span>
           <input type="range" id="fdBudget" min="25000" max="200000" step="5000" value="200000"></label>
         <div class="find-row">
-          <label class="field"><span>Срок сдачи</span><select id="fdHand"></select></label>
+          <label class="field field-hand"><span>Срок сдачи</span><select id="fdHand"></select></label>
           <label class="field"><span>Площадь</span><select id="fdArea" aria-label="Площадь"><option value="">Все площади</option></select></label>
+          <label class="field"><span>Блок</span><select id="fdBlock" aria-label="Блок"><option value="">Все блоки</option></select></label>
           <label class="field field-sort"><span>Сортировка</span><select id="fdSort">
             <option value="price">Сначала дешевле</option><option value="area">Больше площадь</option><option value="floorAsc">Сначала нижние этажи</option><option value="floor">Выше этаж</option></select></label>
         </div>
@@ -272,7 +273,7 @@
 <script src="js/calc.js?v=20261111135350" defer></script>
 <script src="js/visitor.js?v=20261111135350" defer></script>
 <script src="js/view3d.js?v=20261111135350" defer></script>
-<script src="js/find-area.js?v=20261201" defer></script>
-<script src="js/app.js?v=20261201area" defer></script>
+<script src="js/find-area.js?v=20261201block" defer></script>
+<script src="js/app.js?v=20261201block" defer></script>
 </body>
 </html>

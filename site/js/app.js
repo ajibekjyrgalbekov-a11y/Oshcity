@@ -909,7 +909,7 @@
   function bindFind() {
     const sec = $("#find");
     if (!sec) return;
-    const f = { pay: "inst", rooms: 0, budget: Infinity, hand: "", area: "", sort: "price" };
+    const f = { pay: "inst", rooms: 0, budget: Infinity, hand: "", area: "", block: "", sort: "price" };
     const FA = window.FindArea;
     let all = null, list = [], shown = 0;
     const hands = [["", "Любой"]].concat(
@@ -935,23 +935,29 @@
       if (f.budget !== Infinity && (f.pay === "cash" ? usdOf(cashQ(a)) : a.q.monthly) > f.budget) return false;
       return true;
     };
-    const fillAreas = (pool) => {
-      const choices = FA.areaChoices(pool.map((a) => a.a));
-      f.area = FA.keepArea(f.area, choices);
-      const sel = $("#fdArea");
-      sel.innerHTML = `<option value="">Все площади</option>` + choices.map(([key, n]) => `<option value="${key}">${FA.areaLabel(key)} · ${n}</option>`).join("");
-      sel.value = f.area;
+    const fillNarrow = (pool) => {
+      const n = FA.narrowFilters(pool.map((a) => ({ b: a.b, a: a.a })), f.area, f.block);
+      f.area = n.area;
+      f.block = n.block;
+      const areaSel = $("#fdArea");
+      areaSel.innerHTML = `<option value="">Все площади</option>` + n.areas.map(([key, c]) => `<option value="${key}">${FA.areaLabel(key)} · ${c}</option>`).join("");
+      areaSel.value = f.area;
+      const blockSel = $("#fdBlock");
+      blockSel.innerHTML = `<option value="">Все блоки</option>` + n.blocks.map(([id, c]) => `<option value="${id}">${id} · ${c}</option>`).join("");
+      blockSel.value = f.block;
     };
     const apply = () => {
       if (!all) return;
       const pool = all.filter(matches);
-      fillAreas(pool);
-      list = f.area ? pool.filter((a) => FA.areaTenths(a.a) === +f.area) : pool;
+      fillNarrow(pool);
+      list = pool.filter((a) => (!f.area || FA.areaTenths(a.a) === +f.area) && (!f.block || a.b === f.block));
       const sorts = { price: (x, y) => priceKey(x) - priceKey(y), area: (x, y) => y.a - x.a || priceKey(x) - priceKey(y), floor: (x, y) => y.f - x.f || priceKey(x) - priceKey(y), floorAsc: (x, y) => x.f - y.f || priceKey(x) - priceKey(y) };
       list.sort(sorts[f.sort]);
       shown = 0;
-      $("#fdCount").textContent = list.length ? `Найдено ${list.length} ${plural(list.length, "квартира", "квартиры", "квартир")} в ${new Set(list.map((a) => a.b)).size} блоках`
+      const blocksN = new Set(list.map((a) => a.b)).size;
+      $("#fdCount").textContent = list.length ? `Найдено ${list.length} ${plural(list.length, "квартира", "квартиры", "квартир")} в ${blocksN} ${blocksN % 10 === 1 && blocksN % 100 !== 11 ? "блоке" : "блоках"}`
         : (f.area ? "Под такую площадь квартир нет — выберите «Все площади» или другой срок сдачи."
+          : f.block ? "В этом блоке квартир нет — выберите «Все блоки» или другой срок сдачи."
           : "Под такие условия квартир нет — увеличьте бюджет или выберите другой срок сдачи.");
       $("#fdCards").innerHTML = "";
       more();
@@ -996,6 +1002,7 @@
     budget.addEventListener("change", () => track("find_budget", { budget: f.pay + ":" + budget.value }));
     $("#fdHand").addEventListener("change", (e) => { f.hand = e.target.value; apply(); });
     $("#fdArea").addEventListener("change", (e) => { f.area = e.target.value; apply(); });
+    $("#fdBlock").addEventListener("change", (e) => { f.block = e.target.value; apply(); });
     $("#fdSort").addEventListener("change", (e) => { f.sort = e.target.value; apply(); });
     $("#fdMore").addEventListener("click", more);
     $("#fdCards").addEventListener("click", (e) => {
