@@ -289,6 +289,12 @@ def export_installments(ci=False):
         except Exception as exc:
             # Один сбой записи файла не должен отменять уже собранный список Оша.
             print(f"::warning::Bishkek export stopped: {type(exc).__name__}: {str(exc)[:1500]}", flush=True)
+        try:
+            from commercial import export_commercial
+            count = export_commercial(page, ROOT, now_local().strftime("%Y-%m-%d %H:%M"))
+            log(f"Commercial rooms available: {count}")
+        except Exception as exc:
+            log(f"::warning::Commercial inventory retained: {type(exc).__name__}")
         ctx.close()
 
     if fetch_failed(payload):

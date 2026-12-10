@@ -1087,3 +1087,6 @@ html.big .infra li span, html.big .infra li b { font-size: 18px; } html.big .inf
 .commercial-reference figcaption { margin-top: 6px; }
 .commercial-reference-map { position: relative; }
 #commercialLotMarker { position: absolute; transform: translate(-50%, -50%); padding: 2px 5px; border: 2px solid white; border-radius: 6px; background: var(--green-950); color: white; font-weight: 800; }
+
+.commercial-fields label[hidden] { display: none; }
+#commercialUpdated:empty { display: none; }

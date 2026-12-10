@@ -1,9 +1,12 @@
 name: Обновить квартиры
 # Только вручную: GitHub → Actions → «Обновить квартиры» → Run workflow.
-# Ни расписание, ни push в main этот список не обновляют.
+# Изменение экспортёра коммерции также запускает проверочную выгрузку.
 # Публикация уже закоммиченных файлов — отдельный workflow «Публикация сайта».
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['export/commercial.py']
 permissions:
   contents: write
   pages: write

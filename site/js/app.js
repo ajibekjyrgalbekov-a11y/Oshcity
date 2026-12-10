@@ -200,13 +200,49 @@
     }).join("");
   }
 
+  let commercialInventory = null;
+
+  function renderCommercialRooms() {
+    if (!commercialInventory) return;
+    const block = $("#commercialBlock").value;
+    const rooms = commercialInventory.rooms.filter((room) => room.block === block);
+    const select = $("#commercialRoom");
+    select.replaceChildren(new Option(rooms.length ? "Выберите помещение" : "Нет свободных помещений", ""));
+    rooms.forEach((room) => select.add(new Option(`№ ${room.number} · ${room.area.toLocaleString("ru-RU")} м²`, room.id)));
+    select.disabled = !rooms.length;
+    $("#commercialRoomField").hidden = false;
+    $("#commercialUpdated").textContent = `Наличие по базе на ${commercialInventory.updated}`;
+  }
+
+  function selectCommercialBlock() {
+    $("#commercialArea").value = "";
+    renderCommercialRooms();
+    renderCommercialQuote();
+  }
+
   function initCommercial() {
     const select = $("#commercialBlock");
     Object.entries(commercialBlocks).sort((a, b) => Number(a[1]) - Number(b[1]) || Number(a[0]) - Number(b[0]))
       .forEach(([block, lot]) => select.add(new Option(`Лот ${lot} · блок ${block}`, block)));
     select.value = "63";
-    select.addEventListener("change", renderCommercialQuote);
-    $("#commercialArea").addEventListener("input", renderCommercialQuote);
+    select.addEventListener("change", selectCommercialBlock);
+    $("#commercialRoom").addEventListener("change", (event) => {
+      const room = commercialInventory?.rooms.find((item) => item.id === event.target.value);
+      $("#commercialArea").value = room?.area ?? "";
+      renderCommercialQuote();
+    });
+    fetch("data/commercial.json", { cache: "no-cache" }).then((response) => {
+      if (!response.ok) throw new Error("Commercial inventory unavailable");
+      return response.json();
+    }).then((inventory) => {
+      if (!Array.isArray(inventory.rooms) || !inventory.updated) return;
+      commercialInventory = inventory;
+      renderCommercialRooms();
+    }).catch(() => {});
+    $("#commercialArea").addEventListener("input", () => {
+      $("#commercialRoom").value = "";
+      renderCommercialQuote();
+    });
     renderCommercialQuote();
     renderGenplan($("#commercialGenplan"), true);
   }
@@ -438,7 +474,7 @@
     if (map.dataset.commercial === "true") {
       $$(".hot[data-block]", map).forEach((pin) => pin.classList.toggle("sel", pin === el));
       $("#commercialBlock").value = b;
-      renderCommercialQuote();
+      selectCommercialBlock();
       $("#commercialQuote").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
