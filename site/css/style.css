@@ -1055,3 +1055,28 @@ html.big .infra li span, html.big .infra li b { font-size: 18px; } html.big .inf
   .find-row .field-hand, .find-row .field-sort { grid-column: auto; }
   .find-count { grid-column: 1 / -1; }
 }
+
+.gp-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.gp-controls button { min-height: 44px; min-width: 44px; padding: 6px 12px; border-radius: 8px; border: 1px solid #baa574; background: #18392d; color: white; font: inherit; cursor: pointer; }
+.gp-controls button[aria-pressed="true"] { background: var(--gold); color: var(--green-950); }
+.genplan-wrap .genplan { cursor: grab; user-select: none; }
+.genplan-wrap .genplan:active { cursor: grabbing; }
+.gp-stage img { pointer-events: none; }
+.genplan-wrap.gp-expanded { position: fixed; inset: 0; z-index: 500; max-width: none; margin: 0; padding: 12px; overflow: auto; overscroll-behavior: contain; background: #102a20; }
+.gp-expanded .genplan { max-width: min(100%, 137vh); margin: 0 auto; }
+.gp-expanded .gp-lots { display: none; }
+.commercial-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.commercial-grid article { border: 1px solid #d1d9d4; border-radius: 12px; padding: 16px; scroll-margin-top: 90px; }
+.commercial-grid p { margin: 6px 0; }
+.commercial-selected:empty { display: none; }
+@media (max-width: 899px) {
+  .genplan-wrap .hot { min-height: 29px; min-width: 29px; font-size: 11px; }
+}
+
+.commercial-map:not(.gp-expanded) { padding: 12px; background: var(--green-950); border-radius: 14px; }
+.commercial-quote { margin: 24px 0; scroll-margin-top: 90px; }
+.commercial-fields { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.commercial-fields label { display: grid; gap: 6px; flex: 1 1 200px; }
+.commercial-fields :is(input,select) { min-width: 0; min-height: 44px; padding: 8px; border: 1px solid #899d90; border-radius: 8px; font: inherit; }
+.commercial-quote dl { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; }
+.commercial-quote dd { margin: 0; font-weight: 700; }

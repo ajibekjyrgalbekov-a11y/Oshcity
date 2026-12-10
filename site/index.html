@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/photos/aerial-sm.webp" media="(max-width: 900px)">
 <link rel="preload" as="image" href="img/photos/aerial.webp" media="(min-width: 901px)">
-<link rel="stylesheet" href="css/style.css?v=20261201area">
+<link rel="stylesheet" href="css/style.css?v=20261210commercial">
 </head>
 <body>
 
@@ -34,6 +34,7 @@
     <a href="resale.html">Перепродажа</a>
     <a href="#find">Поиск</a>
     <a href="#genplan">Генплан</a>
+    <a href="#commercial">Коммерция</a>
     <a href="#flats">Квартиры</a>
   </nav>
   <button class="big-btn" id="bigFont" aria-pressed="false" aria-label="Крупный шрифт" title="Крупный шрифт">Aa</button>
@@ -80,12 +81,36 @@
       <ol class="steps reveal" aria-label="Как подобрать квартиру">
         <li class="on"><b>1</b>Блок</li><li><b>2</b>Этаж</li><li><b>3</b>Планировка</li>
       </ol>
-      <h2 class="h2 reveal">В каком блоке хотите жить?</h2>
-      <p class="lead reveal">Нажмите на номер блока — покажем свободные квартиры в нём. План можно приблизить двумя пальцами.</p>
+      <h2 class="h2 reveal">Генеральный план Ош Сити</h2>
+      <p class="lead reveal">Выберите квартиры или коммерческие помещения, затем лот и блок. План можно приблизить кнопками или жестом двумя пальцами.</p>
     </div>
     <div class="genplan-wrap reveal" id="genplanScroll"></div>
   </section>
 
+<section class="section" id="commercial"><div class="wrap"><h2 class="h2">Коммерческие помещения</h2><p>Выберите нужный блок на генплане или в списке. Наличие помещений уточняется у менеджера.</p>
+      <div class="genplan-wrap commercial-map" id="commercialGenplan"></div>
+      <div class="commercial-quote" id="commercialQuote">
+        <h3 id="commercialTitle">Условия по блоку</h3>
+        <p id="commercialHandover"></p>
+        <div class="commercial-fields">
+          <label>Блок <select id="commercialBlock"></select></label>
+          <label>Площадь, м² <input id="commercialArea" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Введите площадь"></label>
+        </div>
+        <div class="commercial-grid" id="commercialPlans"></div>
+        <p>Платёж рассчитан равными частями. Точный график уточняйте у менеджера.</p>
+      </div>
+      <h3>Лоты и планировки</h3><div class="commercial-grid"><article data-commercial-lot="3"><h3>Лот 3</h3><p>Блоки 14, 15, 16, 17, 4, 5</p><p>Срок сдачи — IV квартал 2028 года</p></article>
+<article data-commercial-lot="4"><h3>Лот 4</h3><p>Блоки 21, 20, 19, 18, 31, 30</p><p>Срок сдачи — IV квартал 2028 года</p></article>
+<article data-commercial-lot="13"><h3>Лот 13</h3><p>Блоки 43, 44, 45, 46, 49, 50, 51, 52</p><p>Срок сдачи — IV квартал 2028 года</p></article>
+<article data-commercial-lot="18"><h3>Лот 18</h3><p>Блоки 58, 59, 60, 61, 62, 53, 54, 55, 56, 57</p><p><strong>3-я линия · блоки 58–62</strong> · IV кв. 2028<br>Взнос 50% — $1 700/м²<br>Взнос 15% — $1 900/м²<br>Рассрочка — 48 мес.</p><p><strong>4-я линия · блоки 53–57</strong> · IV кв. 2028<br>Взнос 50% — $1 800/м²<br>Взнос 15% — $2 000/м²<br>Рассрочка — 48 мес.</p></article>
+<article data-commercial-lot="19"><h3>Лот 19</h3><p>Блоки 85, 86, 87</p><p><strong>3-я линия</strong> · IV кв. 2028<br>Взнос 50% — $1 700/м²<br>Взнос 15% — $1 900/м²<br>Рассрочка — 48 мес.</p><a href="img/commercial/lot-19.pdf" target="_blank" rel="noopener">Открыть план лота 19 (PDF)</a></article>
+<article data-commercial-lot="20"><h3>Лот 20</h3><p>Блоки 100, 101, 102, 103</p><p><strong>3-я линия</strong> · IV кв. 2028<br>Взнос 50% — $1 700/м²<br>Взнос 15% — $1 900/м²<br>Рассрочка — 48 мес.</p><a href="img/commercial/lot-20.pdf" target="_blank" rel="noopener">Открыть план лота 20 (PDF)</a></article>
+<article data-commercial-lot="21"><h3>Лот 21</h3><p>Блоки 117, 118, 119</p><p><strong>3-я линия</strong> · IV кв. 2028<br>Взнос 50% — $1 700/м²<br>Взнос 15% — $1 900/м²<br>Рассрочка — 48 мес.</p></article>
+<article data-commercial-lot="22"><h3>Лот 22</h3><p>Блоки 131, 132, 133, 134, 128, 129, 130</p><p><strong>3-я линия · блоки 131–134</strong> · IV кв. 2028<br>Взнос 50% — $1 700/м²<br>Взнос 15% — $1 900/м²<br>Рассрочка — 48 мес.</p><p><strong>4-я линия · блоки 128–130</strong> · IV кв. 2028<br>Взнос 50% — $1 800/м²<br>Взнос 15% — $2 000/м²<br>Рассрочка — 48 мес.</p></article>
+<article data-commercial-lot="28"><h3>Лот 28</h3><p>Блоки 63, 64, 65, 66, 67</p><p><strong>2-я линия</strong> · IV кв. 2027<br>Взнос 50% — $1 800/м²<br>Взнос 15% — $2 000/м²<br>Рассрочка — 36 мес.</p><a href="img/commercial/lot-28.pdf" target="_blank" rel="noopener">Открыть план лота 28 (PDF)</a></article>
+<article data-commercial-lot="29"><h3>Лот 29</h3><p>Блоки 88, 89, 90</p><p><strong>2-я линия</strong> · IV кв. 2027<br>Взнос 50% — $1 800/м²<br>Взнос 15% — $2 000/м²<br>Рассрочка — 36 мес.</p><a href="img/commercial/lot-29.pdf" target="_blank" rel="noopener">Открыть план лота 29 (PDF)</a></article>
+<article data-commercial-lot="30"><h3>Лот 30</h3><p>Блоки 104, 105, 106, 107</p><p><strong>2-я линия</strong> · IV кв. 2027<br>Взнос 50% — $1 800/м²<br>Взнос 15% — $2 000/м²<br>Рассрочка — 36 мес.</p><a href="img/commercial/lot-30.pdf" target="_blank" rel="noopener">Открыть план лота 30 (PDF)</a></article>
+<article data-commercial-lot="31"><h3>Лот 31</h3><p>Блоки 120, 121, 122</p><p><strong>2-я линия</strong> · IV кв. 2027<br>Взнос 50% — $1 800/м²<br>Взнос 15% — $2 000/м²<br>Рассрочка — 36 мес.</p><a href="img/commercial/lot-31.pdf" target="_blank" rel="noopener">Открыть план лота 31 (PDF)</a></article></div></div></section>
   <!-- КВАРТИРЫ -->
   <!-- ПОИСК ПО ВСЕМ БЛОКАМ -->
 
@@ -274,6 +299,6 @@
 <script src="js/visitor.js?v=20261111135350" defer></script>
 <script src="js/view3d.js?v=20261111135350" defer></script>
 <script src="js/find-area.js?v=20261201block" defer></script>
-<script src="js/app.js?v=20261201block" defer></script>
+<script src="js/app.js?v=20261210cash" defer></script>
 </body>
 </html>

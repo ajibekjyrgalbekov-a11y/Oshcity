@@ -142,53 +142,102 @@
 
   // ---------- генплан ----------
   // Генплан целиком; при выборе блока — плавный «наезд» камеры на этот блок, потом квартиры.
-  const GP = { w: 2332, h: 876, src: "img/photos/genplan-crop.webp", phoneX: [0, 2332] };
-  function renderGenplan() {
-    const wrap = $("#genplanScroll");
-    // на телефоне срезаем пустые края слева и справа — план выше, блоки крупнее
-    const [vx0, vx1] = window.matchMedia("(max-width: 899px)").matches ? GP.phoneX : [0, GP.w];
-    const vw = vx1 - vx0;
-    const [cx0, cy0, cx1, cy1] = CFG.genplanCrop;
-    const pins = Object.entries(CFG.blocks).map(([b, blk]) => {
-      const n = state.blocksFree.get(b) || 0;
-      if (!n && /^(185|190)$/.test(b)) return "";
+  const GP = { w: 3308, h: 1806, src: "img/photos/genplan.webp" };
+  const commercialBlocks = {'120': '31', '121': '31', '122': '31', '104': '30', '105': '30', '106': '30', '107': '30', '88': '29', '89': '29', '90': '29', '63': '28', '64': '28', '65': '28', '66': '28', '67': '28', '131': '22', '132': '22', '133': '22', '134': '22', '117': '21', '118': '21', '119': '21', '100': '20', '101': '20', '102': '20', '103': '20', '85': '19', '86': '19', '87': '19', '58': '18', '59': '18', '60': '18', '61': '18', '62': '18', '128': '22', '129': '22', '130': '22', '53': '18', '54': '18', '55': '18', '56': '18', '57': '18', '43': '13', '44': '13', '45': '13', '46': '13', '49': '13', '50': '13', '51': '13', '52': '13', '21': '4', '20': '4', '19': '4', '18': '4', '31': '4', '30': '4', '14': '3', '15': '3', '16': '3', '17': '3', '4': '3', '5': '3'};
+  const commercialTerms = [
+    { year: 2027, months: 36, cashRate: 1600, rates: [1800, 2000], blocks: [63,64,65,66,67,88,89,90,104,105,106,107,120,121,122] },
+    { year: 2028, months: 48, cashRate: 1500, rates: [1700, 1900], blocks: [58,59,60,61,62,85,86,87,100,101,102,103,117,118,119,131,132,133,134] },
+    { year: 2028, months: 48, cashRate: 1600, rates: [1800, 2000], blocks: [53,54,55,56,57,128,129,130,43,44,45,46,49,50,51,52,21,20,19,18,31,30,14,15,16,17,4,5] }
+  ];
+  const commercialUsd = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+
+  function renderCommercialQuote() {
+    const block = $("#commercialBlock").value;
+    const area = $("#commercialArea").valueAsNumber;
+    const terms = commercialTerms.find((group) => group.blocks.includes(Number(block)));
+    if (!terms) return;
+    $("#commercialTitle").textContent = `Лот ${commercialBlocks[block]} · блок ${block}`;
+    $("#commercialHandover").textContent = `Срок сдачи — IV квартал ${terms.year} года`;
+    const validArea = area > 0 && $("#commercialArea").validity.valid;
+    const money = (value) => commercialUsd.format(value);
+    const cash = `<article><h4>100% оплата наличными</h4><p>${money(terms.cashRate)}/м²</p>
+      ${validArea ? `<dl><dt>Полная стоимость</dt><dd>${money(area * terms.cashRate)}</dd></dl>` : ""}</article>`;
+    $("#commercialPlans").innerHTML = cash + [50, 15].map((percent, i) => {
+      const rate = terms.rates[i];
+      const total = area * rate;
+      const deposit = total * percent / 100;
+      const monthly = (total - deposit) / terms.months;
+      return `<article><h4>Взнос ${percent}%</h4><p>${money(rate)}/м² · ${terms.months} мес.</p>
+        ${validArea ? `<dl><dt>Полная стоимость</dt><dd>${money(total)}</dd>
+        <dt>Первый взнос</dt><dd>${money(deposit)}</dd>
+        <dt>В месяц</dt><dd>${money(monthly)}</dd></dl>` : ""}</article>`;
+    }).join("");
+  }
+
+  function initCommercial() {
+    const select = $("#commercialBlock");
+    Object.entries(commercialBlocks).sort((a, b) => Number(a[1]) - Number(b[1]) || Number(a[0]) - Number(b[0]))
+      .forEach(([block, lot]) => select.add(new Option(`Лот ${lot} · блок ${block}`, block)));
+    select.value = "63";
+    select.addEventListener("change", renderCommercialQuote);
+    $("#commercialArea").addEventListener("input", renderCommercialQuote);
+    renderCommercialQuote();
+    renderGenplan($("#commercialGenplan"), true);
+  }
+
+  function renderGenplan(wrap = $("#genplanScroll"), commercialMap = false) {
+    const vw = GP.w;
+    const [cx0, cy0, cx1, cy1] = [0, 0, 100, 100];
+    const entries = Object.entries(CFG.blocks).filter(([b, blk]) =>
+      commercialMap ? commercialBlocks[b] === blk.lot : !/^(185|190)$/.test(b) || state.blocksFree.get(b));
+    const count = (b) => commercialMap ? 1 : state.blocksFree.get(b) || 0;
+    const pins = entries.map(([b, blk]) => {
+      const n = count(b);
       const x = ((blk.pos[0] - cx0) / (cx1 - cx0)) * 100, y = ((blk.pos[1] - cy0) / (cy1 - cy0)) * 100;
-      const txt = n ? `свободно ${n} ${plural(n, "квартира", "квартиры", "квартир")}` : "продано";
+      const txt = commercialMap ? "Коммерческие помещения" : n ? `свободно ${n} ${plural(n, "квартира", "квартиры", "квартир")}` : "продано";
       return `<button class="hot ${n ? "has" : "none"}" data-block="${b}" data-x="${x}" data-y="${y}" style="left:${x}%;top:${y}%"
         aria-label="${blockName(b)}: ${txt}">${b}<span class="hot-tip">${txt}</span></button>`;
     }).join("");
     // значок лота: показывается вместо номеров блоков, пока они слишком тесно стоят и налезают друг на друга
     const byLot = {};
-    Object.entries(CFG.blocks).forEach(([b, blk]) => {
-      if (!(state.blocksFree.get(b) || 0) && /^(185|190)$/.test(b)) return;
+    entries.forEach(([b, blk]) => {
       (byLot[blk.lot] = byLot[blk.lot] || []).push(blk.pos);
     });
     const lotPins = Object.entries(byLot).map(([lot, ps]) => {
-      const free = Object.entries(CFG.blocks).filter(([, k]) => k.lot === lot).reduce((t, [b]) => t + (state.blocksFree.get(b) || 0), 0);
+      const free = entries.filter(([, k]) => k.lot === lot).reduce((t, [b]) => t + count(b), 0);
       const mx = ps.reduce((t, p) => t + p[0], 0) / ps.length, my = ps.reduce((t, p) => t + p[1], 0) / ps.length;
       const x = ((mx - cx0) / (cx1 - cx0)) * 100, y = ((my - cy0) / (cy1 - cy0)) * 100;
       return `<button class="hot lotpin ${free ? "has" : "none"}" data-lot="${lot}" data-x="${x}" data-y="${y}" style="left:${x}%;top:${y}%" hidden
         aria-label="Лот ${lot}: приблизить блоки">Лот ${lot}</button>`;
     }).join("");
     const lots = {};
-    Object.entries(CFG.blocks).forEach(([b, blk]) => {
-      const n = state.blocksFree.get(b) || 0;
+    entries.forEach(([b, blk]) => {
+      const n = count(b);
       if (n) (lots[blk.lot] = lots[blk.lot] || []).push([b, n]);
     });
     const chips = Object.entries(lots).sort((x, y) => +x[0] - +y[0]).map(([lot, list]) =>
-      `<div class="gp-lot"><span>Лот ${lot}</span>${list.map(([b, n]) => `<button class="gp-chip" data-go="${b}">${b}<small>${n} кв.</small></button>`).join("")}</div>`).join("");
-    wrap.innerHTML = `<div class="genplan" style="aspect-ratio:${vw}/${GP.h}"><div class="gp-stage" style="width:${(GP.w / vw) * 100}%;left:${(-vx0 / vw) * 100}%">
+      `<div class="gp-lot"><span>Лот ${lot}</span>${list.map(([b, n]) => `<button class="gp-chip" data-go="${b}">${b}<small>${commercialMap ? "коммерция" : n + " кв."}</small></button>`).join("")}</div>`).join("");
+    wrap.innerHTML = `<div class="gp-controls">
+      ${wrap.id === "genplanScroll" ? `<button type="button" data-mode="flats" aria-pressed="${!commercialMap}">Квартиры</button>
+      <button type="button" data-mode="commercial" aria-pressed="${commercialMap}">Коммерческие помещения</button>` : ""}
+      <button type="button" data-zoom="in" aria-label="Приблизить">+</button>
+      <button type="button" data-zoom="out" aria-label="Отдалить">−</button>
+      <button type="button" data-zoom="reset">Весь план</button>
+      <button type="button" data-zoom="expand" aria-pressed="${wrap.classList.contains("gp-expanded")}">${wrap.classList.contains("gp-expanded") ? "Свернуть" : "Развернуть"}</button>
+      </div><div class="genplan" tabindex="0" aria-label="Интерактивный генплан" style="aspect-ratio:${vw}/${GP.h}"><div class="gp-stage">
       <img src="${GP.src}" alt="Генеральный план Osh City" loading="lazy" width="${GP.w}" height="${GP.h}">${pins}${lotPins}</div>
       <div class="gp-flash" aria-hidden="true"></div></div>
       <div class="gp-lots">${chips}</div>`;
     const map = $(".genplan", wrap);
+    map.dataset.commercial = String(commercialMap);
     $(".gp-lots", wrap).addEventListener("click", (e) => {
       const c = e.target.closest("[data-go]");
       if (!c) return;
       map.scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(() => flyToBlock($(`.hot[data-block="${c.dataset.go}"]`, map)), 450);
     });
-    if (!renderGenplan.bound) { renderGenplan.bound = true; window.matchMedia("(max-width: 899px)").addEventListener("change", renderGenplan); }
+    wrap.gpResize?.disconnect();
+    wrap.gpResize = new ResizeObserver(() => clampZ());
     // своё приближение генплана двумя пальцами (а не всей страницы), перетаскивание одним пальцем
     const stage = $(".gp-stage", map), z = { x: 0, y: 0, s: 1 }, pts = new Map();
     let pinch = null, drag = null, moved = false;
@@ -197,13 +246,66 @@
       const W = map.clientWidth, H = map.clientHeight, L = stage.offsetLeft, SW = stage.offsetWidth;
       z.s = Math.max(1, Math.min(5, z.s));
       z.x = Math.min(-L, Math.max(W - L - SW * z.s, z.x)); z.y = Math.min(0, Math.max(H - H * z.s, z.y));
-      if (window.gsap) gsap.set(stage, { x: z.x, y: z.y, scale: z.s });
-      map.style.touchAction = z.s > 1.01 ? "none" : "pan-y";
+      stage.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.s})`;
+      map.style.touchAction = wrap.classList.contains("gp-expanded") || z.s > 1.01 ? "none" : "pan-y";
       map.classList.toggle("zoomed", z.s > 1.01);
       declutter(map, z.s);
     };
     map.gpZoom = z; map.gpClamp = clampZ;
-    requestAnimationFrame(() => declutter(map, z.s));
+    wrap.gpResize.observe(map);
+    const zoomAt = (factor, x = map.clientWidth / 2, y = map.clientHeight / 2) => {
+      window.gsap?.killTweensOf(z);
+      const scale = Math.max(1, Math.min(5, z.s * factor));
+      z.x = x - (x - z.x) * scale / z.s;
+      z.y = y - (y - z.y) * scale / z.s;
+      z.s = scale;
+      clampZ();
+    };
+    const reset = () => {
+      window.gsap?.killTweensOf(z);
+      Object.assign(z, { x: 0, y: 0, s: 1 });
+      clampZ();
+    };
+    $(".gp-controls", wrap).addEventListener("click", (e) => {
+      const button = e.target.closest("button");
+      if (!button || flying) return;
+      if (button.dataset.mode) {
+        renderGenplan(wrap, button.dataset.mode === "commercial");
+        $(`[data-mode="${button.dataset.mode}"]`, wrap).focus();
+      }
+      if (button.dataset.zoom === "in") zoomAt(1.5);
+      if (button.dataset.zoom === "out") zoomAt(1 / 1.5);
+      if (button.dataset.zoom === "reset") reset();
+      if (button.dataset.zoom === "expand") {
+        const expanded = wrap.classList.toggle("gp-expanded");
+        button.textContent = expanded ? "Свернуть" : "Развернуть";
+        button.setAttribute("aria-pressed", expanded);
+        reset();
+      }
+    });
+    map.addEventListener("wheel", (e) => {
+      if (flying || (!e.ctrlKey && z.s <= 1 && !wrap.classList.contains("gp-expanded"))) return;
+      e.preventDefault();
+      zoomAt(Math.exp(-Math.max(-100, Math.min(100, e.deltaY)) / 250), ...rel(e));
+    }, { passive: false });
+    wrap.onkeydown = (e) => {
+      if (e.key === "Escape" && wrap.classList.contains("gp-expanded")) {
+        $("[data-zoom=expand]", wrap).click();
+        $("[data-zoom=expand]", wrap).focus();
+      }
+    };
+    map.addEventListener("keydown", (e) => {
+      if (flying || e.target !== map) return;
+      const step = { ArrowLeft: [48,0], ArrowRight: [-48,0], ArrowUp: [0,48], ArrowDown: [0,-48] }[e.key];
+      if (step) {
+        z.x += step[0]; z.y += step[1]; clampZ();
+      } else if (e.key === "+") zoomAt(1.5);
+      else if (e.key === "-") zoomAt(1 / 1.5);
+      else if (e.key === "0") reset();
+      else return;
+      e.preventDefault();
+    });
+    requestAnimationFrame(clampZ);
     // нажали на значок лота — плавно приближаем этот лот, пока номера блоков не перестанут налезать
     map.zoomLot = (pin) => {
       if (!pin.gpNeed) declutter(map, z.s);
@@ -217,7 +319,10 @@
     };
     const rel = (e) => { const r = map.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     map.addEventListener("pointerdown", (e) => {
-      pts.set(e.pointerId, rel(e)); moved = false;
+      if (e.button !== 0 || flying || pts.size >= 2) return;
+      window.gsap?.killTweensOf(z);
+      if (!pts.size) moved = false;
+      pts.set(e.pointerId, rel(e));
       if (pts.size === 2) {
         const [a, b] = [...pts.values()];
         pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ...z };
@@ -234,11 +339,17 @@
         z.s = s2; z.x = m[0] - L - sx * s2; z.y = m[1] - sy * s2; moved = true; clampZ();
       } else if (drag && z.s > 1.01) {
         const p = rel(e), dx = p[0] - drag.p[0], dy = p[1] - drag.p[1];
-        if (Math.hypot(dx, dy) > 6) moved = true;
+        if (!moved && Math.hypot(dx, dy) <= 6) return;
+        moved = true;
+        if (!map.hasPointerCapture(e.pointerId)) map.setPointerCapture(e.pointerId);
         z.x = drag.x + dx; z.y = drag.y + dy; clampZ();
       }
     });
-    const end = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) drag = null; };
+    const end = (e) => {
+      pts.delete(e.pointerId);
+      pinch = null;
+      drag = pts.size === 1 ? { p: [...pts.values()][0], x: z.x, y: z.y } : null;
+    };
     map.addEventListener("pointerup", end); map.addEventListener("pointercancel", end);
     map.addEventListener("dblclick", () => { z.s = 1; z.x = z.y = 0; clampZ(); });
     // на телефоне номера мелкие — выбираем ближайший к пальцу блок
@@ -294,10 +405,21 @@
 
   let flying = false;
   function flyToBlock(el) {
-    if (flying) return;
+    if (flying || !el) return;
     const b = el.dataset.block, map = el.closest(".genplan"), stage = $(".gp-stage", map);
+    const btn = $("[data-zoom=expand]", map.parentElement);
+    if (btn?.getAttribute("aria-pressed") === "true") btn.click();
+    if (map.dataset.commercial === "true") {
+      $$(".hot[data-block]", map).forEach((pin) => pin.classList.toggle("sel", pin === el));
+      $("#commercialBlock").value = b;
+      renderCommercialQuote();
+      $("#commercialQuote").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     track("genplan_block", { block: b });
     if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { selectBlock(b); return; }
+    gsap.killTweensOf(map.gpZoom);
+    gsap.set(stage, { ...map.gpZoom });
     flying = true;
     // если клиент увеличил всю страницу пальцами — возвращаем обычный масштаб, иначе планировки тоже будут увеличены
     const vp = document.querySelector('meta[name="viewport"]');
@@ -316,7 +438,7 @@
     gsap.timeline({ onComplete: () => {
       selectBlock(b);
       setTimeout(() => {
-        gsap.set(stage, { x: 0, y: 0, scale: 1 }); map.classList.remove("flying"); flying = false;
+        gsap.set(stage, { clearProps: "transform" }); map.classList.remove("flying"); flying = false;
         if (map.gpZoom) { Object.assign(map.gpZoom, { x: 0, y: 0, s: 1 }); map.gpClamp(); }
       }, 1200);
     } })
@@ -327,7 +449,7 @@
   // ---------- выбранный блок и список ----------
   async function selectBlock(b) {
     state.block = b;
-    $$(".hot").forEach((h) => h.classList.toggle("sel", h.dataset.block === b));
+    $$("#genplanScroll .hot").forEach((h) => h.classList.toggle("sel", h.dataset.block === b));
     const n = state.blocksFree.get(b) || 0;
     $("#blockTitle").textContent = `${blockName(b)} · лот ${CFG.blocks[b].lot}`;
     const hv = handoverOf(b);
@@ -1146,11 +1268,13 @@
   // ---------- старт ----------
   document.documentElement.classList.add("js-anim");
   window.addEventListener("DOMContentLoaded", async () => {
+    initCommercial();
     try {
       await load();
     } catch (e) {
       $("#flatsPick").innerHTML = `<div class="empty">Не удалось загрузить список квартир. Напишите нам в WhatsApp — пришлём актуальные варианты.</div>`;
       document.documentElement.classList.remove("js-anim");
+      renderGenplan();
       chrome(); return;
     }
     state.cmp = state.cmp.slice(0, MAX_CMP);
