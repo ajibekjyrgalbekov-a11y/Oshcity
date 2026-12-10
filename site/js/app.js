@@ -162,43 +162,119 @@
   function commercialPayments(area, terms) {
     return [50, 15].map((percent, i) => {
       const rate = terms.rates[i];
-      const total = area * rate;
-      const deposit = total * percent / 100;
-      return { percent, rate, total, deposit, monthly: (total - deposit) / terms.months };
+      const total = Math.round(area * rate * 100);
+      const deposit = Math.round(total * percent / 100);
+      return { percent, rate, total: total / 100, deposit: deposit / 100,
+        monthly: Math.floor((total - deposit) / terms.months) / 100 };
     });
+  }
+
+  function commercialPlanPath(room) {
+    const plan = commercialRoomPlans.get(room.id);
+    if (!plan || plan.block !== room.block || plan.number !== room.number || plan.area !== room.area) return "";
+    return `img/commercial/${plan.file || `room-${room.id}.png`}`;
   }
 
   function renderCommercialRoomCards(block, rooms) {
     const section = $("#commercialRoomCards");
     const terms = commercialTerms.find((group) => group.blocks.includes(Number(block)));
-    const matched = rooms.filter((room) => {
-      const plan = commercialRoomPlans.get(room.id);
-      return plan && plan.block === room.block && plan.number === room.number && plan.area === room.area;
-    });
-    section.hidden = !terms || !matched.length;
-    const list = $(".commercial-room-card-grid", section);
-    list.innerHTML = !terms ? "" : matched.map((room) => {
-      const money = (value) => commercialUsd.format(value);
-      const plan = `img/commercial/${commercialRoomPlans.get(room.id).file || `room-${room.id}.png`}`;
-      const installments = commercialPayments(room.area, terms).map(({percent, total, deposit, monthly}) =>
-        `<div><h5>Взнос ${percent}% · ${terms.months} мес.</h5>
-          <dl><dt>Полная цена</dt><dd>${money(total)}</dd>
-          <dt>Первый взнос</dt><dd>${money(deposit)}</dd>
-          <dt>В месяц</dt><dd>${money(monthly)}</dd></dl></div>`).join("");
-      return `<article class="commercial-room-card">
-        <a class="commercial-room-image" href="${plan}" target="_blank" rel="noopener" aria-label="Увеличить фрагмент плана помещения ${room.number}">
-          <img src="${plan}" alt="Фрагмент общего чертежа, помещение ${room.number} НП" loading="lazy">
-        </a>
-        <div class="commercial-room-body">
-          <p>Фрагмент общего чертежа лота</p>
-          <h4>${room.number} НП · ${room.area.toLocaleString("ru-RU")} м²</h4>
-          <p>Лот ${commercialBlocks[block]} · блок ${block} · сдача IV кв. ${terms.year}</p>
-          <p>100% оплата наличными <strong>${money(room.area * terms.cashRate)}</strong></p>
-          <details><summary>Расчёт рассрочки</summary>${installments}</details>
-          <button class="btn btn-gold" type="button" data-commercial-room="${room.id}">Открыть расчёт</button>
+    section.hidden = !terms || !rooms.length;
+    $(".cards", section).innerHTML = !terms ? "" : rooms.map((room) => {
+      const plan = commercialPlanPath(room);
+      const [pay] = commercialPayments(room.area, terms);
+      return `<article class="card" data-commercial-room="${room.id}" tabindex="0" role="button"
+        aria-label="Помещение №${room.number}, ${fmtArea(room.area)} м². Открыть расчёт">
+        <div class="card-plan">
+          ${plan ? `<img src="${plan}" alt="Фрагмент чертежа помещения №${room.number}" loading="lazy" decoding="async">` : `<span class="card-meta">Планировка по запросу</span>`}
+          <span class="card-tag">№ ${room.number} НП</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">${fmtArea(room.area)} м² · помещение №${room.number}</div>
+          <div class="card-meta">Блок ${block} · лот ${commercialBlocks[block]} · сдача IV кв. ${terms.year}</div>
+          <div class="card-month"><b>${commercialUsd.format(pay.monthly)}</b><span>в месяц</span></div>
+          <div class="card-total">Взнос 50% · ${terms.months} мес.</div>
+          <div class="card-total">Наличными ${commercialUsd.format(room.area * terms.cashRate)}</div>
+          <span class="commercial-card-open">Планировка и расчёт →</span>
         </div>
       </article>`;
     }).join("");
+  }
+
+  function openCommercialRoom(room) {
+    const terms = commercialTerms.find((group) => group.blocks.includes(Number(room.block)));
+    if (!terms) return;
+    const plan = commercialPlanPath(room);
+    const area = fmtArea(room.area);
+    const lot = commercialBlocks[room.block];
+    const installments = commercialPayments(room.area, terms);
+    openSheet(`<div class="flat commercial-flat">
+      <div>
+        <div class="flat-head">
+          <p class="eyebrow">Блок ${room.block} · лот ${lot}</p>
+          <h3 id="sheetTitle">Помещение №${room.number} · ${area} м²</h3>
+          <p>Сдача IV квартал ${terms.year} года</p>
+        </div>
+        ${plan ? `<button class="flat-plan commercial-flat-plan" type="button" id="commercialOpenPlan">
+          <img src="${plan}" alt="Фрагмент общего чертежа помещения №${room.number}">
+          <span class="zoom-ico">Увеличить</span>
+        </button><p class="card-meta">Фрагмент общего чертежа лота</p>`
+        : `<div class="flat-plan"><p class="card-meta">Планировка по запросу</p></div>`}
+      </div>
+      <div class="commercial-flat-details">
+        <div class="specs">
+          <div><span>Площадь</span><b>${area} м²</b></div>
+          <div><span>Блок</span><b>${room.block}</b></div>
+          <div><span>Помещение</span><b>№${room.number}</b></div>
+        </div>
+        <div class="pay">
+          <div class="pay-modes" aria-label="Варианты оплаты">
+            <button type="button" data-commercial-pay="cash" aria-pressed="false">Наличными</button>
+            <button type="button" data-commercial-pay="50" aria-pressed="true">Взнос 50%</button>
+            <button type="button" data-commercial-pay="15" aria-pressed="false">Взнос 15%</button>
+          </div>
+          <div id="commercialSheetPay" aria-live="polite"></div>
+        </div>
+        <details class="sched" id="commercialSchedule"><summary>График платежей</summary><div id="commercialScheduleBody"></div></details>
+        <div class="actions"><a class="btn btn-wa" id="commercialRoomWa" target="_blank" rel="noopener">
+          <svg class="ico"><use href="#i-wa"/></svg>Написать в WhatsApp</a></div>
+      </div>
+    </div>`, () => {
+      const body = $("#sheetBody");
+      const modes = $$("[data-commercial-pay]", body);
+      const money = value => commercialUsd.format(value);
+      function showPayment(mode) {
+        modes.forEach(button => {
+          const selected = button.dataset.commercialPay === mode;
+          button.classList.toggle("on", selected);
+          button.setAttribute("aria-pressed", selected);
+        });
+        const quote = installments.find(option => String(option.percent) === mode);
+        const rate = quote ? quote.rate : terms.cashRate;
+        const totalCents = Math.round((quote ? quote.total : room.area * rate) * 100);
+        const depositCents = quote ? Math.round(quote.deposit * 100) : 0;
+        const remainder = totalCents - depositCents;
+        const monthCents = Math.floor(remainder / terms.months);
+        const lastMonthCents = remainder - monthCents * (terms.months - 1);
+        $("#commercialSheetPay", body).innerHTML = `
+          <div class="pay-row"><span>Цена за м²</span><b>${money(rate)}</b></div>
+          <div class="pay-row"><span>Полная стоимость</span><b>${money(totalCents / 100)}</b></div>
+          ${quote ? `<div class="pay-row"><span>Первый взнос (${quote.percent}%)</span><b>${money(depositCents / 100)}</b></div>
+            <div class="pay-row"><span>Остаток</span><b>${money(remainder / 100)}</b></div>
+            <div class="pay-month"><span>В месяц · ${terms.months} мес.</span><b>${money(monthCents / 100)}</b></div>`
+          : `<div class="pay-month"><span>100% оплата наличными</span><b>${money(totalCents / 100)}</b></div>`}`;
+        $("#commercialSchedule", body).hidden = !quote;
+        $("#commercialScheduleBody", body).innerHTML = quote ? `<table><thead><tr><th scope="col">Платёж</th><th scope="col">Сумма</th></tr></thead><tbody>
+          <tr><th scope="row">Первый взнос</th><td>${money(depositCents / 100)}</td></tr>
+          ${Array.from({length: terms.months}, (_, i) => `<tr><th scope="row">${i + 1} месяц</th>
+            <td>${money((i === terms.months - 1 ? lastMonthCents : monthCents) / 100)}</td></tr>`).join("")}</tbody></table>
+          <p class="note">График ориентировочный. Даты уточняются при оформлении.</p>` : "";
+        const option = quote ? `рассрочка на ${terms.months} месяцев, взнос ${quote.percent}%` : "100% оплата наличными";
+        $("#commercialRoomWa", body).href = waHref(`Здравствуйте! Интересует помещение №${room.number}, ${area} м², блок ${room.block}, лот ${lot}, Ош Сити. Вариант оплаты: ${option}.`);
+      }
+      modes.forEach(button => button.addEventListener("click", () => showPayment(button.dataset.commercialPay)));
+      if (plan) $("#commercialOpenPlan", body).addEventListener("click", () => openZoom(plan));
+      showPayment("50");
+    });
   }
 
   function renderCommercialQuote() {
@@ -274,14 +350,19 @@
       .forEach(([block, lot]) => select.add(new Option(`Лот ${lot} · блок ${block}`, block)));
     select.value = "63";
     select.addEventListener("change", selectCommercialBlock);
-    $("#commercialRoomCards").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-commercial-room]");
-      if (!button) return;
-      const roomSelect = $("#commercialRoom");
-      roomSelect.value = button.dataset.commercialRoom;
-      roomSelect.dispatchEvent(new Event("change"));
-      $("#commercialTitle").scrollIntoView({ behavior: "smooth", block: "center" });
-    });
+    const cards = $("#commercialRoomCards");
+    function chooseRoom(event) {
+      const card = event.target.closest("[data-commercial-room]");
+      if (!card) return;
+      if (event.type === "keydown") {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+      }
+      const room = commercialInventory?.rooms.find(item => item.id === card.dataset.commercialRoom);
+      if (room) openCommercialRoom(room);
+    }
+    cards.addEventListener("click", chooseRoom);
+    cards.addEventListener("keydown", chooseRoom);
     $("#commercialRoom").addEventListener("change", (event) => {
       const room = commercialInventory?.rooms.find((item) => item.id === event.target.value);
       $("#commercialArea").value = room?.area ?? "";

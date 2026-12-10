@@ -1092,12 +1092,12 @@ html.big .infra li span, html.big .infra li b { font-size: 18px; } html.big .inf
 #commercialUpdated:empty { display: none; }
 
 #commercialRoomCards { margin: 20px 0; }
-.commercial-room-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
-.commercial-room-card { overflow: hidden; border: 1px solid #d1d9d4; border-radius: 14px; }
-.commercial-room-image { display: flex; justify-content: center; padding: 14px; height: 210px; background: #f5f7f5; }
-.commercial-room-image img { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
-.commercial-room-body { padding: 15px; }
-.commercial-room-body h4, .commercial-room-body p { margin: 0 0 9px; }
-.commercial-room-body h5 { margin: 10px 0 4px; }
-.commercial-room-body details { margin: 0 0 12px; }
-.commercial-room-body summary { cursor: pointer; }
+.commercial-card-open { color: var(--green-700); font-weight: 800; margin-top: 5px; }
+.commercial-manual { margin: 18px 0; }
+.commercial-manual summary { cursor: pointer; font-weight: 800; }
+.commercial-flat-details { display: grid; gap: 14px; align-content: start; }
+.commercial-flat .flat-head .eyebrow { margin: 0; }
+.commercial-flat-plan { display: block; width: 100%; cursor: zoom-in; }
+.commercial-flat #commercialSheetPay { margin-top: 10px; }
+.commercial-flat .pay-modes button { min-height: 44px; padding-inline: 6px; }
+.commercial-flat #commercialScheduleBody th { text-align: left; }
