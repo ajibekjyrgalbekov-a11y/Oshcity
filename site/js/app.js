@@ -158,6 +158,32 @@
     if (!terms) return;
     $("#commercialTitle").textContent = `Лот ${commercialBlocks[block]} · блок ${block}`;
     $("#commercialHandover").textContent = `Срок сдачи — IV квартал ${terms.year} года`;
+    const lot = commercialBlocks[block];
+    const reference = $("#commercialPlanReference");
+    const available = ["18", "19", "20", "22", "28", "29", "30", "31"].includes(lot);
+    reference.hidden = !available;
+    if (available) {
+      const map = $("#commercialLotMap");
+      const plan = $("#commercialLotPlan");
+      map.src = `img/commercial/map-${lot}.webp`;
+      map.alt = `Лот ${lot} на генеральном плане`;
+      const marker = $("#commercialLotMarker");
+      const position = CFG.blocks[block]?.pos;
+      marker.hidden = !position;
+      if (position) {
+        const positions = Object.values(CFG.blocks).filter((entry) => entry.lot === lot).map((entry) => entry.pos);
+        const xs = positions.map(([x]) => x * GP.w / 100);
+        const ys = positions.map(([, y]) => y * GP.h / 100);
+        const left = Math.round(Math.min(...xs) - 45), right = Math.round(Math.max(...xs) + 45);
+        const top = Math.round(Math.min(...ys) - 42), bottom = Math.round(Math.max(...ys) + 43);
+        marker.style.left = `${(position[0] * GP.w / 100 - left) / (right - left) * 100}%`;
+        marker.style.top = `${(position[1] * GP.h / 100 - top) / (bottom - top) * 100}%`;
+        marker.textContent = block;
+      }
+      plan.src = `img/commercial/plan-${lot}.webp`;
+      plan.alt = `Общий чертёж лота ${lot}`;
+      $("#commercialLotPdf").href = `img/commercial/lot-${lot}.pdf`;
+    }
     const validArea = area > 0 && $("#commercialArea").validity.valid;
     const money = (value) => commercialUsd.format(value);
     const cash = `<article><h4>100% оплата наличными</h4><p>${money(terms.cashRate)}/м²</p>
