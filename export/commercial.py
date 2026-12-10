@@ -18,12 +18,15 @@ async (blocks) => {
     }
     return results;
   }
-  const project = await get("/object/49");
-  const paths = new Map();
-  for (const link of project.querySelectorAll('a[href*="/object/49/"]')) {
-    const block = link.textContent.trim();
-    const path = new URL(link.getAttribute("href"), location.origin).pathname;
-    if (/^\/object\/49\/\d+$/.test(path) && blocks.includes(block)) paths.set(block, path);
+  const observed = {4:5893,5:5894,7:6000,14:5904,15:5905,16:5906,17:5907,18:5748,19:5749,20:5750,102:5882};
+  const paths = new Map(Object.entries(observed).filter(([block]) => blocks.includes(block))
+    .map(([block, id]) => [block, "/object/49/" + id]));
+  const projectLinks = [...document.querySelectorAll("a[href]")]
+    .map(link => ({ text: link.innerText.trim(), path: new URL(link.href).pathname }))
+    .filter(link => /^\/object\/49\/\d+\/?$/.test(link.path));
+  for (const link of projectLinks) {
+    const block = link.text.match(/^(?:блок\s*)?(\d+)\b/i)?.[1];
+    if (block && blocks.includes(block)) paths.set(block, link.path);
   }
   if (!paths.size) throw new Error("Commercial block directory is empty");
   const errors = blocks.filter((block) => !paths.has(block)).map((block) => "missing block " + block);
@@ -77,6 +80,9 @@ def export_commercial(page, root, updated):
     source = (root / "site/js/app.js").read_text(encoding="utf-8")
     match = re.search(r"\bconst commercialBlocks = (\{[^\n]+\});", source)
     blocks = json.loads(match[1].replace("'", '"'))
+    page.goto("https://dbbase.kutstroy.kg/object/49", wait_until="domcontentloaded", timeout=30000)
+    if "/login" in page.url:
+        raise ValueError("Commercial project requires sign-in")
     result = page.evaluate(SCRAPE, list(blocks))
     rows = result["available"]
     errors = result["errors"]
