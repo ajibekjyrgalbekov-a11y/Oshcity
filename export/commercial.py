@@ -6,71 +6,104 @@ from pathlib import Path
 
 SCRAPE = r"""
 async (blocks) => {
-  async function get(path) {
-    const response = await fetch(path);
-    if (!response.ok || new URL(response.url).pathname === "/login") throw new Error("Commercial database request failed");
-    return new DOMParser().parseFromString(await response.text(), "text/html");
+  const wanted = new Set(blocks);
+  const paths = new Map(Object.entries({4:5893,5:5894,6:5895,7:6000,14:5904,15:5905,16:5906,17:5907,18:5748,19:5749,20:5750,102:5882}).map(([b,id]) => [b,`/object/49/${id}`]));
+  const direct = new Map();
+  const directory = new Set();
+  const apt = new Map();
+  async function read(path) {
+    const r = await fetch(path, {signal: AbortSignal.timeout(12000)});
+    if (!r.ok || new URL(r.url).pathname.startsWith('/login')) return null;
+    return new DOMParser().parseFromString(await r.text(), 'text/html');
   }
-  async function batch(items, visit) {
-    const results = [];
-    for (let i = 0; i < items.length; i += 5) {
-      results.push(...await Promise.all(items.slice(i, i + 5).map(visit)));
+  async function batch(list, visit) {
+    for (let i=0; i<list.length; i+=8) {
+      await Promise.all(list.slice(i,i+8).map(async item => {try {await visit(item)} catch {}}));
     }
-    return results;
   }
-  const observed = {4:5893,5:5894,7:6000,14:5904,15:5905,16:5906,17:5907,18:5748,19:5749,20:5750,102:5882};
-  const paths = new Map(Object.entries(observed).filter(([block]) => blocks.includes(block))
-    .map(([block, id]) => [block, "/object/49/" + id]));
-  const projectLinks = [...document.querySelectorAll("a[href]")]
-    .map(link => ({ text: link.innerText.trim(), path: new URL(link.href).pathname }))
-    .filter(link => /^\/object\/49\/\d+\/?$/.test(link.path));
-  for (const link of projectLinks) {
-    const block = link.text.match(/^(?:блок\s*)?(\d+)\b/i)?.[1];
-    if (block && blocks.includes(block)) paths.set(block, link.path);
-  }
-  if (!paths.size) throw new Error("Commercial block directory is empty");
-  const errors = blocks.filter((block) => !paths.has(block)).map((block) => "missing block " + block);
-  const candidates = (await batch([...paths], async ([block, path]) => {
-    let doc;
-    try {
-      doc = await get(path);
-    } catch {
-      errors.push("unreadable block " + block);
-      return [];
-    }
-    if (!doc.querySelector('select[name="fstatus"], input[name="fname"]')) {
-      errors.push("unexpected block page " + block);
-      return [];
-    }
-    const rooms = new Map();
-    for (const link of doc.querySelectorAll('a[href*="/kvartiry/"]')) {
-      const label = link.textContent.replace(/\s+/g, " ").trim();
+  function links(doc, base, block) {
+    for (const a of doc.querySelectorAll('a[href]')) {
+      const url = new URL(a.getAttribute('href'),base);
+      if (url.origin !== location.origin) continue;
+      const path = url.pathname;
+      const label = (a.innerText || a.textContent || '').replace(/\s+/g,' ').trim();
+      if (/^\/object\/49\/\d+\/?$/.test(path)) {
+        const b = label.match(/^(?:блок\s*)?(\d+)\b/i)?.[1] || block;
+        if(wanted.has(b) && !paths.has(b)) paths.set(b,path);
+      }
+      if (path === '/object/49' && url.searchParams.has('page')) directory.add(url.href);
+      const id = path.match(/^\/kvartiry\/(\d+)$/)?.[1];
+      if (!id) continue;
+      const apartment = label.match(/^(\d+)-б,/);
+      if (apartment && wanted.has(apartment[1]) && !apt.has(apartment[1])) apt.set(apartment[1],id);
       const match = label.match(/^(\d+)\s*НП\s*\(\s*(\d+(?:[.,]\d+)?)\s*м[²2]\s*\)$/i);
-      if (!match) continue;
-      const url = new URL(link.getAttribute("href"), location.origin);
-      const id = url.pathname.match(/^\/kvartiry\/(\d+)$/)?.[1];
-      if (id) rooms.set(id, { id, block, number: match[1], area: Number(match[2].replace(",", ".")) });
+      if (match) direct.set(id, {
+        block: block || direct.get(id)?.block || null,
+        number: match[1],
+        area: Number(match[2].replace(",", "."))
+      });
     }
-    return [...rooms.values()];
-  })).flat();
-  if (!candidates.length) throw new Error("No commercial rooms recognized; " + errors.join(", "));
-  const available = (await batch(candidates, async (room) => {
+  }
+  links(document,location.href);
+  const routes = [0,1,2,3,4,5,6].map(room => `/object/49/6013?fname=&fstatus=0&fcurator=0&fetaj=0&froom=${room}&blokradio=1`);
+  const variants = [1,3].map(status => `/object/49/6013?fname=&fstatus=${status}&fcurator=0&fetaj=0&froom=0&blokradio=1`);
+  await batch([...directory,...routes,...variants],async path => {
+    const doc=await read(path);
+    if(doc) links(doc,new URL(path,location.origin));
+  });
+  await batch([...apt].filter(([b])=>!paths.has(b)),async ([b,id]) => {
+    const path='/kvartiry/'+id, doc=await read(path);
+    if(doc) links(doc,new URL(path,location.origin),b);
+  });
+  const target = new Set(blocks.filter(block => !paths.has(block)));
+  const nearby = new Set();
+  for (const [block,path] of paths) {
+    if (![...target].some(b => !paths.has(b) && Math.abs(Number(block) - Number(b)) <= 2)) continue;
+    const id = +path.replace(/\/$/, "").split("/").pop();
+    if (!id) continue;
+    for (let diff = -5; diff <= 5; diff++) nearby.add(id + diff);
+  }
+  await batch([...nearby], async id => {
+    const path = "/object/49/" + id;
+    const doc = await read(path);
+    if (!doc || !doc.querySelector('select[name="fstatus"], input[name="fname"]')) return;
+    const breadcrumb = [...doc.querySelectorAll('.breadcrumb li, [aria-label="breadcrumb"] li, [aria-label="Breadcrumb"] li')]
+      .map(li => li.textContent.trim()).at(-1);
+    const b = breadcrumb?.match(/^(?:блок\s*)?(\d+)$/i)?.[1];
+    if (target.has(b)) paths.set(b,path);
+  });
+  const checked = new Set();
+  const available = [];
+  const errors = new Set();
+  await batch([...paths], async ([b,path])=>{
+    const doc=await read(path);
+    if(!doc || !doc.querySelector('select[name="fstatus"], input[name="fname"]')) return;
+    checked.add(b);
+    links(doc,new URL(path,location.origin),b);
+  });
+  await batch([...direct], async ([id,room])=>{
+    let block = room.block;
     try {
-    const doc = await get("/kvartiry/" + room.id);
-    const fields = new Map([...doc.querySelectorAll("tr")].map(row =>
-      [...row.querySelectorAll("td,th")].slice(0, 2).map(cell => cell.textContent.replace(/\s+/g, " ").trim())));
-    const status = fields.get("Статус:");
-    if (!status || fields.get("Блок:") !== room.block) {
-      errors.push("unexpected detail for " + room.id + " in block " + room.block);
-      return null;
-    }
-    return /^не\s+продан$/i.test(status) ? room : null;
+      const doc = await read("/kvartiry/" + id);
+      if (!doc) throw Error();
+      const fields = new Map([...doc.querySelectorAll("tr")].map(row =>
+        [...row.querySelectorAll("td,th")].slice(0,2).map(cell => cell.textContent.replace(/\s+/g, " ").trim())));
+      const actualBlock = fields.get("Блок:");
+      if (!actualBlock || (block && block !== actualBlock)) throw Error();
+      block = actualBlock;
+      if (!wanted.has(block)) return;
+      const number = fields.get("№ подьезда:") || room.number;
+      const area = Number((fields.get("м2:") || "").replace(",", "."));
+      const status = fields.get("Статус:");
+      if (!status || number !== room.number || !Number.isFinite(area) || area !== room.area) throw Error();
+      if (/^не\s+продан$/i.test(status)) available.push({id, block, number, area});
     } catch {
-      errors.push("unreadable detail for " + room.id + " in block " + room.block);
-      return null;
+      if (wanted.has(block)) errors.add(block);
     }
-  })).filter(Boolean);
-  return { available, errors, candidates: candidates.length };
+  });
+  for (const b of errors) checked.delete(b);
+  return {available, checked:[...checked], incomplete:blocks.filter(b => !checked.has(b)), candidates:direct.size};
+
 }
 """
 
@@ -85,21 +118,15 @@ def export_commercial(page, root, updated):
         raise ValueError("Commercial project requires sign-in")
     result = page.evaluate(SCRAPE, list(blocks))
     rows = result["available"]
-    errors = result["errors"]
-    print(f"Commercial read: {result['candidates']} candidates, {len(rows)} available; {', '.join(errors[:12])}", flush=True)
-    if not rows and errors:
-        raise ValueError("No confirmed commercial inventory; " + ", ".join(errors[:12]))
+    checked = result["checked"]
+    incomplete = result["incomplete"]
+    if len(checked) < len(blocks) / 2 or not result["candidates"]:
+        raise ValueError(f"Commercial inventory incomplete: {len(checked)} of {len(blocks)} blocks")
+    print(f"Commercial read: {len(checked)} blocks checked, {len(rows)} available; "
+          f"unverified blocks: {', '.join(incomplete) or 'none'}", flush=True)
     output = root / "site/data/commercial.json"
-    if not rows and output.exists() and json.loads(output.read_text(encoding="utf-8")).get("rooms"):
-        raise ValueError("Commercial inventory unexpectedly returned no available rooms")
-    if errors and output.exists():
-        previous = json.loads(output.read_text(encoding="utf-8"))
-        failed_blocks = {re.search(r"(?:block|page) (\d+)$", error)[1] for error in errors
-                         if re.search(r"(?:block|page) (\d+)$", error)}
-        ids = {room["id"] for room in rows}
-        rows.extend(room for room in previous["rooms"] if room["block"] in failed_blocks and room["id"] not in ids)
     rows.sort(key=lambda room: (int(room["block"]), int(room["number"]), int(room["id"])))
     temporary = output.with_suffix(".tmp")
-    temporary.write_text(json.dumps({"updated": updated, "rooms": rows}, ensure_ascii=False), encoding="utf-8")
+    temporary.write_text(json.dumps({"updated": updated, "rooms": rows, "checkedBlocks": checked}, ensure_ascii=False), encoding="utf-8")
     os.replace(temporary, output)
     return len(rows)

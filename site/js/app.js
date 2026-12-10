@@ -143,13 +143,63 @@
   // ---------- генплан ----------
   // Генплан целиком; при выборе блока — плавный «наезд» камеры на этот блок, потом квартиры.
   const GP = { w: 3308, h: 1806, src: "img/photos/genplan.webp" };
-  const commercialBlocks = {'120': '31', '121': '31', '122': '31', '104': '30', '105': '30', '106': '30', '107': '30', '88': '29', '89': '29', '90': '29', '63': '28', '64': '28', '65': '28', '66': '28', '67': '28', '131': '22', '132': '22', '133': '22', '134': '22', '117': '21', '118': '21', '119': '21', '100': '20', '101': '20', '102': '20', '103': '20', '85': '19', '86': '19', '87': '19', '58': '18', '59': '18', '60': '18', '61': '18', '62': '18', '128': '22', '129': '22', '130': '22', '53': '18', '54': '18', '55': '18', '56': '18', '57': '18', '43': '13', '44': '13', '45': '13', '46': '13', '49': '13', '50': '13', '51': '13', '52': '13', '21': '4', '20': '4', '19': '4', '18': '4', '31': '4', '30': '4', '14': '3', '15': '3', '16': '3', '17': '3', '4': '3', '5': '3'};
+  const commercialBlocks = {'120': '31', '121': '31', '122': '31', '104': '30', '105': '30', '106': '30', '107': '30', '88': '29', '89': '29', '90': '29', '63': '28', '64': '28', '65': '28', '66': '28', '67': '28', '131': '22', '132': '22', '133': '22', '134': '22', '117': '21', '118': '21', '119': '21', '100': '20', '101': '20', '102': '20', '103': '20', '85': '19', '86': '19', '87': '19', '58': '18', '59': '18', '60': '18', '61': '18', '62': '18', '128': '22', '129': '22', '130': '22', '53': '18', '54': '18', '55': '18', '56': '18', '57': '18', '43': '13', '44': '13', '45': '13', '46': '13', '49': '13', '50': '13', '51': '13', '52': '13', '21': '4', '20': '4', '19': '4', '18': '4', '31': '4', '30': '4', '14': '3', '15': '3', '16': '3', '17': '3', '4': '3', '5': '3', '28': '4', '29': '4', '6': '3', '7': '3'};
   const commercialTerms = [
     { year: 2027, months: 36, cashRate: 1600, rates: [1800, 2000], blocks: [63,64,65,66,67,88,89,90,104,105,106,107,120,121,122] },
-    { year: 2028, months: 48, cashRate: 1500, rates: [1700, 1900], blocks: [58,59,60,61,62,85,86,87,100,101,102,103,117,118,119,131,132,133,134] },
+    { year: 2028, months: 48, cashRate: 1500, rates: [1700, 1900], blocks: [6,7,28,29,58,59,60,61,62,85,86,87,100,101,102,103,117,118,119,131,132,133,134] },
     { year: 2028, months: 48, cashRate: 1600, rates: [1800, 2000], blocks: [53,54,55,56,57,128,129,130,43,44,45,46,49,50,51,52,21,20,19,18,31,30,14,15,16,17,4,5] }
   ];
   const commercialUsd = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+
+  const commercialRoomPlans = new Map([
+    ["178747", { block: "102", number: "38", area: 103.58 }],
+    ["178748", { block: "102", number: "39", area: 109.08 }],
+    ["178749", { block: "102", number: "40", area: 73.74 }],
+    ["178750", { block: "102", number: "41", area: 110.29 }],
+    ["178751", { block: "102", number: "42", area: 129 }]
+  ]);
+
+  function commercialPayments(area, terms) {
+    return [50, 15].map((percent, i) => {
+      const rate = terms.rates[i];
+      const total = area * rate;
+      const deposit = total * percent / 100;
+      return { percent, rate, total, deposit, monthly: (total - deposit) / terms.months };
+    });
+  }
+
+  function renderCommercialRoomCards(block, rooms) {
+    const section = $("#commercialRoomCards");
+    const terms = commercialTerms.find((group) => group.blocks.includes(Number(block)));
+    const matched = rooms.filter((room) => {
+      const plan = commercialRoomPlans.get(room.id);
+      return plan && plan.block === room.block && plan.number === room.number && plan.area === room.area;
+    });
+    section.hidden = !terms || !matched.length;
+    const list = $(".commercial-room-card-grid", section);
+    list.innerHTML = !terms ? "" : matched.map((room) => {
+      const money = (value) => commercialUsd.format(value);
+      const plan = `img/commercial/room-${room.id}.png`;
+      const installments = commercialPayments(room.area, terms).map(({percent, total, deposit, monthly}) =>
+        `<div><h5>Взнос ${percent}% · ${terms.months} мес.</h5>
+          <dl><dt>Полная цена</dt><dd>${money(total)}</dd>
+          <dt>Первый взнос</dt><dd>${money(deposit)}</dd>
+          <dt>В месяц</dt><dd>${money(monthly)}</dd></dl></div>`).join("");
+      return `<article class="commercial-room-card">
+        <a class="commercial-room-image" href="${plan}" target="_blank" rel="noopener" aria-label="Увеличить фрагмент плана помещения ${room.number}">
+          <img src="${plan}" alt="Фрагмент общего чертежа, помещение ${room.number} НП" loading="lazy">
+        </a>
+        <div class="commercial-room-body">
+          <p>Фрагмент общего чертежа лота</p>
+          <h4>${room.number} НП · ${room.area.toLocaleString("ru-RU")} м²</h4>
+          <p>Лот ${commercialBlocks[block]} · блок ${block} · сдача IV кв. ${terms.year}</p>
+          <p>100% оплата наличными <strong>${money(room.area * terms.cashRate)}</strong></p>
+          <details><summary>Расчёт рассрочки</summary>${installments}</details>
+          <button class="btn btn-gold" type="button" data-commercial-room="${room.id}">Открыть расчёт</button>
+        </div>
+      </article>`;
+    }).join("");
+  }
 
   function renderCommercialQuote() {
     const block = $("#commercialBlock").value;
@@ -188,11 +238,7 @@
     const money = (value) => commercialUsd.format(value);
     const cash = `<article><h4>100% оплата наличными</h4><p>${money(terms.cashRate)}/м²</p>
       ${validArea ? `<dl><dt>Полная стоимость</dt><dd>${money(area * terms.cashRate)}</dd></dl>` : ""}</article>`;
-    $("#commercialPlans").innerHTML = cash + [50, 15].map((percent, i) => {
-      const rate = terms.rates[i];
-      const total = area * rate;
-      const deposit = total * percent / 100;
-      const monthly = (total - deposit) / terms.months;
+    $("#commercialPlans").innerHTML = cash + commercialPayments(area, terms).map(({percent, rate, total, deposit, monthly}) => {
       return `<article><h4>Взнос ${percent}%</h4><p>${money(rate)}/м² · ${terms.months} мес.</p>
         ${validArea ? `<dl><dt>Полная стоимость</dt><dd>${money(total)}</dd>
         <dt>Первый взнос</dt><dd>${money(deposit)}</dd>
@@ -207,11 +253,13 @@
     const block = $("#commercialBlock").value;
     const rooms = commercialInventory.rooms.filter((room) => room.block === block);
     const select = $("#commercialRoom");
-    select.replaceChildren(new Option(rooms.length ? "Выберите помещение" : "Нет свободных помещений", ""));
+    const empty = commercialInventory.checkedBlocks?.includes(block) ? "Нет свободных помещений" : "Наличие по блоку не подтверждено";
+    select.replaceChildren(new Option(rooms.length ? "Выберите помещение" : empty, ""));
     rooms.forEach((room) => select.add(new Option(`№ ${room.number} · ${room.area.toLocaleString("ru-RU")} м²`, room.id)));
     select.disabled = !rooms.length;
     $("#commercialRoomField").hidden = false;
     $("#commercialUpdated").textContent = `Наличие по базе на ${commercialInventory.updated}`;
+    renderCommercialRoomCards(block, rooms);
   }
 
   function selectCommercialBlock() {
@@ -226,6 +274,14 @@
       .forEach(([block, lot]) => select.add(new Option(`Лот ${lot} · блок ${block}`, block)));
     select.value = "63";
     select.addEventListener("change", selectCommercialBlock);
+    $("#commercialRoomCards").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-commercial-room]");
+      if (!button) return;
+      const roomSelect = $("#commercialRoom");
+      roomSelect.value = button.dataset.commercialRoom;
+      roomSelect.dispatchEvent(new Event("change"));
+      $("#commercialTitle").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
     $("#commercialRoom").addEventListener("change", (event) => {
       const room = commercialInventory?.rooms.find((item) => item.id === event.target.value);
       $("#commercialArea").value = room?.area ?? "";
