@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/photos/aerial-sm.webp" media="(max-width: 900px)">
 <link rel="preload" as="image" href="img/photos/aerial.webp" media="(min-width: 901px)">
-<link rel="stylesheet" href="css/style.css?v=20261210commercialdetail">
+<link rel="stylesheet" href="css/style.css?v=20261210commercialfind">
 </head>
 <body>
 
@@ -87,7 +87,36 @@
     <div class="genplan-wrap reveal" id="genplanScroll"></div>
   </section>
 
-<section class="section" id="commercial"><div class="wrap"><h2 class="h2">Коммерческие помещения</h2><p>Выберите нужный блок на генплане или в списке. Наличие помещений уточняется у менеджера.</p>
+<section class="section" id="commercial"><div class="wrap"><h2 class="h2">Коммерческие помещения</h2><p>Подберите помещение по площади и бюджету. <a href="#commercialGenplan">Перейти к генплану</a>.</p>
+      <section id="commercialFind" aria-labelledby="commercialFindHeading">
+        <h3 id="commercialFindHeading">Найдите коммерческое помещение во всех блоках</h3>
+        <div class="find card-glass">
+          <div class="field"><span>Оплата</span>
+            <div class="pay-modes" id="commercialFindPay" role="group" aria-label="Вариант оплаты">
+              <button type="button" class="on" data-commercial-find-pay="50" aria-pressed="true">Взнос 50%</button>
+              <button type="button" data-commercial-find-pay="15" aria-pressed="false">Взнос 15%</button>
+              <button type="button" data-commercial-find-pay="cash" aria-pressed="false">Наличными</button>
+            </div>
+          </div>
+          <label class="field"><span id="commercialFindBudgetLabel">В месяц до: <b id="commercialFindBudgetOut">любой суммы</b></span>
+            <input type="range" id="commercialFindBudget" min="0" max="100" step="100" value="100"></label>
+          <div class="find-row">
+            <label class="field field-hand"><span>Срок сдачи</span><select id="commercialFindHand">
+              <option value="">Любой</option><option value="2027">IV кв. 2027</option><option value="2028">IV кв. 2028</option>
+            </select></label>
+            <label class="field"><span>Площадь</span><select id="commercialFindArea"><option value="">Все площади</option></select></label>
+            <label class="field"><span>Блок</span><select id="commercialFindBlock"><option value="">Все блоки</option></select></label>
+            <label class="field field-sort"><span>Сортировка</span><select id="commercialFindSort">
+              <option value="price">Сначала дешевле</option><option value="areaDesc">Больше площадь</option><option value="areaAsc">Меньше площадь</option>
+            </select></label>
+          </div>
+          <p class="find-count" id="commercialFindCount" aria-live="polite">Загружаем помещения…</p>
+          <button class="link" id="commercialFindReset" type="button">Сбросить фильтры</button>
+        </div>
+        <div class="cards" id="commercialFindCards"></div>
+        <div class="more"><button class="btn btn-outline" id="commercialFindMore" type="button" hidden>Показать ещё</button></div>
+      </section>
+      <h3>Генплан коммерческих помещений</h3>
       <div class="genplan-wrap commercial-map" id="commercialGenplan"></div>
       <div class="commercial-quote" id="commercialQuote">
         <h3 id="commercialTitle">Условия по блоку</h3>
@@ -317,6 +346,6 @@
 <script src="js/visitor.js?v=20261111135350" defer></script>
 <script src="js/view3d.js?v=20261111135350" defer></script>
 <script src="js/find-area.js?v=20261201block" defer></script>
-<script src="js/app.js?v=20261210commercialdetail" defer></script>
+<script src="js/app.js?v=20261210commercialfind" defer></script>
 </body>
 </html>

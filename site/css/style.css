@@ -1101,3 +1101,10 @@ html.big .infra li span, html.big .infra li b { font-size: 18px; } html.big .inf
 .commercial-flat #commercialSheetPay { margin-top: 10px; }
 .commercial-flat .pay-modes button { min-height: 44px; padding-inline: 6px; }
 .commercial-flat #commercialScheduleBody th { text-align: left; }
+
+#commercialFind { margin: 24px 0 32px; }
+#commercialFindPay button { min-height: 44px; padding: 7px 6px; }
+#commercialFind .find-row { grid-column: 1 / -1; }
+#commercialFind .find-count { grid-column: auto; }
+#commercialFindReset { justify-self: start; }
+@media (min-width: 900px) { #commercialFindReset { justify-self: end; } }

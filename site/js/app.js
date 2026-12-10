@@ -175,32 +175,37 @@
     return `img/commercial/${plan.file || `room-${room.id}.png`}`;
   }
 
+  function commercialCardHtml(room, terms, mode = "50", quote = commercialPayments(room.area, terms)[mode === "15" ? 1 : 0]) {
+    const plan = commercialPlanPath(room);
+    const cash = commercialUsd.format(room.area * terms.cashRate);
+    const monthly = commercialUsd.format(quote.monthly);
+    return `<article class="card" data-commercial-room="${room.id}" data-commercial-mode="${mode}" tabindex="0" role="button"
+      aria-label="Помещение №${room.number}, ${fmtArea(room.area)} м². Открыть расчёт">
+      <div class="card-plan">
+        ${plan ? `<img src="${plan}" alt="Фрагмент чертежа помещения №${room.number}" loading="lazy" decoding="async">` : `<span class="card-meta">Планировка по запросу</span>`}
+        <span class="card-tag">№ ${room.number} НП</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${fmtArea(room.area)} м² · помещение №${room.number}</div>
+        <div class="card-meta">Блок ${room.block} · лот ${commercialBlocks[room.block]} · сдача IV кв. ${terms.year}</div>
+        ${mode === "cash" ? `<div class="card-month"><b>${cash}</b><span>наличными</span></div>
+          <div class="card-total">${commercialUsd.format(terms.cashRate)} за м²</div>`
+        : `<div class="card-month"><b>${monthly}</b><span>в месяц</span></div>
+          <div class="card-total">Взнос ${quote.percent}% · ${terms.months} мес.</div>
+          <div class="card-total">Наличными ${cash}</div>`}
+        <span class="commercial-card-open">Планировка и расчёт →</span>
+      </div>
+    </article>`;
+  }
+
   function renderCommercialRoomCards(block, rooms) {
     const section = $("#commercialRoomCards");
     const terms = commercialTerms.find((group) => group.blocks.includes(Number(block)));
     section.hidden = !terms || !rooms.length;
-    $(".cards", section).innerHTML = !terms ? "" : rooms.map((room) => {
-      const plan = commercialPlanPath(room);
-      const [pay] = commercialPayments(room.area, terms);
-      return `<article class="card" data-commercial-room="${room.id}" tabindex="0" role="button"
-        aria-label="Помещение №${room.number}, ${fmtArea(room.area)} м². Открыть расчёт">
-        <div class="card-plan">
-          ${plan ? `<img src="${plan}" alt="Фрагмент чертежа помещения №${room.number}" loading="lazy" decoding="async">` : `<span class="card-meta">Планировка по запросу</span>`}
-          <span class="card-tag">№ ${room.number} НП</span>
-        </div>
-        <div class="card-body">
-          <div class="card-title">${fmtArea(room.area)} м² · помещение №${room.number}</div>
-          <div class="card-meta">Блок ${block} · лот ${commercialBlocks[block]} · сдача IV кв. ${terms.year}</div>
-          <div class="card-month"><b>${commercialUsd.format(pay.monthly)}</b><span>в месяц</span></div>
-          <div class="card-total">Взнос 50% · ${terms.months} мес.</div>
-          <div class="card-total">Наличными ${commercialUsd.format(room.area * terms.cashRate)}</div>
-          <span class="commercial-card-open">Планировка и расчёт →</span>
-        </div>
-      </article>`;
-    }).join("");
+    $(".cards", section).innerHTML = !terms ? "" : rooms.map(room => commercialCardHtml(room, terms)).join("");
   }
 
-  function openCommercialRoom(room) {
+  function openCommercialRoom(room, initialMode = "50") {
     const terms = commercialTerms.find((group) => group.blocks.includes(Number(room.block)));
     if (!terms) return;
     const plan = commercialPlanPath(room);
@@ -273,7 +278,7 @@
       }
       modes.forEach(button => button.addEventListener("click", () => showPayment(button.dataset.commercialPay)));
       if (plan) $("#commercialOpenPlan", body).addEventListener("click", () => openZoom(plan));
-      showPayment("50");
+      showPayment(initialMode);
     });
   }
 
@@ -344,13 +349,109 @@
     renderCommercialQuote();
   }
 
+  function bindCommercialFind() {
+    const find = $("#commercialFind");
+    const results = $("#commercialFindCards");
+    const status = $("#commercialFindCount");
+    const budget = $("#commercialFindBudget");
+    const hand = $("#commercialFindHand");
+    const area = $("#commercialFindArea");
+    const block = $("#commercialFindBlock");
+    const sort = $("#commercialFindSort");
+    const moreButton = $("#commercialFindMore");
+    const emptyBudget = $("#commercialFindBudgetOut");
+    const choices = window.FindArea;
+    let mode = "50", shown = 0, matches = [], entries = [];
+    const formatter = commercialUsd;
+
+    function displayMore() {
+      const next = matches.slice(shown, shown + PAGE);
+      results.insertAdjacentHTML("beforeend", next.map(({room, terms, quote}) =>
+        commercialCardHtml(room, terms, mode, quote)).join(""));
+      shown += next.length;
+      moreButton.hidden = shown >= matches.length;
+    }
+
+    function apply() {
+      if (!commercialInventory) return;
+      const cap = Number(budget.value) === Number(budget.max) ? Infinity : Number(budget.value);
+      emptyBudget.textContent = Number.isFinite(cap) ? formatter.format(cap) : "любой суммы";
+      const pool = entries.filter(e => (!hand.value || String(e.terms.year) === hand.value) && e.price <= cap);
+      const narrow = choices.narrowFilters(pool.map(e => ({b: e.room.block, a: e.room.area})), area.value, block.value);
+      area.innerHTML = '<option value="">Все площади</option>' + narrow.areas.map(([value, count]) =>
+        `<option value="${value}">${choices.areaLabel(value)} · ${count}</option>`).join("");
+      block.innerHTML = '<option value="">Все блоки</option>' + narrow.blocks.map(([id, count]) =>
+        `<option value="${id}">Блок ${id} · лот ${commercialBlocks[id]} · ${count}</option>`).join("");
+      area.value = narrow.area;
+      block.value = narrow.block;
+      matches = pool.filter(e => (!narrow.area || choices.areaTenths(e.room.area) === Number(narrow.area))
+        && (!narrow.block || e.room.block === narrow.block));
+      const order = sort.value;
+      matches.sort((a, b) => {
+        const difference = order === "areaDesc" ? b.room.area - a.room.area : order === "areaAsc" ? a.room.area - b.room.area : 0;
+        return difference || a.price - b.price || Number(a.room.block) - Number(b.room.block)
+          || Number(a.room.number) - Number(b.room.number);
+      });
+      const count = matches.length;
+      status.textContent = count
+        ? `Найдено ${count} ${plural(count, "помещение", "помещения", "помещений")}`
+        : "Свободных помещений по этим условиям нет. Увеличьте бюджет или измените фильтры.";
+      results.replaceChildren();
+      shown = 0;
+      displayMore();
+    }
+
+    function refresh(resetBudget = false) {
+      if (!commercialInventory) {
+        status.textContent = "Не удалось загрузить список. Уточните наличие у менеджера.";
+        return;
+      }
+      entries = commercialInventory.rooms.flatMap(room => {
+        const terms = commercialTerms.find(group => group.blocks.includes(Number(room.block)));
+        if (!terms) return [];
+        const quote = commercialPayments(room.area, terms)[mode === "15" ? 1 : 0];
+        return [{ room, terms, quote, price: mode === "cash" ? room.area * terms.cashRate : quote.monthly }];
+      });
+      if (resetBudget) {
+        const step = mode === "cash" ? 5000 : 100;
+        const prices = entries.map(e => e.price);
+        budget.step = step;
+        budget.min = prices.length ? Math.max(0, Math.floor(Math.min(...prices) / step) * step - step) : 0;
+        budget.max = prices.length ? (Math.ceil(Math.max(...prices) / step) + 1) * step : step;
+        budget.value = budget.max;
+        $("#commercialFindBudgetLabel").firstChild.textContent = mode === "cash" ? "Полная цена до: " : "В месяц до: ";
+      }
+      apply();
+    }
+
+    $("#commercialFindPay").addEventListener("click", (event) => {
+      const option = event.target.closest("[data-commercial-find-pay]");
+      if (!option) return;
+      mode = option.dataset.commercialFindPay;
+      $$("[data-commercial-find-pay]", find).forEach(button => {
+        button.classList.toggle("on", button === option);
+        button.setAttribute("aria-pressed", button === option);
+      });
+      refresh(true);
+    });
+    budget.addEventListener("input", apply);
+    [hand, area, block, sort].forEach(control => control.addEventListener("change", apply));
+    moreButton.addEventListener("click", displayMore);
+    $("#commercialFindReset").addEventListener("click", () => {
+      hand.value = ""; area.value = ""; block.value = ""; sort.value = "price";
+      $("#commercialFindPay [data-commercial-find-pay='50']").click();
+    });
+    return refresh;
+  }
+
   function initCommercial() {
+    const refreshFind = bindCommercialFind();
     const select = $("#commercialBlock");
     Object.entries(commercialBlocks).sort((a, b) => Number(a[1]) - Number(b[1]) || Number(a[0]) - Number(b[0]))
       .forEach(([block, lot]) => select.add(new Option(`Лот ${lot} · блок ${block}`, block)));
     select.value = "63";
     select.addEventListener("change", selectCommercialBlock);
-    const cards = $("#commercialRoomCards");
+    const section = $("#commercial");
     function chooseRoom(event) {
       const card = event.target.closest("[data-commercial-room]");
       if (!card) return;
@@ -359,10 +460,10 @@
         event.preventDefault();
       }
       const room = commercialInventory?.rooms.find(item => item.id === card.dataset.commercialRoom);
-      if (room) openCommercialRoom(room);
+      if (room) openCommercialRoom(room, card.dataset.commercialMode);
     }
-    cards.addEventListener("click", chooseRoom);
-    cards.addEventListener("keydown", chooseRoom);
+    section.addEventListener("click", chooseRoom);
+    section.addEventListener("keydown", chooseRoom);
     $("#commercialRoom").addEventListener("change", (event) => {
       const room = commercialInventory?.rooms.find((item) => item.id === event.target.value);
       $("#commercialArea").value = room?.area ?? "";
@@ -372,17 +473,21 @@
       if (!response.ok) throw new Error("Commercial inventory unavailable");
       return response.json();
     }).then((inventory) => {
-      if (!Array.isArray(inventory.rooms) || !inventory.updated) return;
+      if (!Array.isArray(inventory.rooms) || !inventory.updated) throw new Error("Invalid commercial inventory");
       commercialInventory = inventory;
       renderCommercialRooms();
-    }).catch(() => {});
+      refreshFind(true);
+    }).catch(() => refreshFind());
     fetch("data/commercial-plans.json", { cache: "no-cache" }).then((response) => {
       if (!response.ok) throw new Error("Commercial plan directory unavailable");
       return response.json();
     }).then((plans) => {
       for (const [id, plan] of Object.entries(plans)) commercialRoomPlans.set(id, plan);
       const block = $("#commercialBlock").value;
-      if (commercialInventory) renderCommercialRoomCards(block, commercialInventory.rooms.filter((room) => room.block === block));
+      if (commercialInventory) {
+        renderCommercialRoomCards(block, commercialInventory.rooms.filter((room) => room.block === block));
+        refreshFind();
+      }
     }).catch(() => {});
     $("#commercialArea").addEventListener("input", () => {
       $("#commercialRoom").value = "";
