@@ -7,7 +7,6 @@ jobs:
   audit:
     if: github.ref == 'refs/heads/audit/kut-commercial-20261210'
     runs-on: ubuntu-latest
-    environment: github-pages
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
