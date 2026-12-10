@@ -179,7 +179,7 @@
     const list = $(".commercial-room-card-grid", section);
     list.innerHTML = !terms ? "" : matched.map((room) => {
       const money = (value) => commercialUsd.format(value);
-      const plan = `img/commercial/room-${room.id}.png`;
+      const plan = `img/commercial/${commercialRoomPlans.get(room.id).file || `room-${room.id}.png`}`;
       const installments = commercialPayments(room.area, terms).map(({percent, total, deposit, monthly}) =>
         `<div><h5>Взнос ${percent}% · ${terms.months} мес.</h5>
           <dl><dt>Полная цена</dt><dd>${money(total)}</dd>
@@ -294,6 +294,14 @@
       if (!Array.isArray(inventory.rooms) || !inventory.updated) return;
       commercialInventory = inventory;
       renderCommercialRooms();
+    }).catch(() => {});
+    fetch("data/commercial-plans.json", { cache: "no-cache" }).then((response) => {
+      if (!response.ok) throw new Error("Commercial plan directory unavailable");
+      return response.json();
+    }).then((plans) => {
+      for (const [id, plan] of Object.entries(plans)) commercialRoomPlans.set(id, plan);
+      const block = $("#commercialBlock").value;
+      if (commercialInventory) renderCommercialRoomCards(block, commercialInventory.rooms.filter((room) => room.block === block));
     }).catch(() => {});
     $("#commercialArea").addEventListener("input", () => {
       $("#commercialRoom").value = "";
