@@ -6,7 +6,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from export import ci_login
 
-BLOCKS = "120 121 122 104 105 106 107 88 89 90 63 64 65 66 67 131 132 133 134 117 118 119 100 101 102 103 85 86 87 58 59 60 61 62 130 129 128 53 54 55 56 57 43 44 45 46 49 50 51 52 21 20 19 18 31 30 14 15 16 17 4 5 29 28 7 6".split()
+BLOCKS = "20 21 127 128 129 130".split()
 JS = r"""
 async (blocks) => {
   const wanted = new Set(blocks);
@@ -53,6 +53,23 @@ async (blocks) => {
     const path='/kvartiry/'+id, doc=await read(path);
     if(doc) links(doc,new URL(path,location.origin),b);
   });
+  const target = new Set(["21","128"]);
+  const nearby = new Set();
+  for (const [block,path] of paths) {
+    if (![...target].some(b => !paths.has(b) && Math.abs(Number(block) - Number(b)) <= 2)) continue;
+    const id = +path.replace(/\/$/, "").split("/").pop();
+    if (!id) continue;
+    for (let diff = -5; diff <= 5; diff++) nearby.add(id + diff);
+  }
+  await batch([...nearby], async id => {
+    const path = "/object/49/" + id;
+    const doc = await read(path);
+    if (!doc || !doc.querySelector('select[name="fstatus"], input[name="fname"]')) return;
+    const breadcrumb = [...doc.querySelectorAll('.breadcrumb li, [aria-label="breadcrumb"] li, [aria-label="Breadcrumb"] li')]
+      .map(li => li.textContent.trim()).at(-1);
+    const b = breadcrumb?.match(/^(?:блок\s*)?(\d+)$/i)?.[1];
+    if (target.has(b)) paths.set(b,path);
+  });
   const checked = new Set();
   const counts = Object.fromEntries(blocks.map(b=>[b,{found:0,free:0,statusUnknown:0}]));
   await batch([...paths],async ([b,path])=>{
@@ -77,7 +94,7 @@ async (blocks) => {
       if(wanted.has(b)){ counts[b].found++; counts[b].statusUnknown++; }
     }
   });
-  return {checked:[...checked],counts, projectPages:directory.size, apartmentLinks:apt.size };
+  return {checked:[...checked],counts, projectPages:directory.size, apartmentLinks:apt.size, resolved:[...paths.keys()] };
 }
 """
 
