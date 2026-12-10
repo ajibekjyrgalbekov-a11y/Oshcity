@@ -25,10 +25,20 @@ async (blocks) => {
     const path = new URL(link.getAttribute("href"), location.origin).pathname;
     if (/^\/object\/49\/\d+$/.test(path) && blocks.includes(block)) paths.set(block, path);
   }
-  if (paths.size !== blocks.length) throw new Error("Commercial block directory is incomplete");
+  if (!paths.size) throw new Error("Commercial block directory is empty");
+  const errors = blocks.filter((block) => !paths.has(block)).map((block) => "missing block " + block);
   const candidates = (await batch([...paths], async ([block, path]) => {
-    const doc = await get(path);
-    if (!doc.querySelector('select[name="fstatus"], input[name="fname"]')) throw new Error("Invalid commercial block page");
+    let doc;
+    try {
+      doc = await get(path);
+    } catch {
+      errors.push("unreadable block " + block);
+      return [];
+    }
+    if (!doc.querySelector('select[name="fstatus"], input[name="fname"]')) {
+      errors.push("unexpected block page " + block);
+      return [];
+    }
     const rooms = new Map();
     for (const link of doc.querySelectorAll('a[href*="/kvartiry/"]')) {
       const label = link.textContent.replace(/\s+/g, " ").trim();
@@ -40,15 +50,24 @@ async (blocks) => {
     }
     return [...rooms.values()];
   })).flat();
-  if (!candidates.length) throw new Error("No commercial rooms recognized");
-  return (await batch(candidates, async (room) => {
+  if (!candidates.length) throw new Error("No commercial rooms recognized; " + errors.join(", "));
+  const available = (await batch(candidates, async (room) => {
+    try {
     const doc = await get("/kvartiry/" + room.id);
     const fields = new Map([...doc.querySelectorAll("tr")].map(row =>
       [...row.querySelectorAll("td,th")].slice(0, 2).map(cell => cell.textContent.replace(/\s+/g, " ").trim())));
     const status = fields.get("Статус:");
-    if (!status || fields.get("Блок:") !== room.block) throw new Error("Commercial room detail did not match the block");
+    if (!status || fields.get("Блок:") !== room.block) {
+      errors.push("unexpected detail for " + room.id + " in block " + room.block);
+      return null;
+    }
     return /^не\s+продан$/i.test(status) ? room : null;
+    } catch {
+      errors.push("unreadable detail for " + room.id + " in block " + room.block);
+      return null;
+    }
   })).filter(Boolean);
+  return { available, errors, candidates: candidates.length };
 }
 """
 
@@ -58,10 +77,21 @@ def export_commercial(page, root, updated):
     source = (root / "site/js/app.js").read_text(encoding="utf-8")
     match = re.search(r"\bconst commercialBlocks = (\{[^\n]+\});", source)
     blocks = json.loads(match[1].replace("'", '"'))
-    rows = page.evaluate(SCRAPE, list(blocks))
+    result = page.evaluate(SCRAPE, list(blocks))
+    rows = result["available"]
+    errors = result["errors"]
+    print(f"Commercial read: {result['candidates']} candidates, {len(rows)} available; {', '.join(errors[:12])}", flush=True)
+    if not rows and errors:
+        raise ValueError("No confirmed commercial inventory; " + ", ".join(errors[:12]))
     output = root / "site/data/commercial.json"
     if not rows and output.exists() and json.loads(output.read_text(encoding="utf-8")).get("rooms"):
         raise ValueError("Commercial inventory unexpectedly returned no available rooms")
+    if errors and output.exists():
+        previous = json.loads(output.read_text(encoding="utf-8"))
+        failed_blocks = {re.search(r"(?:block|page) (\d+)$", error)[1] for error in errors
+                         if re.search(r"(?:block|page) (\d+)$", error)}
+        ids = {room["id"] for room in rows}
+        rows.extend(room for room in previous["rooms"] if room["block"] in failed_blocks and room["id"] not in ids)
     rows.sort(key=lambda room: (int(room["block"]), int(room["number"]), int(room["id"])))
     temporary = output.with_suffix(".tmp")
     temporary.write_text(json.dumps({"updated": updated, "rooms": rows}, ensure_ascii=False), encoding="utf-8")

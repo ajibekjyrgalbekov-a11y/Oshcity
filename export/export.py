@@ -294,7 +294,7 @@ def export_installments(ci=False):
             count = export_commercial(page, ROOT, now_local().strftime("%Y-%m-%d %H:%M"))
             log(f"Commercial rooms available: {count}")
         except Exception as exc:
-            log(f"::warning::Commercial inventory retained: {type(exc).__name__}")
+            print(f"::warning::Commercial inventory retained: {type(exc).__name__}: {str(exc)[:500]}", flush=True)
         ctx.close()
 
     if fetch_failed(payload):
