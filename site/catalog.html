@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Бишкек · Подбор квартир — Ажибек</title><meta name="theme-color" content="#0d3326"><script src="js/gate.js?v=20261124"></script><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="css/catalog.css?v=20261201updated"><script defer src="js/updated.js?v=20261201"></script><script defer src="js/project-calc.js?v=20261124d"></script><script defer src="js/catalog.js?v=20261124d"></script></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Бишкек · Подбор квартир — Ажибек</title><meta name="theme-color" content="#0d3326"><script src="js/gate.js?v=20261124"></script><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="css/catalog.css?v=20261217floor"><script defer src="js/updated.js?v=20261201"></script><script defer src="js/project-calc.js?v=20261124d"></script><script defer src="js/floor-filter.js?v=20261217floor"></script><script defer src="js/catalog.js?v=20261217floor"></script></head>
 <body><header><a class="brand" href="index.html">Ажибек · Недвижимость</a><nav aria-label="Город"><a href="index.html">Ош · Osh City</a><a href="catalog.html" aria-current="page">Бишкек</a><a href="resale.html">Перепродажа</a></nav><p class="menu-updated" id="updatedLine">Квартиры обновлены: 01.12.2026, 10:50</p></header>
 <main><section class="intro"><p class="eyebrow">Бишкек · подбор для клиента</p><h1>Выберите жилой комплекс</h1><p>Откройте объект, чтобы подобрать квартиру по цене, этажу и количеству комнат.</p><small>Курс для расчёта: 1 $ = 88 сом. Менеджер Жыргалбеков Ажибек · ежедневно 9:00–21:00.</small></section>
 <div id="projects" class="projects" aria-label="Жилые комплексы"></div>
@@ -16,7 +16,18 @@
 <input type="hidden" id="down" value="">
 <input type="hidden" id="budget" value="">
 <label>Сортировка<select id="sort"><option value="price">Сначала дешевле</option><option value="floor">Сначала нижние этажи</option><option value="floorDesc">Сначала верхние этажи</option><option value="monthly">Меньше платёж в месяц</option><option value="area">Меньше площадь</option><option value="year">Ближе сдача</option></select></label>
-<button type="reset" class="secondary">Сбросить фильтры</button></form>
+<button type="reset" class="secondary">Сбросить фильтры</button>
+<div class="floor-filter" id="floorFilter" hidden>
+<input type="hidden" id="floorFrom" value=""><input type="hidden" id="floorTo" value="">
+<span class="floor-name" id="floorLabel">Этаж</span>
+<div id="floorChips" class="floor-chips" role="group" aria-labelledby="floorLabel"></div>
+<div id="floorRange" class="floor-range" hidden>
+<label>от<select id="floorFromUi" aria-label="Этаж от"></select></label>
+<label>до<select id="floorToUi" aria-label="Этаж до"></select></label>
+<button type="button" id="floorAll" class="secondary">Все этажи</button>
+</div>
+<p class="floor-hint" id="floorHint"></p>
+</div></form>
 <p id="status" role="status" aria-live="polite">Загружаем актуальные квартиры…</p><p id="updated" class="muted"></p><div id="results" class="results"></div><button id="more" hidden>Показать ещё</button>
 <p class="note">В разделе представлены только свободные 1–2–3-комнатные квартиры. Планировки новых комплексов добавим после проверки соответствия.</p></section></main>
 </body></html>
