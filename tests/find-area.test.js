@@ -80,3 +80,12 @@ const inBlock = FA.narrowFilters(byBlock.d2027, "", sample);
 assert.ok(inBlock.areas.length < y27.areas.length, "a single block has fewer areas than the whole year");
 assert.equal(inBlock.block, sample);
 console.log("Block filter checks passed:", y27.blocks.length, "blocks in 2027,", y28.blocks.length, "in 2028");
+
+// Этаж «с … по …»
+assert.deepEqual(FA.floorChoices([12, 3, 12, 20]), [[3, 1], [12, 2], [20, 1]]);
+assert.equal(FA.inFloorRange(12, "", ""), true);
+assert.equal(FA.inFloorRange(11, "12", ""), false);
+assert.equal(FA.inFloorRange(12, "12", ""), true);
+assert.equal(FA.inFloorRange(16, "12", "15"), false);
+assert.equal(FA.inFloorRange(15, "", "15"), true);
+console.log("Floor filter checks passed");

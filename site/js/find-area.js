@@ -47,7 +47,23 @@
     const nextArea = keepChoice(area, areas);
     return { area: nextArea, block: nextBlock, areas, blocks };
   }
-  const api = { areaTenths, areaLabel, areaChoices, blockChoices, keepChoice, keepArea: keepChoice, narrowFilters };
+  // Этажи для фильтра «с … по …»: [этаж, сколько квартир], по возрастанию.
+  function floorChoices(floors) {
+    const counts = new Map();
+    for (const f of floors) {
+      const key = Number(f);
+      if (Number.isFinite(key)) counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => a[0] - b[0]);
+  }
+  // Квартира подходит, если её этаж в диапазоне; пустая граница — без ограничения.
+  function inFloorRange(floor, from, to) {
+    const f = Number(floor);
+    if (from !== "" && from != null && f < Number(from)) return false;
+    if (to !== "" && to != null && f > Number(to)) return false;
+    return true;
+  }
+  const api = { floorChoices, inFloorRange, areaTenths, areaLabel, areaChoices, blockChoices, keepChoice, keepArea: keepChoice, narrowFilters };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FindArea = api;
 })(typeof window !== "undefined" ? window : globalThis);
