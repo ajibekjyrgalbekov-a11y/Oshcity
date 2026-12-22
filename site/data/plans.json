@@ -4556,6 +4556,364 @@
     "typical": true,
     "src": "same-type"
    }
+  },
+  "16": {
+   "1/47.20/1": {
+    "plan": "pdf08_b43_4720",
+    "typical": true,
+    "src": "same-type"
+   },
+   "2/68.38/2": {
+    "plan": "pdf08_b43_6838",
+    "typical": true,
+    "src": "same-type"
+   },
+   "3/67.30/2": {
+    "plan": "pdf08_b43_6730",
+    "typical": true,
+    "src": "same-type"
+   }
+  },
+  "5": {
+   "9/47.20/1": {
+    "plan": "pdf12_b62_4720",
+    "typical": true,
+    "src": "same-type"
+   },
+   "8/68.38/2": {
+    "plan": "pdf08_b52_6838",
+    "typical": true,
+    "src": "same-type"
+   },
+   "7/67.30/2": {
+    "plan": "pdf08_b52_6730",
+    "typical": true,
+    "src": "same-type"
+   }
+  },
+  "19": {
+   "1/105.72/3": {
+    "plan": "pdf08_b52_10587",
+    "typical": true,
+    "src": "same-type"
+   },
+   "2/67.24/2": {
+    "plan": "pdf08_b52_6816",
+    "typical": true,
+    "src": "same-type"
+   },
+   "3/73.94/2": {
+    "plan": "pdf08_b52_7277",
+    "typical": true,
+    "src": "same-type"
+   },
+   "4/75.06/2": {
+    "plan": "pdf08_b52_7359",
+    "typical": true,
+    "src": "same-type"
+   },
+   "5/68.47/2": {
+    "plan": "pdf08_b52_6730",
+    "typical": true,
+    "src": "same-type"
+   },
+   "6/67.81/2": {
+    "plan": "pdf08_b52_6838",
+    "typical": true,
+    "src": "same-type"
+   },
+   "7/46.94/1": {
+    "plan": "pdf12_b62_4720",
+    "typical": true,
+    "src": "same-type"
+   }
+  },
+  "30": {
+   "1/46.94/1": {
+    "plan": "pdf08_b43_4720",
+    "typical": true,
+    "src": "same-type"
+   },
+   "2/67.81/2": {
+    "plan": "pdf08_b43_6838",
+    "typical": true,
+    "src": "same-type"
+   },
+   "3/68.47/2": {
+    "plan": "pdf08_b43_6730",
+    "typical": true,
+    "src": "same-type"
+   },
+   "4/75.06/2": {
+    "plan": "pdf08_b43_7359",
+    "typical": true,
+    "src": "same-type"
+   },
+   "5/73.94/2": {
+    "plan": "pdf08_b43_7277",
+    "typical": true,
+    "src": "same-type"
+   },
+   "6/67.24/2": {
+    "plan": "pdf08_b43_6816",
+    "typical": true,
+    "src": "same-type"
+   },
+   "7/105.72/3": {
+    "plan": "pdf08_b43_10587",
+    "typical": true,
+    "src": "same-type"
+   }
+  },
+  "33": {
+   "3/60.20/2": {
+    "plan": "pdf16_b96_6020",
+    "typical": true,
+    "src": "same-type"
+   }
+  },
+  "35": {
+   "1/47.20/1": {
+    "plan": "pdf08_b43_4720",
+    "typical": true,
+    "src": "same-type"
+   }
+  },
+  "38": {
+   "1/44.54/1": {
+    "plan": "pdf16_b96_4454",
+    "typical": true,
+    "src": "same-type"
+   },
+   "9/44.54/1": {
+    "plan": "pdf16_b96_4454",
+    "typical": true,
+    "src": "same-type"
+   }
+  },
+  "135": {
+   "4/77.75/2": {
+    "plan": "pdf22_b63_7775",
+    "typical": true,
+    "src": "same-type"
+   },
+   "6/68.59/2": {
+    "plan": "verified22_63_6859",
+    "typical": true,
+    "src": "same-type"
+   }
+  },
+  "136": {
+   "1/51.06/1": {
+    "plan": "pdf22_b65_5117",
+    "typical": true,
+    "src": "same-type"
+   },
+   "6/51.17/1": {
+    "plan": "pdf22_b65_5117",
+    "typical": true,
+    "src": "same-type"
+   }
+  },
+  "138": {
+   "6/74.02/2": {
+    "plan": "verified22_67_7402",
+    "typical": true,
+    "src": "same-type"
+   },
+   "7/52.50/1": {
+    "plan": "verified22_67_5250",
+    "typical": true,
+    "src": "same-type"
+   }
+  },
+  "6": {
+   "6/50.80/1": {
+    "plan": "pdf02_b14_5080m",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "5/50.80/1": {
+    "plan": "pdf02_b14_5080",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "7/53.29/1": {
+    "plan": "pdf02_b14_5329m",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "8/54.17/1": {
+    "plan": "pdf02_b14_5417m",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "3/53.29/1": {
+    "plan": "pdf02_b14_5329",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "9/50.81/1": {
+    "plan": "pdf02_b14_5081m",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "4/50.80/1": {
+    "plan": "pdf02_b14_5080",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "1/50.81/1": {
+    "plan": "pdf02_b14_5081",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "2/54.17/1": {
+    "plan": "pdf02_b14_5417",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   }
+  },
+  "15": {
+   "6/50.80/1": {
+    "plan": "pdf02_b14_5080m",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "5/50.80/1": {
+    "plan": "pdf02_b14_5080",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "7/53.29/1": {
+    "plan": "pdf02_b14_5329m",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "8/54.17/1": {
+    "plan": "pdf02_b14_5417m",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "3/53.29/1": {
+    "plan": "pdf02_b14_5329",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "9/50.81/1": {
+    "plan": "pdf02_b14_5081m",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "4/50.80/1": {
+    "plan": "pdf02_b14_5080",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "1/50.81/1": {
+    "plan": "pdf02_b14_5081",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   },
+   "2/54.17/1": {
+    "plan": "pdf02_b14_5417",
+    "typical": true,
+    "src": "same-type",
+    "match": "block"
+   }
+  },
+  "20": {
+   "1/49.66/1": {
+    "plan": "lot4_bar_5044",
+    "typical": true,
+    "maxFloor": 14,
+    "src": "same-type"
+   },
+   "2/108.69/3": {
+    "plan": "lot4_bar_10977",
+    "typical": true,
+    "maxFloor": 14,
+    "src": "same-type"
+   },
+   "3/78.34/2": {
+    "plan": "lot4_bar_7724",
+    "typical": true,
+    "maxFloor": 14,
+    "src": "same-type"
+   },
+   "4/76.30/2": {
+    "plan": "lot4_bar_7724",
+    "typical": true,
+    "maxFloor": 14,
+    "src": "same-type"
+   },
+   "5/110.49/3": {
+    "plan": "lot4_bar_10977",
+    "typical": true,
+    "maxFloor": 14,
+    "src": "same-type"
+   },
+   "6/50.32/1": {
+    "plan": "lot4_bar_5044",
+    "typical": true,
+    "maxFloor": 14,
+    "src": "same-type"
+   }
+  },
+  "29": {
+   "1/49.66/1": {
+    "plan": "lot4_bar_5044",
+    "typical": true,
+    "maxFloor": 14,
+    "src": "same-type"
+   },
+   "2/108.69/3": {
+    "plan": "lot4_bar_10977",
+    "typical": true,
+    "maxFloor": 14,
+    "src": "same-type"
+   },
+   "3/78.34/2": {
+    "plan": "lot4_bar_7724",
+    "typical": true,
+    "maxFloor": 14,
+    "src": "same-type"
+   },
+   "4/76.30/2": {
+    "plan": "lot4_bar_7724",
+    "typical": true,
+    "maxFloor": 14,
+    "src": "same-type"
+   },
+   "5/110.49/3": {
+    "plan": "lot4_bar_10977",
+    "typical": true,
+    "maxFloor": 14,
+    "src": "same-type"
+   },
+   "6/50.32/1": {
+    "plan": "lot4_bar_5044",
+    "typical": true,
+    "maxFloor": 14,
+    "src": "same-type"
+   }
   }
  }
 }
