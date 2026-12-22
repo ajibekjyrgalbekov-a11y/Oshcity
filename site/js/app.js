@@ -35,7 +35,7 @@
     const plan = e && state.plans.get(e.plan);
     // tol — допуск в м², записанный в самой записи (чертежи из PDF по номеру квартиры, tools/pdf_units)
     const tolerance = e === unit && e?.typical ? (e.tol != null ? Math.round(e.tol * 100) : [1, 2, 3].includes(a.r) ? 200 : 0) : 0;
-    if (plan && !e.approx && plan.rooms === a.r && Math.abs(Math.round(plan.area * 100) - Math.round(a.a * 100)) <= tolerance) return e;
+    if (plan && !e.approx && (plan.rooms === a.r || e.anyRooms) && Math.abs(Math.round(plan.area * 100) - Math.round(a.a * 100)) <= tolerance) return e;
     return posLayout(a);
   }
   // Чертёж по номеру квартиры на этаже: №1 слева от лестницы, дальше по часовой стрелке («Планировки Ош Сити.pdf»).
