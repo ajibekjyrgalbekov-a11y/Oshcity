@@ -101,7 +101,7 @@
   function renderShell() {
     app.innerHTML = `<header class="top"><h1>OSH <b>CITY</b> · кабинет</h1>
         <button id="refresh" title="Обновить">↻</button><button id="logout">Выйти</button></header>
-      <nav class="tabs"><button data-tab="clients">Клиенты</button><button data-tab="stats">Статистика</button><button data-tab="settings">Настройки</button></nav>
+      <nav class="tabs"><button data-tab="clients">Клиенты</button><button data-tab="access">Доступ${waiting() ? ` · ${waiting()}` : ""}</button><button data-tab="stats">Статистика</button><button data-tab="settings">Настройки</button></nav>
       <main id="main"></main>`;
     document.getElementById("refresh").onclick = () => loadData();
     document.getElementById("logout").onclick = async () => { try { await call("logout", { token: st.token }); } catch (e) { /* всё равно выходим */ } dropToken(); st.data = null; renderLogin("Вы вышли из кабинета."); };
@@ -113,6 +113,7 @@
     app.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === st.tab));
     if (st.tab === "clients") renderClients();
     else if (st.tab === "stats") renderStats();
+    else if (st.tab === "access") renderAccess();
     else renderSettings();
   }
 
@@ -177,6 +178,34 @@
         renderClients();
       } catch (x) { if (x.message !== "auth") toast("Не сохранилось, попробуйте ещё раз"); }
       btn.disabled = false;
+    };
+  }
+
+  /* ---------- доступ к сайту через Google ---------- */
+  const waiting = () => ((st.data && st.data.access) || []).filter((a) => a.status === "ждёт").length;
+  function renderAccess() {
+    const main = document.getElementById("main"), all = st.data.access;
+    if (!all) { main.innerHTML = `<div class="empty">Раздел включится после обновления скрипта «Osh City Admin» в Google.</div>`; return; }
+    const group = (title, list, btns) => list.length ? `<h3 style="margin:18px 0 8px">${title} · ${list.length}</h3><div class="list">${list.map((a) => `<div class="client" data-id="${esc(a.id)}">
+        <div class="row"><b>${esc(a.name || a.email)}</b><span class="pill">${esc(a.who)}</span></div>
+        <div class="meta">${esc(a.email)}${a.phone ? ` · <a href="tel:${esc(a.phone.replace(/[^\d+]/g, ""))}">${esc(a.phone)}</a>` : ""}</div>
+        <div class="meta">Запрос ${fmtDate(a.at)}${a.last ? ` · был на сайте ${fmtDate(a.last)}` : ""}</div>
+        <div class="acts" style="margin-top:10px">${btns.map(([d, t, c]) => `<button class="btn ${c}" data-do="${d}">${t}</button>`).join("")}</div></div>`).join("")}</div>` : "";
+    const by = (s) => all.filter((a) => a.status === s);
+    main.innerHTML = updLine() + (all.length ? group("Ждут решения", by("ждёт"), [["allow", "Разрешить", "btn-green"], ["deny", "Отказать", ""]]) +
+      group("Доступ открыт", by("разрешён"), [["deny", "Забрать доступ", ""]]) +
+      group("Отказано", by("отказ"), [["allow", "Разрешить", "btn-green"], ["delete", "Удалить данные", ""]]) : `<div class="empty">Запросов пока нет</div>`);
+    main.onclick = async (e) => {
+      const b = e.target.closest("[data-do]"); if (!b || st.tab !== "access") return;
+      const a = all.find((x) => x.id === b.closest("[data-id]").dataset.id), decision = b.dataset.do;
+      if (decision === "delete" && !confirm(`Удалить данные: ${a.email}? Вернуть их нельзя.`)) return;
+      b.disabled = true;
+      try {
+        const r = await call("accessSet", { token: st.token, id: a.id, decision });
+        if (!r.ok) throw new Error(r.error);
+        if (decision === "delete") all.splice(all.indexOf(a), 1); else a.status = r.status;
+        renderShell(); toast(decision === "allow" ? "Доступ открыт" : decision === "deny" ? "Доступ закрыт" : "Удалено");
+      } catch (x) { b.disabled = false; if (x.message !== "auth") toast("Не сохранилось, попробуйте ещё раз"); }
     };
   }
 
