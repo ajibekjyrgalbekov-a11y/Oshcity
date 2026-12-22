@@ -26,6 +26,7 @@ SCRAPE_JS = r"""
 async (blocks) => {
   const mine = new Set(blocks);
   const res = {};
+  const skipped = {};   // свободные квартиры в блоках, которых нет в config.js
   let matched = 0, form = false;
   for (const st of [1, 3]) for (let r = 1; r <= 6; r++) {
     const url = `/object/49/6013?fname=&fstatus=${st}&fcurator=0&fetaj=0&froom=${r}&blokradio=1`;
@@ -43,11 +44,11 @@ async (blocks) => {
       if (!m) continue;
       matched++;
       const b = m[1].replace('\\', '/');
-      if (!mine.has(b)) continue;
+      if (!mine.has(b)) { if (st === 1) skipped[b] = (skipped[b] || 0) + 1; continue; }
       res[[b, m[2], m[3], m[4]].join('|')] = { b, p: +m[2], f: +m[3], n: +m[4], a: +m[5], r, s: st === 1 ? 'free' : 'booked' };
     }
   }
-  return {ok:true, rows:Object.values(res), matched, form, login:false};
+  return {ok:true, rows:Object.values(res), skipped, matched, form, login:false};
 }
 """
 
@@ -114,6 +115,8 @@ def quote(a, cfg):
     """Тот же расчёт, что в site/js/calc.js (целые сомы). → (цена, в месяц, только_наличные, цена_в_$, срок_сдачи, взнос, месяцев)"""
     tid = cfg.get("blockTerms", {}).get(a["b"])
     t = cfg.get("terms", {}).get(tid) if tid else None
+    if t and t.get("ask"):          # цена по запросу
+        return 0, 0, True, 0, t.get("handover", ""), 0, 0
     area_h = round(a["a"] * 100)
     if not t:
         ppm = next((p for mx, p in cfg["rules"] if a["f"] <= mx), cfg["rules"][-1][1])
@@ -165,7 +168,10 @@ def write_share_pages(free_rows, kv_dir=None):
         total, monthly, cash, total_usd, handover, down, months = quote(a, cfg)
         area = f'{a["a"]:.2f}'.rstrip("0").rstrip(".").replace(".", ",")
         hv = f" Тапшыруу: {handover}." if handover else ""
-        if cash:
+        if cash and not total:
+            title = f'{ROOMS_KG.get(a["r"], "")} батир {area} м² · {a["f"]}-кабат'
+            desc = f'Osh City, {a["b"]}-блок. Баасын жана шарттарын менеджерден тактаңыз.{hv} Менеджер Ажибек.'
+        elif cash:
             title = f'{ROOMS_KG.get(a["r"], "")} батир {area} м² · {a["f"]}-кабат — {fmt(total)} сом'
             desc = f'Osh City, {a["b"]}-блок. Накталай төлөм: {fmt(total)} сом (${fmt(total_usd)}).{hv} Менеджер Ажибек.'
         else:
@@ -303,6 +309,11 @@ def export_installments(ci=False):
         print(f"::warning::Osh City fetch failed; previous apartments kept", flush=True)
         return True
     rows = payload.get("rows") or []
+    skipped = payload.get("skipped") or {}
+    if skipped:
+        text = ", ".join(f"{b} ({n})" for b, n in sorted(skipped.items()))
+        log(f"ПРЕДУПРЕЖДЕНИЕ: есть свободные квартиры в блоках, которых нет в config.js: {text}")
+        print(f"::warning::Blocks missing from config.js with free flats: {text}", flush=True)
 
     rows.sort(key=lambda a: (int(re.match(r"\d+", a["b"]).group()), a["b"], a["p"], a["f"], a["n"]))
     free = sum(a["s"] == "free" for a in rows)

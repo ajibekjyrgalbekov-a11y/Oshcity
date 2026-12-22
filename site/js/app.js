@@ -25,7 +25,7 @@
   const usdOf = (q) => q.totalUsd || toUsd(q.total);
   const mKey = (a) => Calc.monthlyKey(a.q);                  // «сначала дешевле»: квартиры за наличные — после рассрочки
   // короткая цена для списков и сообщений
-  const priceShort = (a) => (a.q.cash ? `${usd(usdOf(a.q))} наличными` : `${fmt(a.q.monthly)} сом/мес`);
+  const priceShort = (a) => (a.q.ask ? "цена по запросу" : a.q.cash ? `${usd(usdOf(a.q))} наличными` : `${fmt(a.q.monthly)} сом/мес`);
   const handoverOf = (b) => { const t = CFG.blocks[b] && CFG.blocks[b].terms; return t && CFG.terms[t] ? CFG.terms[t].handover : CFG.blocks[b] ? CFG.baseHandover || "" : ""; };
   // новые лоты: планировка по блоку и площади (вырезана из PDF, см. tools/new_layouts.py)
   function newLayout(a) {
@@ -119,7 +119,7 @@
     if (!a) return "Здравствуйте! Интересуют квартиры в Osh City. Подскажите, пожалуйста, по наличию и рассрочке.";
     return `Здравствуйте! Интересует квартира в Osh City:\n` +
       `${roomsLabel(a.r)} ${fmtArea(a.a)} м², ${blockName(a.b)}, ${a.f} этаж, кв. №${a.n}\n` +
-      (a.q.cash
+      (a.q.ask ? "Подскажите, пожалуйста, цену и условия оплаты.\n" : a.q.cash
         ? `Цена ${usd(usdOf(a.q))} (${fmt(a.q.total)} сом), оплата наличными${a.q.handover ? ", сдача " + a.q.handover : ""}.\n`
         : `Цена ${a.q.totalUsd ? "" : "≈"}${usd(usdOf(a.q))} (${fmt(a.q.total)} сом), взнос ${fmt(a.q.down)} сом, ${fmt(a.q.monthly)} сом/мес × ${a.q.months} мес.${a.q.handover ? " Сдача " + a.q.handover + "." : ""}\n`) +
       flatLink(a);
@@ -767,7 +767,7 @@
     const hv = handoverOf(b);
     // подсказка под этажами: для новых лотов — их условия вместо цен по этажам
     const tid = CFG.blocks[b].terms, tt = tid && CFG.terms[tid];
-    $("#floorNote").textContent = !tt ? "до 13 этажа — 92 400 сом/м², с 14 этажа — 88 000 сом/м²"
+    $("#floorNote").textContent = tt && tt.ask ? "цену и условия оплаты уточняйте у менеджера" : !tt ? "до 13 этажа — 92 400 сом/м², с 14 этажа — 88 000 сом/м²"
       : tt.plans ? `наличными — $${tt.cashUsd}/м²; рассрочка ${tt.months} мес.: взнос от ${fmt(tt.plans[0].down)} сом — $${tt.plans[0].usd}/м². 1–${tt.cashOnly.maxRooms}-комн. до ${tt.cashOnly.maxFloor} этажа — только наличными`
       : `только наличными — $${tt.cashUsd}/м² (${fmt(tt.cashUsd * CFG.usdRate)} сом)`;
     $("#blockFree").textContent = (n ? `Свободно ${n} ${plural(n, "квартира", "квартиры", "квартир")}` : "") + (hv ? ` · сдача ${hv}` : "");
@@ -819,7 +819,7 @@
   const minByLayout = new Map();
   function cardHtml(a) {
     const key = a.layout ? a.layout.id : a.a;
-    const cheapest = minByLayout.get(a.b + "|" + key) === a.id;
+    const cheapest = !a.q.ask && minByLayout.get(a.b + "|" + key) === a.id;
     const on = state.cmp.includes(a.id);
     return `<article class="card" data-id="${a.id}" tabindex="0" aria-label="${roomsLabel(a.r)} ${fmtArea(a.a)} м², ${priceShort(a)}">
       <div class="card-plan">
@@ -834,7 +834,7 @@
       <div class="card-body">
         <div class="card-title">${fmtArea(a.a)} м² · ${a.f} этаж</div>
         <div class="card-meta">${blockName(a.b)} · лот ${CFG.blocks[a.b].lot} · кв. №${a.n}${a.q.handover ? ` · сдача ${a.q.handover}` : ""}</div>
-        ${a.q.cash
+        ${a.q.ask ? `<div class="card-month"><b>Цена по запросу</b></div>` : a.q.cash
           ? `<div class="card-month"><b>${usd(usdOf(a.q))}</b><span>наличными</span></div>
         <div class="card-total">${fmt(a.q.total)} сом · ${usd(a.q.usd || toUsd(a.q.ppm))} за м²</div>`
           : `<div class="card-month"><b>${fmt(a.q.monthly)}</b><span>сом / мес</span></div>
@@ -1006,7 +1006,7 @@
       const vals = list.map(fn); const b = minIsBest ? Math.min(...vals) : Math.max(...vals);
       return (a) => (list.length > 1 && fn(a) === b ? "best" : "");
     };
-    const bMonth = best((a) => mKey(a)), bArea = best((a) => a.a, false), bTotal = best((a) => a.q.total), bPpm = best((a) => a.q.ppm);
+    const bMonth = best((a) => mKey(a)), bArea = best((a) => a.a, false), bTotal = best((a) => a.q.total || 1e15), bPpm = best((a) => a.q.ppm || 1e15);
     const cols = list.map((a) => `<div class="cmp-col">
       <div class="card-plan">${a.layout ? `<img src="${a.layout.realThumb || a.layout.thumb || a.layout.img}" alt="Планировка ${fmtArea(a.a)} м²">` : ""}</div>
       <div class="cmp-rows">
@@ -1014,9 +1014,9 @@
         <div><span>Площадь</span><b class="${bArea(a)}">${fmtArea(a.a)} м²</b></div>
         <div><span>Этаж</span><b>${a.f}</b></div>
         <div><span>Блок / кв.</span><b>${a.b} / №${a.n}</b></div>
-        <div><span>Цена за м²</span><b class="${bPpm(a)}">${a.q.usd ? usd(a.q.usd) : "≈" + usd(toUsd(a.q.ppm))}<small> ${fmt(a.q.ppm)} сом</small></b></div>
+        ${a.q.ask ? `<div><span>Цена</span><b>по запросу</b></div>` : `<div><span>Цена за м²</span><b class="${bPpm(a)}">${a.q.usd ? usd(a.q.usd) : "≈" + usd(toUsd(a.q.ppm))}<small> ${fmt(a.q.ppm)} сом</small></b></div>
         <div><span>Цена</span><b class="${bTotal(a)}">${a.q.totalUsd ? "" : "≈"}${usd(usdOf(a.q))}<small> ${fmt(a.q.total)} сом</small></b></div>
-        <div><span>В месяц</span><b class="${bMonth(a)}">${a.q.cash ? "наличные" : fmt(a.q.monthly) + " сом"}</b></div>
+        <div><span>В месяц</span><b class="${bMonth(a)}">${a.q.cash ? "наличные" : fmt(a.q.monthly) + " сом"}</b></div>`}
       </div>
       <a class="btn btn-dark" href="#/kv/${a.id}">Подробнее</a>
       <button class="btn btn-outline" data-cmp-remove="${a.id}">Убрать</button>
@@ -1094,6 +1094,10 @@
   // блок оплаты: как раньше для текущих блоков; для новых — наличные и/или рассрочка с ценой в $ по взносу
   function payHtml(q) {
     const hand = q.handover ? `<div class="pay-row"><span>Сдача дома</span><b>${q.handover}</b></div>` : "";
+    if (q.ask) {
+      return `${hand}<div class="pay-month"><span>Стоимость квартиры</span><b>По запросу</b></div>
+        <p class="note" style="margin:0">Цену, срок сдачи и условия оплаты подскажет менеджер в WhatsApp.</p>`;
+    }
     if (q.cash && !q.canInstall) {
       return `${hand}<div class="pay-row"><span>Цена за м²</span><b>${usd(q.usd)} · ${fmt(q.ppm)} сом</b></div>
         <div class="pay-month"><span>Стоимость квартиры</span><b>${usd(q.totalUsd)}</b></div>
@@ -1347,7 +1351,7 @@
     const FA = window.FindArea;
     let all = null, list = [], shown = 0;
     const hands = [["", "Любой"]].concat(
-      Object.entries(CFG.terms || {}).sort((x, y) => x[1].handover.match(/\d{4}/)[0] - y[1].handover.match(/\d{4}/)[0])
+      Object.entries(CFG.terms || {}).filter(([, t]) => t.handover).sort((x, y) => x[1].handover.match(/\d{4}/)[0] - y[1].handover.match(/\d{4}/)[0])
         .map(([id, t]) => [id, t.handover]), [["base", (CFG.baseHandover || "") + " (блоки 152–190)"]]);
     $("#fdHand").innerHTML = hands.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
     const budget = $("#fdBudget");
@@ -1360,13 +1364,13 @@
     };
     const cashQ = (a) => a.qCash || (a.qCash = Calc.quote(a, CFG, { cash: true }));
     const view = (a) => (f.pay === "cash" && !a.q.cash ? Object.assign({}, a, { q: cashQ(a) }) : a);
-    const priceKey = (a) => (f.pay === "cash" ? usdOf(cashQ(a)) : a.q.monthly);
+    const priceKey = (a) => (a.q.ask ? 1e12 : f.pay === "cash" ? usdOf(cashQ(a)) : a.q.monthly);
     const matches = (a) => {
       const blk = CFG.blocks[a.b];
       if (f.pay === "cash" ? !blk.terms : !a.q.canInstall) return false;  // наличные — в новых лотах; рассрочка — где она есть
       if (f.rooms && (f.rooms === 4 ? a.r < 4 : a.r !== f.rooms)) return false;
       if (f.hand && (f.hand === "base" ? blk.terms : blk.terms !== f.hand)) return false;
-      if (f.budget !== Infinity && (f.pay === "cash" ? usdOf(cashQ(a)) : a.q.monthly) > f.budget) return false;
+      if (f.budget !== Infinity && (a.q.ask || (f.pay === "cash" ? usdOf(cashQ(a)) : a.q.monthly) > f.budget)) return false;
       return true;
     };
     const fillNarrow = (pool) => {

@@ -52,6 +52,10 @@
       const months = opts.months != null ? opts.months : cfg.months;
       return Object.assign({ ppm, cash: false, canInstall: true, minDown: cfg.downPayment, handover: cfg.baseHandover || "" }, installment(total, down, months));
     }
+    if (t.ask) {   // цена и условия не заданы — показываем «Цена по запросу»
+      return Object.assign({ terms: t.id, handover: t.handover || "", ask: true, cash: true, canInstall: false, ppm: 0, usd: 0, totalUsd: 0, minDown: 0 },
+        installment(0, 0, 0));
+    }
     const rate = cfg.usdRate;
     const cashPrice = byUsd(apt.a, t.cashUsd, rate);
     const co = t.cashOnly;
@@ -73,7 +77,7 @@
 
   // ключ для сортировки «сначала дешевле» и фильтра бюджета: квартиры только за наличные — после рассрочки
   function monthlyKey(q) {
-    return q.cash ? 1e12 + q.total : q.monthly;
+    return q.ask ? 1e15 : q.cash ? 1e12 + q.total : q.monthly;
   }
 
   function schedule(q) {

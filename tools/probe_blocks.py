@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 from playwright.sync_api import sync_playwright
 import export as E
 
-JS = E.SCRAPE_JS.replace("if (!mine.has(b)) continue;", "")
+JS = E.SCRAPE_JS.replace("if (!mine.has(b))", "if (false)")
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
