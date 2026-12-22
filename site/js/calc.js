@@ -70,6 +70,8 @@
     const want = Math.max(minDown, opts.down != null ? opts.down : minDown);
     let plan = plans[0];
     for (const p of plans) if (want >= p.down) plan = p;          // чем больше взнос, тем ниже цена за м²
+    const own = t.roomUsd && t.roomUsd[apt.r];                    // своя цена для этого числа комнат, взнос не важен
+    if (own) plan = Object.assign({}, plan, { usd: own });
     const price = byUsd(apt.a, plan.usd, rate);
     return Object.assign(base, { cash: false, ppm: price.ppm, usd: price.usd, totalUsd: price.totalUsd, minDown, plan },
       installment(price.total, want, opts.months != null ? opts.months : t.months));

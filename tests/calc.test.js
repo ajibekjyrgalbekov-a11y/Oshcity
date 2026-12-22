@@ -66,6 +66,12 @@ assert.strictEqual(C.quote({ b: "43", a: 50, f: 12, r: 2 }, cfg2, { down: 250000
 assert.strictEqual(C.quote({ b: "43", a: 50, f: 12, r: 2 }, cfg2, { down: 300000 }).down, 1000000);
 // 3-комн. — рассрочка на любом этаже
 assert.ok(!C.quote({ b: "43", a: 80, f: 2, r: 3 }, cfg2).cash);
+// roomUsd: 3-комн. 2028 — $1000 = 88 000 сом при любом взносе; остальные и наличные без изменений
+const cfg3 = JSON.parse(JSON.stringify(cfg2)); cfg3.terms.d2028.roomUsd = { "3": 1000 };
+for (const down of [1000000, 1600000, 2500000]) assert.strictEqual(C.quote({ b: "43", a: 80, f: 5, r: 3 }, cfg3, { down }).ppm, 88000);
+assert.strictEqual(C.quote({ b: "43", a: 80, f: 12, r: 2 }, cfg3).usd, 1050);
+assert.strictEqual(C.quote({ b: "43", a: 80, f: 12, r: 4 }, cfg3).usd, 1050);
+assert.strictEqual(C.quote({ b: "43", a: 80, f: 5, r: 3 }, cfg3, { cash: true }).usd, 950);
 // сортировка: наличные после рассрочки
 assert.ok(C.monthlyKey(C.quote({ b: "91", a: 30, f: 1, r: 1 }, cfg2)) > C.monthlyKey(C.quote({ b: "160", a: 90, f: 5 }, cfg2)));
 console.log("calc tests for new lots passed");

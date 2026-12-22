@@ -830,7 +830,7 @@
     // подсказка под этажами: для новых лотов — их условия вместо цен по этажам
     const tid = CFG.blocks[b].terms, tt = tid && CFG.terms[tid];
     $("#floorNote").textContent = LITE ? "" : tt && tt.ask ? "цену и условия оплаты уточняйте у менеджера" : !tt ? "до 13 этажа — 92 400 сом/м², с 14 этажа — 88 000 сом/м²"
-      : tt.plans ? `наличными — $${tt.cashUsd}/м²; рассрочка ${tt.months} мес.: взнос от ${fmt(tt.plans[0].down)} сом — $${tt.plans[0].usd}/м². 1–${tt.cashOnly.maxRooms}-комн. до ${tt.cashOnly.maxFloor} этажа — только наличными`
+      : tt.plans ? `наличными — $${tt.cashUsd}/м²; рассрочка ${tt.months} мес.: взнос от ${fmt(tt.plans[0].down)} сом — $${tt.plans[0].usd}/м². 1–${tt.cashOnly.maxRooms}-комн. до ${tt.cashOnly.maxFloor} этажа — только наличными${tt.roomUsd ? Object.entries(tt.roomUsd).map(([r, p]) => `. ${r}-комн. в рассрочку — $${p}/м² при любом взносе`).join("") : ""}`
       : `только наличными — $${tt.cashUsd}/м² (${fmt(tt.cashUsd * CFG.usdRate)} сом)`;
     $("#blockFree").textContent = (n && LITE ? "Есть свободные квартиры" : n ? `Свободно ${n} ${plural(n, "квартира", "квартиры", "квартир")}` : "") + (hv ? ` · сдача ${hv}` : "");
     $("#flatsPick").hidden = true; $("#flatsBlock").hidden = false;
@@ -1233,7 +1233,8 @@
     if (LITE) { bindWa($("#flatWa", body), a); return; }
     let q = a.q;
     const wa = $("#flatWa", body);
-    const tiers = q.terms && CFG.terms[q.terms].plans
+    const own = q.terms && CFG.terms[q.terms].roomUsd && CFG.terms[q.terms].roomUsd[a.r];
+    const tiers = own ? `${usd(own)}/м² при любом взносе. ` : q.terms && CFG.terms[q.terms].plans
       ? CFG.terms[q.terms].plans.map((p, i) => `${i ? "от" : "взнос от"} ${fmt(p.down)} сом — ${usd(p.usd)}/м²`).join(", ") + ". " : "";
     const refresh = () => {
       const fx = (id) => $("#" + id, body);

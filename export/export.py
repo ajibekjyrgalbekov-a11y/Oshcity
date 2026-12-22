@@ -130,7 +130,8 @@ def quote(a, cfg):
     if not can:
         usd = t["cashUsd"]
         return round(area_h * usd * rate / 100), 0, True, round(area_h * usd / 100), t.get("handover", ""), 0, 0
-    pl = plans[0]
+    pl = dict(plans[0])
+    pl["usd"] = (t.get("roomUsd") or {}).get(str(a.get("r")), pl["usd"])   # своя цена по числу комнат
     total = round(area_h * pl["usd"] * rate / 100)
     rest = max(total - pl["down"], 0)
     return total, rest // t["months"], False, round(area_h * pl["usd"] / 100), t.get("handover", ""), pl["down"], t["months"]
