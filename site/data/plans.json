@@ -338,69 +338,6 @@
    "h": 550
   },
   {
-   "id": "lot4_corner_10587",
-   "area": 105.87,
-   "rooms": 3,
-   "img": "img/plans/new/lot4_corner_10587.webp",
-   "thumb": "img/plans/new/thumb/lot4_corner_10587.webp",
-   "w": 670,
-   "h": 886
-  },
-  {
-   "id": "lot4_corner_7277",
-   "area": 72.77,
-   "rooms": 2,
-   "img": "img/plans/new/lot4_corner_7277.webp",
-   "thumb": "img/plans/new/thumb/lot4_corner_7277.webp",
-   "w": 608,
-   "h": 660
-  },
-  {
-   "id": "lot4_corner_7359",
-   "area": 73.59,
-   "rooms": 2,
-   "img": "img/plans/new/lot4_corner_7359.webp",
-   "thumb": "img/plans/new/thumb/lot4_corner_7359.webp",
-   "w": 608,
-   "h": 606
-  },
-  {
-   "id": "lot4_corner_6730",
-   "area": 67.3,
-   "rooms": 2,
-   "img": "img/plans/new/lot4_corner_6730.webp",
-   "thumb": "img/plans/new/thumb/lot4_corner_6730.webp",
-   "w": 675,
-   "h": 614
-  },
-  {
-   "id": "lot4_bar_5044",
-   "area": 50.44,
-   "rooms": 1,
-   "img": "img/plans/new/lot4_bar_5044.webp",
-   "thumb": "img/plans/new/thumb/lot4_bar_5044.webp",
-   "w": 617,
-   "h": 444
-  },
-  {
-   "id": "lot4_bar_7724",
-   "area": 77.24,
-   "rooms": 2,
-   "img": "img/plans/new/lot4_bar_7724.webp",
-   "thumb": "img/plans/new/thumb/lot4_bar_7724.webp",
-   "w": 574,
-   "h": 657
-  },
-  {
-   "id": "lot4_bar_10977",
-   "area": 109.77,
-   "rooms": 3,
-   "img": "img/plans/new/lot4_bar_10977.webp",
-   "thumb": "img/plans/new/thumb/lot4_bar_10977.webp",
-   "w": 1217,
-   "h": 529
-  },
-  {
    "id": "t27_1",
    "area": 51.42,
    "rooms": 1,
@@ -545,528 +482,6 @@
    "h": 600
   },
   {
-   "id": "pdf02_b14_5329",
-   "rooms": 1,
-   "area": 53.29,
-   "img": "img/plans/new/pdf02_b14_5329.webp",
-   "thumb": "img/plans/new/thumb/pdf02_b14_5329.webp",
-   "w": 656,
-   "h": 620
-  },
-  {
-   "id": "pdf02_b14_5080",
-   "rooms": 1,
-   "area": 50.8,
-   "img": "img/plans/new/pdf02_b14_5080.webp",
-   "thumb": "img/plans/new/thumb/pdf02_b14_5080.webp",
-   "w": 660,
-   "h": 575
-  },
-  {
-   "id": "pdf02_b14_5417",
-   "rooms": 1,
-   "area": 54.17,
-   "img": "img/plans/new/pdf02_b14_5417.webp",
-   "thumb": "img/plans/new/thumb/pdf02_b14_5417.webp",
-   "w": 659,
-   "h": 620
-  },
-  {
-   "id": "pdf02_b14_5081",
-   "rooms": 1,
-   "area": 50.81,
-   "img": "img/plans/new/pdf02_b14_5081.webp",
-   "thumb": "img/plans/new/thumb/pdf02_b14_5081.webp",
-   "w": 665,
-   "h": 566
-  },
-  {
-   "id": "pdf02_b14_5329m",
-   "rooms": 1,
-   "area": 53.29,
-   "img": "img/plans/new/pdf02_b14_5329m.webp",
-   "thumb": "img/plans/new/thumb/pdf02_b14_5329m.webp",
-   "w": 656,
-   "h": 620
-  },
-  {
-   "id": "pdf02_b14_5080m",
-   "rooms": 1,
-   "area": 50.8,
-   "img": "img/plans/new/pdf02_b14_5080m.webp",
-   "thumb": "img/plans/new/thumb/pdf02_b14_5080m.webp",
-   "w": 660,
-   "h": 575
-  },
-  {
-   "id": "pdf02_b14_5417m",
-   "rooms": 1,
-   "area": 54.17,
-   "img": "img/plans/new/pdf02_b14_5417m.webp",
-   "thumb": "img/plans/new/thumb/pdf02_b14_5417m.webp",
-   "w": 659,
-   "h": 620
-  },
-  {
-   "id": "pdf02_b14_5081m",
-   "rooms": 1,
-   "area": 50.81,
-   "img": "img/plans/new/pdf02_b14_5081m.webp",
-   "thumb": "img/plans/new/thumb/pdf02_b14_5081m.webp",
-   "w": 665,
-   "h": 566
-  },
-  {
-   "id": "pdf08_b51_10977",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf08_b51_10977.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b51_10977.webp",
-   "w": 425,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b51_7724",
-   "rooms": 2,
-   "area": 77.24,
-   "img": "img/plans/new/pdf08_b51_7724.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b51_7724.webp",
-   "w": 821,
-   "h": 733
-  },
-  {
-   "id": "pdf08_b51_5044",
-   "rooms": 1,
-   "area": 50.44,
-   "img": "img/plans/new/pdf08_b51_5044.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b51_5044.webp",
-   "w": 653,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b51_10977m",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf08_b51_10977m.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b51_10977m.webp",
-   "w": 426,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b51_7724m",
-   "rooms": 2,
-   "area": 77.24,
-   "img": "img/plans/new/pdf08_b51_7724m.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b51_7724m.webp",
-   "w": 821,
-   "h": 734
-  },
-  {
-   "id": "pdf08_b51_5044m",
-   "rooms": 1,
-   "area": 50.44,
-   "img": "img/plans/new/pdf08_b51_5044m.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b51_5044m.webp",
-   "w": 654,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b50_6951",
-   "rooms": 2,
-   "area": 69.51,
-   "img": "img/plans/new/pdf08_b50_6951.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b50_6951.webp",
-   "w": 821,
-   "h": 793
-  },
-  {
-   "id": "pdf08_b50_6885",
-   "rooms": 2,
-   "area": 68.85,
-   "img": "img/plans/new/pdf08_b50_6885.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b50_6885.webp",
-   "w": 821,
-   "h": 793
-  },
-  {
-   "id": "pdf08_b50_4715",
-   "rooms": 1,
-   "area": 47.15,
-   "img": "img/plans/new/pdf08_b50_4715.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b50_4715.webp",
-   "w": 650,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b50_5330",
-   "rooms": 1,
-   "area": 53.3,
-   "img": "img/plans/new/pdf08_b50_5330.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b50_5330.webp",
-   "w": 701,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b50_7036",
-   "rooms": 2,
-   "area": 70.36,
-   "img": "img/plans/new/pdf08_b50_7036.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b50_7036.webp",
-   "w": 821,
-   "h": 793
-  },
-  {
-   "id": "pdf08_b50_6880",
-   "rooms": 2,
-   "area": 68.8,
-   "img": "img/plans/new/pdf08_b50_6880.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b50_6880.webp",
-   "w": 821,
-   "h": 793
-  },
-  {
-   "id": "pdf08_b48_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf08_b48_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b48_10587.webp",
-   "w": 653,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b48_6838",
-   "rooms": 2,
-   "area": 68.38,
-   "img": "img/plans/new/pdf08_b48_6838.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b48_6838.webp",
-   "w": 821,
-   "h": 757
-  },
-  {
-   "id": "pdf08_b52_6816",
-   "rooms": 2,
-   "area": 68.16,
-   "img": "img/plans/new/pdf08_b52_6816.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b52_6816.webp",
-   "w": 773,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b52_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf08_b52_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b52_10587.webp",
-   "w": 652,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b52_7277",
-   "rooms": 2,
-   "area": 72.77,
-   "img": "img/plans/new/pdf08_b52_7277.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b52_7277.webp",
-   "w": 742,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b52_7359",
-   "rooms": 2,
-   "area": 73.59,
-   "img": "img/plans/new/pdf08_b52_7359.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b52_7359.webp",
-   "w": 781,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b52_6730",
-   "rooms": 2,
-   "area": 67.3,
-   "img": "img/plans/new/pdf08_b52_6730.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b52_6730.webp",
-   "w": 821,
-   "h": 763
-  },
-  {
-   "id": "pdf08_b52_6838",
-   "rooms": 2,
-   "area": 68.38,
-   "img": "img/plans/new/pdf08_b52_6838.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b52_6838.webp",
-   "w": 821,
-   "h": 757
-  },
-  {
-   "id": "pdf08_b44_10977",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf08_b44_10977.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b44_10977.webp",
-   "w": 425,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b44_7724",
-   "rooms": 2,
-   "area": 77.24,
-   "img": "img/plans/new/pdf08_b44_7724.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b44_7724.webp",
-   "w": 821,
-   "h": 734
-  },
-  {
-   "id": "pdf08_b44_5044",
-   "rooms": 1,
-   "area": 50.44,
-   "img": "img/plans/new/pdf08_b44_5044.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b44_5044.webp",
-   "w": 653,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b44_10977m",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf08_b44_10977m.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b44_10977m.webp",
-   "w": 426,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b44_5044m",
-   "rooms": 1,
-   "area": 50.44,
-   "img": "img/plans/new/pdf08_b44_5044m.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b44_5044m.webp",
-   "w": 654,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b45_6951",
-   "rooms": 2,
-   "area": 69.51,
-   "img": "img/plans/new/pdf08_b45_6951.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b45_6951.webp",
-   "w": 821,
-   "h": 792
-  },
-  {
-   "id": "pdf08_b45_6885",
-   "rooms": 2,
-   "area": 68.85,
-   "img": "img/plans/new/pdf08_b45_6885.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b45_6885.webp",
-   "w": 821,
-   "h": 793
-  },
-  {
-   "id": "pdf08_b45_4532",
-   "rooms": 1,
-   "area": 45.32,
-   "img": "img/plans/new/pdf08_b45_4532.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b45_4532.webp",
-   "w": 678,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b45_5330",
-   "rooms": 1,
-   "area": 53.3,
-   "img": "img/plans/new/pdf08_b45_5330.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b45_5330.webp",
-   "w": 701,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b45_7036",
-   "rooms": 2,
-   "area": 70.36,
-   "img": "img/plans/new/pdf08_b45_7036.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b45_7036.webp",
-   "w": 821,
-   "h": 793
-  },
-  {
-   "id": "pdf08_b45_6880",
-   "rooms": 2,
-   "area": 68.8,
-   "img": "img/plans/new/pdf08_b45_6880.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b45_6880.webp",
-   "w": 821,
-   "h": 793
-  },
-  {
-   "id": "pdf08_b46_10977",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf08_b46_10977.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b46_10977.webp",
-   "w": 425,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b46_7724",
-   "rooms": 2,
-   "area": 77.24,
-   "img": "img/plans/new/pdf08_b46_7724.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b46_7724.webp",
-   "w": 821,
-   "h": 734
-  },
-  {
-   "id": "pdf08_b46_10977m",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf08_b46_10977m.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b46_10977m.webp",
-   "w": 426,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b46_7724m",
-   "rooms": 2,
-   "area": 77.24,
-   "img": "img/plans/new/pdf08_b46_7724m.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b46_7724m.webp",
-   "w": 821,
-   "h": 734
-  },
-  {
-   "id": "pdf08_b46_5044",
-   "rooms": 1,
-   "area": 50.44,
-   "img": "img/plans/new/pdf08_b46_5044.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b46_5044.webp",
-   "w": 654,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b47_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf08_b47_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b47_10587.webp",
-   "w": 653,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b43_6816",
-   "rooms": 2,
-   "area": 68.16,
-   "img": "img/plans/new/pdf08_b43_6816.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b43_6816.webp",
-   "w": 773,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b43_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf08_b43_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b43_10587.webp",
-   "w": 652,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b43_7277",
-   "rooms": 2,
-   "area": 72.77,
-   "img": "img/plans/new/pdf08_b43_7277.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b43_7277.webp",
-   "w": 743,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b43_7359",
-   "rooms": 2,
-   "area": 73.59,
-   "img": "img/plans/new/pdf08_b43_7359.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b43_7359.webp",
-   "w": 781,
-   "h": 821
-  },
-  {
-   "id": "pdf08_b43_6730",
-   "rooms": 2,
-   "area": 67.3,
-   "img": "img/plans/new/pdf08_b43_6730.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b43_6730.webp",
-   "w": 821,
-   "h": 763
-  },
-  {
-   "id": "pdf08_b43_6838",
-   "rooms": 2,
-   "area": 68.38,
-   "img": "img/plans/new/pdf08_b43_6838.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b43_6838.webp",
-   "w": 821,
-   "h": 757
-  },
-  {
-   "id": "pdf08_b43_4720",
-   "rooms": 1,
-   "area": 47.2,
-   "img": "img/plans/new/pdf08_b43_4720.webp",
-   "thumb": "img/plans/new/thumb/pdf08_b43_4720.webp",
-   "w": 821,
-   "h": 725
-  },
-  {
-   "id": "pdf12_b54_10977",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf12_b54_10977.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b54_10977.webp",
-   "w": 424,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b54_10977m",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf12_b54_10977m.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b54_10977m.webp",
-   "w": 424,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b54_5044",
-   "rooms": 1,
-   "area": 50.44,
-   "img": "img/plans/new/pdf12_b54_5044.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b54_5044.webp",
-   "w": 652,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b53_6816",
-   "rooms": 2,
-   "area": 68.16,
-   "img": "img/plans/new/pdf12_b53_6816.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b53_6816.webp",
-   "w": 773,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b53_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf12_b53_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b53_10587.webp",
-   "w": 652,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b53_7277",
-   "rooms": 2,
-   "area": 72.77,
-   "img": "img/plans/new/pdf12_b53_7277.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b53_7277.webp",
-   "w": 742,
-   "h": 821
-  },
-  {
    "id": "pdf12_b53_7359",
    "rooms": 2,
    "area": 73.59,
@@ -1076,165 +491,12 @@
    "h": 821
   },
   {
-   "id": "pdf12_b53_6730",
-   "rooms": 2,
-   "area": 67.3,
-   "img": "img/plans/new/pdf12_b53_6730.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b53_6730.webp",
-   "w": 821,
-   "h": 762
-  },
-  {
-   "id": "pdf12_b55_6951",
-   "rooms": 2,
-   "area": 69.51,
-   "img": "img/plans/new/pdf12_b55_6951.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b55_6951.webp",
-   "w": 821,
-   "h": 793
-  },
-  {
-   "id": "pdf12_b55_6885",
-   "rooms": 2,
-   "area": 68.85,
-   "img": "img/plans/new/pdf12_b55_6885.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b55_6885.webp",
-   "w": 821,
-   "h": 793
-  },
-  {
-   "id": "pdf12_b55_5330",
-   "rooms": 1,
-   "area": 53.3,
-   "img": "img/plans/new/pdf12_b55_5330.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b55_5330.webp",
-   "w": 700,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b55_7036",
-   "rooms": 2,
-   "area": 70.36,
-   "img": "img/plans/new/pdf12_b55_7036.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b55_7036.webp",
-   "w": 821,
-   "h": 793
-  },
-  {
-   "id": "pdf12_b55_6880",
-   "rooms": 2,
-   "area": 68.8,
-   "img": "img/plans/new/pdf12_b55_6880.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b55_6880.webp",
-   "w": 821,
-   "h": 793
-  },
-  {
-   "id": "pdf12_b56_5044",
-   "rooms": 1,
-   "area": 50.44,
-   "img": "img/plans/new/pdf12_b56_5044.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b56_5044.webp",
-   "w": 652,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b57_6816",
-   "rooms": 2,
-   "area": 68.16,
-   "img": "img/plans/new/pdf12_b57_6816.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b57_6816.webp",
-   "w": 773,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b57_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf12_b57_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b57_10587.webp",
-   "w": 652,
-   "h": 821
-  },
-  {
    "id": "pdf12_b57_7277",
    "rooms": 2,
    "area": 72.77,
    "img": "img/plans/new/pdf12_b57_7277.webp",
    "thumb": "img/plans/new/thumb/pdf12_b57_7277.webp",
    "w": 742,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b61_10977",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf12_b61_10977.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b61_10977.webp",
-   "w": 424,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b61_10977m",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf12_b61_10977m.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b61_10977m.webp",
-   "w": 424,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b62_6816",
-   "rooms": 2,
-   "area": 68.16,
-   "img": "img/plans/new/pdf12_b62_6816.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b62_6816.webp",
-   "w": 773,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b62_7277",
-   "rooms": 2,
-   "area": 72.77,
-   "img": "img/plans/new/pdf12_b62_7277.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b62_7277.webp",
-   "w": 742,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b62_6838",
-   "rooms": 2,
-   "area": 68.38,
-   "img": "img/plans/new/pdf12_b62_6838.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b62_6838.webp",
-   "w": 821,
-   "h": 756
-  },
-  {
-   "id": "pdf12_b62_4720",
-   "rooms": 1,
-   "area": 47.2,
-   "img": "img/plans/new/pdf12_b62_4720.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b62_4720.webp",
-   "w": 821,
-   "h": 725
-  },
-  {
-   "id": "pdf12_b60_4532",
-   "rooms": 1,
-   "area": 45.32,
-   "img": "img/plans/new/pdf12_b60_4532.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b60_4532.webp",
-   "w": 678,
-   "h": 821
-  },
-  {
-   "id": "pdf12_b58_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf12_b58_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf12_b58_10587.webp",
-   "w": 652,
    "h": 821
   },
   {
@@ -1256,141 +518,6 @@
    "h": 611
   },
   {
-   "id": "pdf15_b62_10318",
-   "rooms": 3,
-   "area": 103.18,
-   "img": "img/plans/new/pdf15_b62_10318.webp",
-   "thumb": "img/plans/new/thumb/pdf15_b62_10318.webp",
-   "w": 617,
-   "h": 821
-  },
-  {
-   "id": "pdf16_b96_4454",
-   "rooms": 1,
-   "area": 44.54,
-   "img": "img/plans/new/pdf16_b96_4454.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b96_4454.webp",
-   "w": 695,
-   "h": 821
-  },
-  {
-   "id": "pdf16_b96_6020",
-   "rooms": 2,
-   "area": 60.2,
-   "img": "img/plans/new/pdf16_b96_6020.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b96_6020.webp",
-   "w": 821,
-   "h": 707
-  },
-  {
-   "id": "pdf16_b101_6880",
-   "rooms": 2,
-   "area": 68.8,
-   "img": "img/plans/new/pdf16_b101_6880.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b101_6880.webp",
-   "w": 821,
-   "h": 793
-  },
-  {
-   "id": "pdf16_b98_5044",
-   "rooms": 1,
-   "area": 50.44,
-   "img": "img/plans/new/pdf16_b98_5044.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b98_5044.webp",
-   "w": 653,
-   "h": 821
-  },
-  {
-   "id": "pdf16_b98_7724",
-   "rooms": 2,
-   "area": 77.24,
-   "img": "img/plans/new/pdf16_b98_7724.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b98_7724.webp",
-   "w": 821,
-   "h": 734
-  },
-  {
-   "id": "pdf16_b95_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf16_b95_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b95_10587.webp",
-   "w": 652,
-   "h": 821
-  },
-  {
-   "id": "pdf16_b95_6730",
-   "rooms": 2,
-   "area": 67.3,
-   "img": "img/plans/new/pdf16_b95_6730.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b95_6730.webp",
-   "w": 821,
-   "h": 762
-  },
-  {
-   "id": "pdf16_b95_4720",
-   "rooms": 1,
-   "area": 47.2,
-   "img": "img/plans/new/pdf16_b95_4720.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b95_4720.webp",
-   "w": 821,
-   "h": 725
-  },
-  {
-   "id": "pdf16_b99_7277",
-   "rooms": 2,
-   "area": 72.77,
-   "img": "img/plans/new/pdf16_b99_7277.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b99_7277.webp",
-   "w": 742,
-   "h": 821
-  },
-  {
-   "id": "pdf16_b99_7359",
-   "rooms": 2,
-   "area": 73.59,
-   "img": "img/plans/new/pdf16_b99_7359.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b99_7359.webp",
-   "w": 781,
-   "h": 821
-  },
-  {
-   "id": "pdf16_b99_6838",
-   "rooms": 2,
-   "area": 68.38,
-   "img": "img/plans/new/pdf16_b99_6838.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b99_6838.webp",
-   "w": 821,
-   "h": 757
-  },
-  {
-   "id": "pdf16_b103_10838",
-   "rooms": 3,
-   "area": 108.38,
-   "img": "img/plans/new/pdf16_b103_10838.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b103_10838.webp",
-   "w": 322,
-   "h": 821
-  },
-  {
-   "id": "pdf16_b100_10838",
-   "rooms": 3,
-   "area": 108.38,
-   "img": "img/plans/new/pdf16_b100_10838.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b100_10838.webp",
-   "w": 322,
-   "h": 821
-  },
-  {
-   "id": "pdf16_b100_5142",
-   "rooms": 1,
-   "area": 51.42,
-   "img": "img/plans/new/pdf16_b100_5142.webp",
-   "thumb": "img/plans/new/thumb/pdf16_b100_5142.webp",
-   "w": 821,
-   "h": 773
-  },
-  {
    "id": "pdf17_b103_12887",
    "rooms": 3,
    "area": 128.87,
@@ -1406,105 +533,6 @@
    "img": "img/plans/new/pdf17_b100_12887.webp",
    "thumb": "img/plans/new/thumb/pdf17_b100_12887.webp",
    "w": 516,
-   "h": 821
-  },
-  {
-   "id": "pdf18_b114_10977",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf18_b114_10977.webp",
-   "thumb": "img/plans/new/thumb/pdf18_b114_10977.webp",
-   "w": 418,
-   "h": 821
-  },
-  {
-   "id": "pdf18_b115_5044",
-   "rooms": 1,
-   "area": 50.44,
-   "img": "img/plans/new/pdf18_b115_5044.webp",
-   "thumb": "img/plans/new/thumb/pdf18_b115_5044.webp",
-   "w": 648,
-   "h": 821
-  },
-  {
-   "id": "pdf18_b115_10977",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf18_b115_10977.webp",
-   "thumb": "img/plans/new/thumb/pdf18_b115_10977.webp",
-   "w": 418,
-   "h": 821
-  },
-  {
-   "id": "pdf18_b113_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf18_b113_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf18_b113_10587.webp",
-   "w": 649,
-   "h": 821
-  },
-  {
-   "id": "pdf18_b113_7359",
-   "rooms": 2,
-   "area": 73.59,
-   "img": "img/plans/new/pdf18_b113_7359.webp",
-   "thumb": "img/plans/new/thumb/pdf18_b113_7359.webp",
-   "w": 775,
-   "h": 821
-  },
-  {
-   "id": "pdf18_b113_6730",
-   "rooms": 2,
-   "area": 67.3,
-   "img": "img/plans/new/pdf18_b113_6730.webp",
-   "thumb": "img/plans/new/thumb/pdf18_b113_6730.webp",
-   "w": 821,
-   "h": 761
-  },
-  {
-   "id": "pdf18_b113_6838",
-   "rooms": 2,
-   "area": 68.38,
-   "img": "img/plans/new/pdf18_b113_6838.webp",
-   "thumb": "img/plans/new/thumb/pdf18_b113_6838.webp",
-   "w": 821,
-   "h": 755
-  },
-  {
-   "id": "pdf18_b116_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf18_b116_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf18_b116_10587.webp",
-   "w": 649,
-   "h": 821
-  },
-  {
-   "id": "pdf18_b119_10838",
-   "rooms": 3,
-   "area": 108.38,
-   "img": "img/plans/new/pdf18_b119_10838.webp",
-   "thumb": "img/plans/new/thumb/pdf18_b119_10838.webp",
-   "w": 314,
-   "h": 821
-  },
-  {
-   "id": "pdf18_b117_9950",
-   "rooms": 3,
-   "area": 99.5,
-   "img": "img/plans/new/pdf18_b117_9950.webp",
-   "thumb": "img/plans/new/thumb/pdf18_b117_9950.webp",
-   "w": 787,
-   "h": 821
-  },
-  {
-   "id": "pdf18_b117_10838",
-   "rooms": 3,
-   "area": 108.38,
-   "img": "img/plans/new/pdf18_b117_10838.webp",
-   "thumb": "img/plans/new/thumb/pdf18_b117_10838.webp",
-   "w": 315,
    "h": 821
   },
   {
@@ -1535,195 +563,6 @@
    "h": 821
   },
   {
-   "id": "pdf20_b133_10977",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf20_b133_10977.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b133_10977.webp",
-   "w": 416,
-   "h": 821
-  },
-  {
-   "id": "pdf20_b133_10977m",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf20_b133_10977m.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b133_10977m.webp",
-   "w": 415,
-   "h": 821
-  },
-  {
-   "id": "pdf20_b132_6885",
-   "rooms": 2,
-   "area": 68.85,
-   "img": "img/plans/new/pdf20_b132_6885.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b132_6885.webp",
-   "w": 821,
-   "h": 792
-  },
-  {
-   "id": "pdf20_b132_6880",
-   "rooms": 2,
-   "area": 68.8,
-   "img": "img/plans/new/pdf20_b132_6880.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b132_6880.webp",
-   "w": 821,
-   "h": 792
-  },
-  {
-   "id": "pdf20_b131_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf20_b131_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b131_10587.webp",
-   "w": 647,
-   "h": 821
-  },
-  {
-   "id": "pdf20_b134_6816",
-   "rooms": 2,
-   "area": 68.16,
-   "img": "img/plans/new/pdf20_b134_6816.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b134_6816.webp",
-   "w": 772,
-   "h": 821
-  },
-  {
-   "id": "pdf20_b134_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf20_b134_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b134_10587.webp",
-   "w": 647,
-   "h": 821
-  },
-  {
-   "id": "pdf20_b134_7277",
-   "rooms": 2,
-   "area": 72.77,
-   "img": "img/plans/new/pdf20_b134_7277.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b134_7277.webp",
-   "w": 740,
-   "h": 821
-  },
-  {
-   "id": "pdf20_b134_7359",
-   "rooms": 2,
-   "area": 73.59,
-   "img": "img/plans/new/pdf20_b134_7359.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b134_7359.webp",
-   "w": 775,
-   "h": 821
-  },
-  {
-   "id": "pdf20_b134_6730",
-   "rooms": 2,
-   "area": 67.3,
-   "img": "img/plans/new/pdf20_b134_6730.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b134_6730.webp",
-   "w": 821,
-   "h": 761
-  },
-  {
-   "id": "pdf20_b134_6838",
-   "rooms": 2,
-   "area": 68.38,
-   "img": "img/plans/new/pdf20_b134_6838.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b134_6838.webp",
-   "w": 821,
-   "h": 755
-  },
-  {
-   "id": "pdf20_b129_10977",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf20_b129_10977.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b129_10977.webp",
-   "w": 415,
-   "h": 821
-  },
-  {
-   "id": "pdf20_b129_7724",
-   "rooms": 2,
-   "area": 77.24,
-   "img": "img/plans/new/pdf20_b129_7724.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b129_7724.webp",
-   "w": 821,
-   "h": 730
-  },
-  {
-   "id": "pdf20_b129_10977m",
-   "rooms": 3,
-   "area": 109.77,
-   "img": "img/plans/new/pdf20_b129_10977m.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b129_10977m.webp",
-   "w": 416,
-   "h": 821
-  },
-  {
-   "id": "pdf20_b129_7724m",
-   "rooms": 2,
-   "area": 77.24,
-   "img": "img/plans/new/pdf20_b129_7724m.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b129_7724m.webp",
-   "w": 821,
-   "h": 730
-  },
-  {
-   "id": "pdf20_b130_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf20_b130_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b130_10587.webp",
-   "w": 647,
-   "h": 821
-  },
-  {
-   "id": "pdf20_b130_6838",
-   "rooms": 2,
-   "area": 68.38,
-   "img": "img/plans/new/pdf20_b130_6838.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b130_6838.webp",
-   "w": 821,
-   "h": 754
-  },
-  {
-   "id": "pdf20_b127_10587",
-   "rooms": 3,
-   "area": 105.87,
-   "img": "img/plans/new/pdf20_b127_10587.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b127_10587.webp",
-   "w": 647,
-   "h": 821
-  },
-  {
-   "id": "pdf20_b127_7277",
-   "rooms": 2,
-   "area": 72.77,
-   "img": "img/plans/new/pdf20_b127_7277.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b127_7277.webp",
-   "w": 740,
-   "h": 821
-  },
-  {
-   "id": "pdf20_b127_6730",
-   "rooms": 2,
-   "area": 67.3,
-   "img": "img/plans/new/pdf20_b127_6730.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b127_6730.webp",
-   "w": 821,
-   "h": 760
-  },
-  {
-   "id": "pdf20_b127_6838",
-   "rooms": 2,
-   "area": 68.38,
-   "img": "img/plans/new/pdf20_b127_6838.webp",
-   "thumb": "img/plans/new/thumb/pdf20_b127_6838.webp",
-   "w": 821,
-   "h": 754
-  },
-  {
    "id": "pdf21_b132_10234",
    "rooms": 3,
    "area": 102.34,
@@ -1731,762 +570,6 @@
    "thumb": "img/plans/new/thumb/pdf21_b132_10234.webp",
    "w": 821,
    "h": 606
-  },
-  {
-   "id": "pdf21_b134_10318",
-   "rooms": 3,
-   "area": 103.18,
-   "img": "img/plans/new/pdf21_b134_10318.webp",
-   "thumb": "img/plans/new/thumb/pdf21_b134_10318.webp",
-   "w": 613,
-   "h": 821
-  },
-  {
-   "id": "pdf22_b63_7298",
-   "rooms": 2,
-   "area": 72.98,
-   "img": "img/plans/new/pdf22_b63_7298.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b63_7298.webp",
-   "w": 821,
-   "h": 801
-  },
-  {
-   "id": "pdf22_b63_7402",
-   "rooms": 2,
-   "area": 74.02,
-   "img": "img/plans/new/pdf22_b63_7402.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b63_7402.webp",
-   "w": 821,
-   "h": 795
-  },
-  {
-   "id": "pdf22_b63_5250",
-   "rooms": 1,
-   "area": 52.5,
-   "img": "img/plans/new/pdf22_b63_5250.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b63_5250.webp",
-   "w": 821,
-   "h": 766
-  },
-  {
-   "id": "pdf22_b63_7775",
-   "rooms": 2,
-   "area": 77.75,
-   "img": "img/plans/new/pdf22_b63_7775.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b63_7775.webp",
-   "w": 750,
-   "h": 821
-  },
-  {
-   "id": "pdf22_b63_10045",
-   "rooms": 3,
-   "area": 100.45,
-   "img": "img/plans/new/pdf22_b63_10045.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b63_10045.webp",
-   "w": 700,
-   "h": 821
-  },
-  {
-   "id": "pdf22_b64_11225",
-   "rooms": 3,
-   "area": 112.25,
-   "img": "img/plans/new/pdf22_b64_11225.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b64_11225.webp",
-   "w": 434,
-   "h": 821
-  },
-  {
-   "id": "pdf22_b64_11197",
-   "rooms": 3,
-   "area": 111.97,
-   "img": "img/plans/new/pdf22_b64_11197.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b64_11197.webp",
-   "w": 433,
-   "h": 821
-  },
-  {
-   "id": "pdf22_b64_7800",
-   "rooms": 2,
-   "area": 78.0,
-   "img": "img/plans/new/pdf22_b64_7800.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b64_7800.webp",
-   "w": 821,
-   "h": 735
-  },
-  {
-   "id": "pdf22_b64_7800m",
-   "rooms": 2,
-   "area": 78.0,
-   "img": "img/plans/new/pdf22_b64_7800m.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b64_7800m.webp",
-   "w": 821,
-   "h": 735
-  },
-  {
-   "id": "pdf22_b65_11225",
-   "rooms": 3,
-   "area": 112.25,
-   "img": "img/plans/new/pdf22_b65_11225.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b65_11225.webp",
-   "w": 434,
-   "h": 821
-  },
-  {
-   "id": "pdf22_b65_5117",
-   "rooms": 1,
-   "area": 51.17,
-   "img": "img/plans/new/pdf22_b65_5117.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b65_5117.webp",
-   "w": 658,
-   "h": 821
-  },
-  {
-   "id": "pdf22_b65_11197",
-   "rooms": 3,
-   "area": 111.97,
-   "img": "img/plans/new/pdf22_b65_11197.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b65_11197.webp",
-   "w": 433,
-   "h": 821
-  },
-  {
-   "id": "pdf22_b65_7800",
-   "rooms": 2,
-   "area": 78.0,
-   "img": "img/plans/new/pdf22_b65_7800.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b65_7800.webp",
-   "w": 821,
-   "h": 735
-  },
-  {
-   "id": "pdf22_b65_7800m",
-   "rooms": 2,
-   "area": 78.0,
-   "img": "img/plans/new/pdf22_b65_7800m.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b65_7800m.webp",
-   "w": 821,
-   "h": 736
-  },
-  {
-   "id": "pdf22_b72_5250",
-   "rooms": 1,
-   "area": 52.5,
-   "img": "img/plans/new/pdf22_b72_5250.webp",
-   "thumb": "img/plans/new/thumb/pdf22_b72_5250.webp",
-   "w": 821,
-   "h": 767
-  },
-  {
-   "id": "pdf24_b89_7790",
-   "rooms": 2,
-   "area": 77.9,
-   "img": "img/plans/new/pdf24_b89_7790.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b89_7790.webp",
-   "w": 821,
-   "h": 739
-  },
-  {
-   "id": "pdf24_b89_6352",
-   "rooms": 2,
-   "area": 63.52,
-   "img": "img/plans/new/pdf24_b89_6352.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b89_6352.webp",
-   "w": 821,
-   "h": 706
-  },
-  {
-   "id": "pdf24_b89_6132",
-   "rooms": 2,
-   "area": 61.32,
-   "img": "img/plans/new/pdf24_b89_6132.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b89_6132.webp",
-   "w": 821,
-   "h": 709
-  },
-  {
-   "id": "pdf24_b88_8593",
-   "rooms": 2,
-   "area": 85.93,
-   "img": "img/plans/new/pdf24_b88_8593.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b88_8593.webp",
-   "w": 821,
-   "h": 334
-  },
-  {
-   "id": "pdf24_b88_5535",
-   "rooms": 1,
-   "area": 55.35,
-   "img": "img/plans/new/pdf24_b88_5535.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b88_5535.webp",
-   "w": 821,
-   "h": 638
-  },
-  {
-   "id": "pdf24_b88_8537",
-   "rooms": 2,
-   "area": 85.37,
-   "img": "img/plans/new/pdf24_b88_8537.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b88_8537.webp",
-   "w": 607,
-   "h": 821
-  },
-  {
-   "id": "pdf24_b88_10124",
-   "rooms": 3,
-   "area": 101.24,
-   "img": "img/plans/new/pdf24_b88_10124.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b88_10124.webp",
-   "w": 805,
-   "h": 821
-  },
-  {
-   "id": "pdf24_b88_13191",
-   "rooms": 3,
-   "area": 131.91,
-   "img": "img/plans/new/pdf24_b88_13191.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b88_13191.webp",
-   "w": 807,
-   "h": 821
-  },
-  {
-   "id": "pdf24_b88_8105",
-   "rooms": 2,
-   "area": 81.05,
-   "img": "img/plans/new/pdf24_b88_8105.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b88_8105.webp",
-   "w": 812,
-   "h": 821
-  },
-  {
-   "id": "pdf24_b88_8555",
-   "rooms": 2,
-   "area": 85.55,
-   "img": "img/plans/new/pdf24_b88_8555.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b88_8555.webp",
-   "w": 336,
-   "h": 821
-  },
-  {
-   "id": "pdf24_b88_8518",
-   "rooms": 2,
-   "area": 85.18,
-   "img": "img/plans/new/pdf24_b88_8518.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b88_8518.webp",
-   "w": 821,
-   "h": 608
-  },
-  {
-   "id": "pdf24_b88_5655",
-   "rooms": 1,
-   "area": 56.55,
-   "img": "img/plans/new/pdf24_b88_5655.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b88_5655.webp",
-   "w": 821,
-   "h": 596
-  },
-  {
-   "id": "pdf24_b90_8593",
-   "rooms": 2,
-   "area": 85.93,
-   "img": "img/plans/new/pdf24_b90_8593.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b90_8593.webp",
-   "w": 821,
-   "h": 335
-  },
-  {
-   "id": "pdf24_b90_5535",
-   "rooms": 1,
-   "area": 55.35,
-   "img": "img/plans/new/pdf24_b90_5535.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b90_5535.webp",
-   "w": 821,
-   "h": 638
-  },
-  {
-   "id": "pdf24_b90_8537",
-   "rooms": 2,
-   "area": 85.37,
-   "img": "img/plans/new/pdf24_b90_8537.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b90_8537.webp",
-   "w": 607,
-   "h": 821
-  },
-  {
-   "id": "pdf24_b90_10124",
-   "rooms": 3,
-   "area": 101.24,
-   "img": "img/plans/new/pdf24_b90_10124.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b90_10124.webp",
-   "w": 806,
-   "h": 821
-  },
-  {
-   "id": "pdf24_b90_13191",
-   "rooms": 3,
-   "area": 131.91,
-   "img": "img/plans/new/pdf24_b90_13191.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b90_13191.webp",
-   "w": 807,
-   "h": 821
-  },
-  {
-   "id": "pdf24_b90_8105",
-   "rooms": 2,
-   "area": 81.05,
-   "img": "img/plans/new/pdf24_b90_8105.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b90_8105.webp",
-   "w": 811,
-   "h": 821
-  },
-  {
-   "id": "pdf24_b90_8555",
-   "rooms": 2,
-   "area": 85.55,
-   "img": "img/plans/new/pdf24_b90_8555.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b90_8555.webp",
-   "w": 336,
-   "h": 821
-  },
-  {
-   "id": "pdf24_b90_8518",
-   "rooms": 2,
-   "area": 85.18,
-   "img": "img/plans/new/pdf24_b90_8518.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b90_8518.webp",
-   "w": 821,
-   "h": 608
-  },
-  {
-   "id": "pdf24_b90_5655",
-   "rooms": 1,
-   "area": 56.55,
-   "img": "img/plans/new/pdf24_b90_5655.webp",
-   "thumb": "img/plans/new/thumb/pdf24_b90_5655.webp",
-   "w": 821,
-   "h": 596
-  },
-  {
-   "id": "pdf25_b90_11936",
-   "rooms": 3,
-   "area": 119.36,
-   "img": "img/plans/new/pdf25_b90_11936.webp",
-   "thumb": "img/plans/new/thumb/pdf25_b90_11936.webp",
-   "w": 821,
-   "h": 619
-  },
-  {
-   "id": "pdf25_b88_11936",
-   "rooms": 3,
-   "area": 119.36,
-   "img": "img/plans/new/pdf25_b88_11936.webp",
-   "thumb": "img/plans/new/thumb/pdf25_b88_11936.webp",
-   "w": 821,
-   "h": 619
-  },
-  {
-   "id": "pdf26_b104_8593",
-   "rooms": 2,
-   "area": 85.93,
-   "img": "img/plans/new/pdf26_b104_8593.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b104_8593.webp",
-   "w": 821,
-   "h": 343
-  },
-  {
-   "id": "pdf26_b104_8537",
-   "rooms": 2,
-   "area": 85.37,
-   "img": "img/plans/new/pdf26_b104_8537.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b104_8537.webp",
-   "w": 610,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b104_10124",
-   "rooms": 3,
-   "area": 101.24,
-   "img": "img/plans/new/pdf26_b104_10124.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b104_10124.webp",
-   "w": 806,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b104_13191",
-   "rooms": 3,
-   "area": 131.91,
-   "img": "img/plans/new/pdf26_b104_13191.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b104_13191.webp",
-   "w": 807,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b104_8105",
-   "rooms": 2,
-   "area": 81.05,
-   "img": "img/plans/new/pdf26_b104_8105.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b104_8105.webp",
-   "w": 807,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b104_8555",
-   "rooms": 2,
-   "area": 85.55,
-   "img": "img/plans/new/pdf26_b104_8555.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b104_8555.webp",
-   "w": 344,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b104_8518",
-   "rooms": 2,
-   "area": 85.18,
-   "img": "img/plans/new/pdf26_b104_8518.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b104_8518.webp",
-   "w": 821,
-   "h": 611
-  },
-  {
-   "id": "pdf26_b104_5655",
-   "rooms": 1,
-   "area": 56.55,
-   "img": "img/plans/new/pdf26_b104_5655.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b104_5655.webp",
-   "w": 821,
-   "h": 602
-  },
-  {
-   "id": "pdf26_b107_8593",
-   "rooms": 2,
-   "area": 85.93,
-   "img": "img/plans/new/pdf26_b107_8593.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b107_8593.webp",
-   "w": 821,
-   "h": 343
-  },
-  {
-   "id": "pdf26_b107_5535",
-   "rooms": 1,
-   "area": 55.35,
-   "img": "img/plans/new/pdf26_b107_5535.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b107_5535.webp",
-   "w": 821,
-   "h": 643
-  },
-  {
-   "id": "pdf26_b107_8537",
-   "rooms": 2,
-   "area": 85.37,
-   "img": "img/plans/new/pdf26_b107_8537.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b107_8537.webp",
-   "w": 611,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b107_10124",
-   "rooms": 3,
-   "area": 101.24,
-   "img": "img/plans/new/pdf26_b107_10124.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b107_10124.webp",
-   "w": 806,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b107_13191",
-   "rooms": 3,
-   "area": 131.91,
-   "img": "img/plans/new/pdf26_b107_13191.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b107_13191.webp",
-   "w": 807,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b107_8105",
-   "rooms": 2,
-   "area": 81.05,
-   "img": "img/plans/new/pdf26_b107_8105.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b107_8105.webp",
-   "w": 807,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b107_8555",
-   "rooms": 2,
-   "area": 85.55,
-   "img": "img/plans/new/pdf26_b107_8555.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b107_8555.webp",
-   "w": 344,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b107_8518",
-   "rooms": 2,
-   "area": 85.18,
-   "img": "img/plans/new/pdf26_b107_8518.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b107_8518.webp",
-   "w": 821,
-   "h": 611
-  },
-  {
-   "id": "pdf26_b107_5655",
-   "rooms": 1,
-   "area": 56.55,
-   "img": "img/plans/new/pdf26_b107_5655.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b107_5655.webp",
-   "w": 821,
-   "h": 602
-  },
-  {
-   "id": "pdf26_b106_11225",
-   "rooms": 3,
-   "area": 112.25,
-   "img": "img/plans/new/pdf26_b106_11225.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b106_11225.webp",
-   "w": 431,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b106_11197",
-   "rooms": 3,
-   "area": 111.97,
-   "img": "img/plans/new/pdf26_b106_11197.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b106_11197.webp",
-   "w": 431,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b106_7800",
-   "rooms": 2,
-   "area": 78.0,
-   "img": "img/plans/new/pdf26_b106_7800.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b106_7800.webp",
-   "w": 821,
-   "h": 735
-  },
-  {
-   "id": "pdf26_b106_7800m",
-   "rooms": 2,
-   "area": 78.0,
-   "img": "img/plans/new/pdf26_b106_7800m.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b106_7800m.webp",
-   "w": 821,
-   "h": 735
-  },
-  {
-   "id": "pdf26_b105_11225",
-   "rooms": 3,
-   "area": 112.25,
-   "img": "img/plans/new/pdf26_b105_11225.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b105_11225.webp",
-   "w": 432,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b105_11197",
-   "rooms": 3,
-   "area": 111.97,
-   "img": "img/plans/new/pdf26_b105_11197.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b105_11197.webp",
-   "w": 431,
-   "h": 821
-  },
-  {
-   "id": "pdf26_b105_7800",
-   "rooms": 2,
-   "area": 78.0,
-   "img": "img/plans/new/pdf26_b105_7800.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b105_7800.webp",
-   "w": 821,
-   "h": 735
-  },
-  {
-   "id": "pdf26_b105_7800m",
-   "rooms": 2,
-   "area": 78.0,
-   "img": "img/plans/new/pdf26_b105_7800m.webp",
-   "thumb": "img/plans/new/thumb/pdf26_b105_7800m.webp",
-   "w": 821,
-   "h": 735
-  },
-  {
-   "id": "pdf27_b104_11936",
-   "rooms": 3,
-   "area": 119.36,
-   "img": "img/plans/new/pdf27_b104_11936.webp",
-   "thumb": "img/plans/new/thumb/pdf27_b104_11936.webp",
-   "w": 821,
-   "h": 623
-  },
-  {
-   "id": "pdf27_b107_11936",
-   "rooms": 3,
-   "area": 119.36,
-   "img": "img/plans/new/pdf27_b107_11936.webp",
-   "thumb": "img/plans/new/thumb/pdf27_b107_11936.webp",
-   "w": 821,
-   "h": 623
-  },
-  {
-   "id": "pdf28_b120_11936",
-   "rooms": 3,
-   "area": 119.36,
-   "img": "img/plans/new/pdf28_b120_11936.webp",
-   "thumb": "img/plans/new/thumb/pdf28_b120_11936.webp",
-   "w": 821,
-   "h": 621
-  },
-  {
-   "id": "pdf29_b121_7790",
-   "rooms": 2,
-   "area": 77.9,
-   "img": "img/plans/new/pdf29_b121_7790.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b121_7790.webp",
-   "w": 821,
-   "h": 739
-  },
-  {
-   "id": "pdf29_b121_6164",
-   "rooms": 2,
-   "area": 61.64,
-   "img": "img/plans/new/pdf29_b121_6164.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b121_6164.webp",
-   "w": 821,
-   "h": 709
-  },
-  {
-   "id": "pdf29_b121_6352",
-   "rooms": 2,
-   "area": 63.52,
-   "img": "img/plans/new/pdf29_b121_6352.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b121_6352.webp",
-   "w": 821,
-   "h": 707
-  },
-  {
-   "id": "pdf29_b121_6132",
-   "rooms": 2,
-   "area": 61.32,
-   "img": "img/plans/new/pdf29_b121_6132.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b121_6132.webp",
-   "w": 821,
-   "h": 709
-  },
-  {
-   "id": "pdf29_b121_6358",
-   "rooms": 2,
-   "area": 63.58,
-   "img": "img/plans/new/pdf29_b121_6358.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b121_6358.webp",
-   "w": 821,
-   "h": 707
-  },
-  {
-   "id": "pdf29_b120_8593",
-   "rooms": 2,
-   "area": 85.93,
-   "img": "img/plans/new/pdf29_b120_8593.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b120_8593.webp",
-   "w": 821,
-   "h": 336
-  },
-  {
-   "id": "pdf29_b120_5535",
-   "rooms": 1,
-   "area": 55.35,
-   "img": "img/plans/new/pdf29_b120_5535.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b120_5535.webp",
-   "w": 821,
-   "h": 639
-  },
-  {
-   "id": "pdf29_b120_8537",
-   "rooms": 2,
-   "area": 85.37,
-   "img": "img/plans/new/pdf29_b120_8537.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b120_8537.webp",
-   "w": 607,
-   "h": 821
-  },
-  {
-   "id": "pdf29_b120_10124",
-   "rooms": 3,
-   "area": 101.24,
-   "img": "img/plans/new/pdf29_b120_10124.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b120_10124.webp",
-   "w": 806,
-   "h": 821
-  },
-  {
-   "id": "pdf29_b120_13191",
-   "rooms": 3,
-   "area": 131.91,
-   "img": "img/plans/new/pdf29_b120_13191.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b120_13191.webp",
-   "w": 807,
-   "h": 821
-  },
-  {
-   "id": "pdf29_b120_8105",
-   "rooms": 2,
-   "area": 81.05,
-   "img": "img/plans/new/pdf29_b120_8105.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b120_8105.webp",
-   "w": 811,
-   "h": 821
-  },
-  {
-   "id": "pdf29_b120_8555",
-   "rooms": 2,
-   "area": 85.55,
-   "img": "img/plans/new/pdf29_b120_8555.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b120_8555.webp",
-   "w": 337,
-   "h": 821
-  },
-  {
-   "id": "pdf29_b120_8518",
-   "rooms": 2,
-   "area": 85.18,
-   "img": "img/plans/new/pdf29_b120_8518.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b120_8518.webp",
-   "w": 821,
-   "h": 608
-  },
-  {
-   "id": "pdf29_b120_5655",
-   "rooms": 1,
-   "area": 56.55,
-   "img": "img/plans/new/pdf29_b120_5655.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b120_5655.webp",
-   "w": 821,
-   "h": 597
-  },
-  {
-   "id": "pdf29_b122_8555",
-   "rooms": 2,
-   "area": 85.55,
-   "img": "img/plans/new/pdf29_b122_8555.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b122_8555.webp",
-   "w": 337,
-   "h": 821
-  },
-  {
-   "id": "pdf29_b122_8518",
-   "rooms": 2,
-   "area": 85.18,
-   "img": "img/plans/new/pdf29_b122_8518.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b122_8518.webp",
-   "w": 821,
-   "h": 608
-  },
-  {
-   "id": "pdf29_b122_5655",
-   "rooms": 1,
-   "area": 56.55,
-   "img": "img/plans/new/pdf29_b122_5655.webp",
-   "thumb": "img/plans/new/thumb/pdf29_b122_5655.webp",
-   "w": 821,
-   "h": 597
   },
   {
    "id": "l4own_18_1",
@@ -2865,6 +948,2131 @@
    "thumb": "img/plans/new/thumb/l4own_20_6.webp",
    "w": 1101,
    "h": 876
+  },
+  {
+   "id": "ot4_1",
+   "rooms": 1,
+   "area": 43.44,
+   "img": "img/plans/new/ot4_1.webp",
+   "thumb": "img/plans/new/thumb/ot4_1.webp",
+   "w": 954,
+   "h": 1051
+  },
+  {
+   "id": "ot4_2",
+   "rooms": 1,
+   "area": 56.66,
+   "img": "img/plans/new/ot4_2.webp",
+   "thumb": "img/plans/new/thumb/ot4_2.webp",
+   "w": 721,
+   "h": 1051
+  },
+  {
+   "id": "ot4_3",
+   "rooms": 1,
+   "area": 61.21,
+   "img": "img/plans/new/ot4_3.webp",
+   "thumb": "img/plans/new/thumb/ot4_3.webp",
+   "w": 837,
+   "h": 1051
+  },
+  {
+   "id": "ot4_4",
+   "rooms": 1,
+   "area": 55.28,
+   "img": "img/plans/new/ot4_4.webp",
+   "thumb": "img/plans/new/thumb/ot4_4.webp",
+   "w": 782,
+   "h": 1051
+  },
+  {
+   "id": "ot4_5",
+   "rooms": 1,
+   "area": 56.66,
+   "img": "img/plans/new/ot4_5.webp",
+   "thumb": "img/plans/new/thumb/ot4_5.webp",
+   "w": 720,
+   "h": 1051
+  },
+  {
+   "id": "ot4_6",
+   "rooms": 1,
+   "area": 43.44,
+   "img": "img/plans/new/ot4_6.webp",
+   "thumb": "img/plans/new/thumb/ot4_6.webp",
+   "w": 955,
+   "h": 1051
+  },
+  {
+   "id": "ot4_7",
+   "rooms": 1,
+   "area": 42.58,
+   "img": "img/plans/new/ot4_7.webp",
+   "thumb": "img/plans/new/thumb/ot4_7.webp",
+   "w": 984,
+   "h": 1051
+  },
+  {
+   "id": "op4_1",
+   "rooms": 4,
+   "area": 178.87,
+   "apt": 148.2,
+   "terrace": 30.67,
+   "img": "img/plans/new/op4_1.webp",
+   "thumb": "img/plans/new/thumb/op4_1.webp",
+   "w": 766,
+   "h": 1051
+  },
+  {
+   "id": "op4_2",
+   "rooms": 2,
+   "area": 111.57,
+   "apt": 83.68,
+   "terrace": 27.89,
+   "img": "img/plans/new/op4_2.webp",
+   "thumb": "img/plans/new/thumb/op4_2.webp",
+   "w": 1051,
+   "h": 891
+  },
+  {
+   "id": "op4_3",
+   "rooms": 2,
+   "area": 102.1,
+   "apt": 87.83,
+   "terrace": 14.27,
+   "img": "img/plans/new/op4_3.webp",
+   "thumb": "img/plans/new/thumb/op4_3.webp",
+   "w": 1051,
+   "h": 953
+  },
+  {
+   "id": "ot5_1",
+   "rooms": 1,
+   "area": 55.14,
+   "img": "img/plans/new/ot5_1.webp",
+   "thumb": "img/plans/new/thumb/ot5_1.webp",
+   "w": 693,
+   "h": 1051
+  },
+  {
+   "id": "ot5_2",
+   "rooms": 1,
+   "area": 47.47,
+   "img": "img/plans/new/ot5_2.webp",
+   "thumb": "img/plans/new/thumb/ot5_2.webp",
+   "w": 609,
+   "h": 1051
+  },
+  {
+   "id": "ot5_3",
+   "rooms": 2,
+   "area": 67.82,
+   "img": "img/plans/new/ot5_3.webp",
+   "thumb": "img/plans/new/thumb/ot5_3.webp",
+   "w": 988,
+   "h": 1051
+  },
+  {
+   "id": "ot5_4",
+   "rooms": 1,
+   "area": 47.45,
+   "img": "img/plans/new/ot5_4.webp",
+   "thumb": "img/plans/new/thumb/ot5_4.webp",
+   "w": 1051,
+   "h": 831
+  },
+  {
+   "id": "ot5_5",
+   "rooms": 1,
+   "area": 50.32,
+   "img": "img/plans/new/ot5_5.webp",
+   "thumb": "img/plans/new/thumb/ot5_5.webp",
+   "w": 1051,
+   "h": 949
+  },
+  {
+   "id": "ot5_6",
+   "rooms": 1,
+   "area": 47.81,
+   "img": "img/plans/new/ot5_6.webp",
+   "thumb": "img/plans/new/thumb/ot5_6.webp",
+   "w": 1051,
+   "h": 803
+  },
+  {
+   "id": "ot5_7",
+   "rooms": 2,
+   "area": 67.3,
+   "img": "img/plans/new/ot5_7.webp",
+   "thumb": "img/plans/new/thumb/ot5_7.webp",
+   "w": 1051,
+   "h": 974
+  },
+  {
+   "id": "ot5_8",
+   "rooms": 2,
+   "area": 68.38,
+   "img": "img/plans/new/ot5_8.webp",
+   "thumb": "img/plans/new/thumb/ot5_8.webp",
+   "w": 1051,
+   "h": 967
+  },
+  {
+   "id": "ot5_9",
+   "rooms": 1,
+   "area": 47.2,
+   "img": "img/plans/new/ot5_9.webp",
+   "thumb": "img/plans/new/thumb/ot5_9.webp",
+   "w": 1051,
+   "h": 924
+  },
+  {
+   "id": "op5_1",
+   "rooms": 2,
+   "area": 104.95,
+   "apt": 87.07,
+   "terrace": 17.88,
+   "img": "img/plans/new/op5_1.webp",
+   "thumb": "img/plans/new/thumb/op5_1.webp",
+   "w": 840,
+   "h": 1051
+  },
+  {
+   "id": "op5_2",
+   "rooms": 4,
+   "area": 142.08,
+   "apt": 130.21,
+   "terrace": 11.87,
+   "img": "img/plans/new/op5_2.webp",
+   "thumb": "img/plans/new/thumb/op5_2.webp",
+   "w": 677,
+   "h": 1051
+  },
+  {
+   "id": "op5_3",
+   "rooms": 4,
+   "area": 143.99,
+   "apt": 122.15,
+   "terrace": 21.84,
+   "img": "img/plans/new/op5_3.webp",
+   "thumb": "img/plans/new/thumb/op5_3.webp",
+   "w": 738,
+   "h": 1051
+  },
+  {
+   "id": "op5_4",
+   "rooms": 3,
+   "area": 119.38,
+   "apt": 103.18,
+   "terrace": 16.2,
+   "img": "img/plans/new/op5_4.webp",
+   "thumb": "img/plans/new/thumb/op5_4.webp",
+   "w": 801,
+   "h": 1051
+  },
+  {
+   "id": "ot6_1",
+   "rooms": 1,
+   "area": 50.81,
+   "img": "img/plans/new/ot6_1.webp",
+   "thumb": "img/plans/new/thumb/ot6_1.webp",
+   "w": 1051,
+   "h": 829
+  },
+  {
+   "id": "ot6_2",
+   "rooms": 1,
+   "area": 54.17,
+   "img": "img/plans/new/ot6_2.webp",
+   "thumb": "img/plans/new/thumb/ot6_2.webp",
+   "w": 1051,
+   "h": 963
+  },
+  {
+   "id": "ot6_3",
+   "rooms": 1,
+   "area": 53.29,
+   "img": "img/plans/new/ot6_3.webp",
+   "thumb": "img/plans/new/thumb/ot6_3.webp",
+   "w": 1051,
+   "h": 968
+  },
+  {
+   "id": "ot6_4",
+   "rooms": 1,
+   "area": 50.8,
+   "img": "img/plans/new/ot6_4.webp",
+   "thumb": "img/plans/new/thumb/ot6_4.webp",
+   "w": 1051,
+   "h": 858
+  },
+  {
+   "id": "ot6_5",
+   "rooms": 1,
+   "area": 50.8,
+   "img": "img/plans/new/ot6_5.webp",
+   "thumb": "img/plans/new/thumb/ot6_5.webp",
+   "w": 1051,
+   "h": 857
+  },
+  {
+   "id": "ot6_6",
+   "rooms": 1,
+   "area": 50.8,
+   "img": "img/plans/new/ot6_6.webp",
+   "thumb": "img/plans/new/thumb/ot6_6.webp",
+   "w": 1051,
+   "h": 858
+  },
+  {
+   "id": "ot6_7",
+   "rooms": 1,
+   "area": 53.29,
+   "img": "img/plans/new/ot6_7.webp",
+   "thumb": "img/plans/new/thumb/ot6_7.webp",
+   "w": 1051,
+   "h": 968
+  },
+  {
+   "id": "ot6_8",
+   "rooms": 1,
+   "area": 54.17,
+   "img": "img/plans/new/ot6_8.webp",
+   "thumb": "img/plans/new/thumb/ot6_8.webp",
+   "w": 1051,
+   "h": 963
+  },
+  {
+   "id": "ot6_9",
+   "rooms": 1,
+   "area": 50.81,
+   "img": "img/plans/new/ot6_9.webp",
+   "thumb": "img/plans/new/thumb/ot6_9.webp",
+   "w": 1051,
+   "h": 829
+  },
+  {
+   "id": "op6_1",
+   "rooms": 2,
+   "area": 106.65,
+   "apt": 90.12,
+   "terrace": 16.53,
+   "img": "img/plans/new/op6_1.webp",
+   "thumb": "img/plans/new/thumb/op6_1.webp",
+   "w": 1018,
+   "h": 1051
+  },
+  {
+   "id": "op6_2",
+   "rooms": 3,
+   "area": 134.6,
+   "apt": 99.66,
+   "terrace": 34.94,
+   "img": "img/plans/new/op6_2.webp",
+   "thumb": "img/plans/new/thumb/op6_2.webp",
+   "w": 755,
+   "h": 1051
+  },
+  {
+   "id": "op6_3",
+   "rooms": 3,
+   "area": 134.6,
+   "apt": 99.66,
+   "terrace": 34.94,
+   "img": "img/plans/new/op6_3.webp",
+   "thumb": "img/plans/new/thumb/op6_3.webp",
+   "w": 755,
+   "h": 1051
+  },
+  {
+   "id": "op6_4",
+   "rooms": 2,
+   "area": 106.65,
+   "apt": 90.12,
+   "terrace": 16.53,
+   "img": "img/plans/new/op6_4.webp",
+   "thumb": "img/plans/new/thumb/op6_4.webp",
+   "w": 1017,
+   "h": 1051
+  },
+  {
+   "id": "ot16_1",
+   "rooms": 1,
+   "area": 47.2,
+   "img": "img/plans/new/ot16_1.webp",
+   "thumb": "img/plans/new/thumb/ot16_1.webp",
+   "w": 1051,
+   "h": 924
+  },
+  {
+   "id": "ot16_2",
+   "rooms": 2,
+   "area": 68.38,
+   "img": "img/plans/new/ot16_2.webp",
+   "thumb": "img/plans/new/thumb/ot16_2.webp",
+   "w": 1051,
+   "h": 967
+  },
+  {
+   "id": "ot16_3",
+   "rooms": 2,
+   "area": 67.3,
+   "img": "img/plans/new/ot16_3.webp",
+   "thumb": "img/plans/new/thumb/ot16_3.webp",
+   "w": 1051,
+   "h": 974
+  },
+  {
+   "id": "ot16_4",
+   "rooms": 1,
+   "area": 47.81,
+   "img": "img/plans/new/ot16_4.webp",
+   "thumb": "img/plans/new/thumb/ot16_4.webp",
+   "w": 1051,
+   "h": 803
+  },
+  {
+   "id": "ot16_5",
+   "rooms": 1,
+   "area": 50.32,
+   "img": "img/plans/new/ot16_5.webp",
+   "thumb": "img/plans/new/thumb/ot16_5.webp",
+   "w": 1051,
+   "h": 949
+  },
+  {
+   "id": "ot16_6",
+   "rooms": 1,
+   "area": 47.45,
+   "img": "img/plans/new/ot16_6.webp",
+   "thumb": "img/plans/new/thumb/ot16_6.webp",
+   "w": 1051,
+   "h": 831
+  },
+  {
+   "id": "ot16_7",
+   "rooms": 2,
+   "area": 67.82,
+   "img": "img/plans/new/ot16_7.webp",
+   "thumb": "img/plans/new/thumb/ot16_7.webp",
+   "w": 988,
+   "h": 1051
+  },
+  {
+   "id": "ot16_8",
+   "rooms": 1,
+   "area": 47.47,
+   "img": "img/plans/new/ot16_8.webp",
+   "thumb": "img/plans/new/thumb/ot16_8.webp",
+   "w": 609,
+   "h": 1051
+  },
+  {
+   "id": "ot16_9",
+   "rooms": 1,
+   "area": 55.14,
+   "img": "img/plans/new/ot16_9.webp",
+   "thumb": "img/plans/new/thumb/ot16_9.webp",
+   "w": 692,
+   "h": 1051
+  },
+  {
+   "id": "op16_1",
+   "rooms": 3,
+   "area": 119.38,
+   "apt": 103.18,
+   "terrace": 16.2,
+   "img": "img/plans/new/op16_1.webp",
+   "thumb": "img/plans/new/thumb/op16_1.webp",
+   "w": 801,
+   "h": 1051
+  },
+  {
+   "id": "op16_2",
+   "rooms": 4,
+   "area": 143.99,
+   "apt": 122.15,
+   "terrace": 21.84,
+   "img": "img/plans/new/op16_2.webp",
+   "thumb": "img/plans/new/thumb/op16_2.webp",
+   "w": 739,
+   "h": 1051
+  },
+  {
+   "id": "op16_3",
+   "rooms": 4,
+   "area": 142.08,
+   "apt": 130.21,
+   "terrace": 11.87,
+   "img": "img/plans/new/op16_3.webp",
+   "thumb": "img/plans/new/thumb/op16_3.webp",
+   "w": 677,
+   "h": 1051
+  },
+  {
+   "id": "op16_4",
+   "rooms": 2,
+   "area": 104.95,
+   "apt": 87.07,
+   "terrace": 17.88,
+   "img": "img/plans/new/op16_4.webp",
+   "thumb": "img/plans/new/thumb/op16_4.webp",
+   "w": 841,
+   "h": 1051
+  },
+  {
+   "id": "ot17_1",
+   "rooms": 1,
+   "area": 42.58,
+   "img": "img/plans/new/ot17_1.webp",
+   "thumb": "img/plans/new/thumb/ot17_1.webp",
+   "w": 984,
+   "h": 1051
+  },
+  {
+   "id": "ot17_2",
+   "rooms": 1,
+   "area": 43.44,
+   "img": "img/plans/new/ot17_2.webp",
+   "thumb": "img/plans/new/thumb/ot17_2.webp",
+   "w": 955,
+   "h": 1051
+  },
+  {
+   "id": "ot17_3",
+   "rooms": 1,
+   "area": 56.66,
+   "img": "img/plans/new/ot17_3.webp",
+   "thumb": "img/plans/new/thumb/ot17_3.webp",
+   "w": 720,
+   "h": 1051
+  },
+  {
+   "id": "ot17_4",
+   "rooms": 1,
+   "area": 55.28,
+   "img": "img/plans/new/ot17_4.webp",
+   "thumb": "img/plans/new/thumb/ot17_4.webp",
+   "w": 783,
+   "h": 1051
+  },
+  {
+   "id": "ot17_5",
+   "rooms": 1,
+   "area": 61.21,
+   "img": "img/plans/new/ot17_5.webp",
+   "thumb": "img/plans/new/thumb/ot17_5.webp",
+   "w": 837,
+   "h": 1051
+  },
+  {
+   "id": "ot17_6",
+   "rooms": 1,
+   "area": 56.66,
+   "img": "img/plans/new/ot17_6.webp",
+   "thumb": "img/plans/new/thumb/ot17_6.webp",
+   "w": 721,
+   "h": 1051
+  },
+  {
+   "id": "ot17_7",
+   "rooms": 1,
+   "area": 43.44,
+   "img": "img/plans/new/ot17_7.webp",
+   "thumb": "img/plans/new/thumb/ot17_7.webp",
+   "w": 955,
+   "h": 1051
+  },
+  {
+   "id": "op17_1",
+   "rooms": 2,
+   "area": 102.1,
+   "apt": 87.83,
+   "terrace": 14.27,
+   "img": "img/plans/new/op17_1.webp",
+   "thumb": "img/plans/new/thumb/op17_1.webp",
+   "w": 1051,
+   "h": 953
+  },
+  {
+   "id": "op17_2",
+   "rooms": 2,
+   "area": 111.57,
+   "apt": 83.68,
+   "terrace": 27.89,
+   "img": "img/plans/new/op17_2.webp",
+   "thumb": "img/plans/new/thumb/op17_2.webp",
+   "w": 1051,
+   "h": 891
+  },
+  {
+   "id": "op17_3",
+   "rooms": 4,
+   "area": 178.87,
+   "apt": 148.2,
+   "terrace": 30.67,
+   "img": "img/plans/new/op17_3.webp",
+   "thumb": "img/plans/new/thumb/op17_3.webp",
+   "w": 767,
+   "h": 1051
+  },
+  {
+   "id": "ot43_1",
+   "rooms": 1,
+   "area": 47.2,
+   "img": "img/plans/new/ot43_1.webp",
+   "thumb": "img/plans/new/thumb/ot43_1.webp",
+   "w": 1051,
+   "h": 923
+  },
+  {
+   "id": "ot43_2",
+   "rooms": 2,
+   "area": 68.38,
+   "img": "img/plans/new/ot43_2.webp",
+   "thumb": "img/plans/new/thumb/ot43_2.webp",
+   "w": 1051,
+   "h": 966
+  },
+  {
+   "id": "ot43_3",
+   "rooms": 2,
+   "area": 67.3,
+   "img": "img/plans/new/ot43_3.webp",
+   "thumb": "img/plans/new/thumb/ot43_3.webp",
+   "w": 1051,
+   "h": 974
+  },
+  {
+   "id": "ot43_4",
+   "rooms": 2,
+   "area": 73.59,
+   "img": "img/plans/new/ot43_4.webp",
+   "thumb": "img/plans/new/thumb/ot43_4.webp",
+   "w": 996,
+   "h": 1051
+  },
+  {
+   "id": "ot43_5",
+   "rooms": 2,
+   "area": 72.77,
+   "img": "img/plans/new/ot43_5.webp",
+   "thumb": "img/plans/new/thumb/ot43_5.webp",
+   "w": 948,
+   "h": 1051
+  },
+  {
+   "id": "ot43_6",
+   "rooms": 2,
+   "area": 68.16,
+   "img": "img/plans/new/ot43_6.webp",
+   "thumb": "img/plans/new/thumb/ot43_6.webp",
+   "w": 988,
+   "h": 1051
+  },
+  {
+   "id": "ot43_7",
+   "rooms": 3,
+   "area": 105.87,
+   "img": "img/plans/new/ot43_7.webp",
+   "thumb": "img/plans/new/thumb/ot43_7.webp",
+   "w": 831,
+   "h": 1051
+  },
+  {
+   "id": "ot44_1",
+   "rooms": 1,
+   "area": 50.44,
+   "img": "img/plans/new/ot44_1.webp",
+   "thumb": "img/plans/new/thumb/ot44_1.webp",
+   "w": 829,
+   "h": 1051
+  },
+  {
+   "id": "ot44_2",
+   "rooms": 3,
+   "area": 109.77,
+   "img": "img/plans/new/ot44_2.webp",
+   "thumb": "img/plans/new/thumb/ot44_2.webp",
+   "w": 534,
+   "h": 1051
+  },
+  {
+   "id": "ot44_3",
+   "rooms": 2,
+   "area": 77.24,
+   "img": "img/plans/new/ot44_3.webp",
+   "thumb": "img/plans/new/thumb/ot44_3.webp",
+   "w": 1051,
+   "h": 936
+  },
+  {
+   "id": "ot44_4",
+   "rooms": 2,
+   "area": 77.24,
+   "img": "img/plans/new/ot44_4.webp",
+   "thumb": "img/plans/new/thumb/ot44_4.webp",
+   "w": 1051,
+   "h": 936
+  },
+  {
+   "id": "ot44_5",
+   "rooms": 3,
+   "area": 109.77,
+   "img": "img/plans/new/ot44_5.webp",
+   "thumb": "img/plans/new/thumb/ot44_5.webp",
+   "w": 535,
+   "h": 1051
+  },
+  {
+   "id": "ot44_6",
+   "rooms": 1,
+   "area": 50.44,
+   "img": "img/plans/new/ot44_6.webp",
+   "thumb": "img/plans/new/thumb/ot44_6.webp",
+   "w": 829,
+   "h": 1051
+  },
+  {
+   "id": "ot45_1",
+   "rooms": 2,
+   "area": 68.8,
+   "img": "img/plans/new/ot45_1.webp",
+   "thumb": "img/plans/new/thumb/ot45_1.webp",
+   "w": 1051,
+   "h": 1014
+  },
+  {
+   "id": "ot45_2",
+   "rooms": 2,
+   "area": 70.36,
+   "img": "img/plans/new/ot45_2.webp",
+   "thumb": "img/plans/new/thumb/ot45_2.webp",
+   "w": 1051,
+   "h": 1015
+  },
+  {
+   "id": "ot45_3",
+   "rooms": 1,
+   "area": 53.3,
+   "img": "img/plans/new/ot45_3.webp",
+   "thumb": "img/plans/new/thumb/ot45_3.webp",
+   "w": 892,
+   "h": 1051
+  },
+  {
+   "id": "ot45_4",
+   "rooms": 1,
+   "area": 47.15,
+   "img": "img/plans/new/ot45_4.webp",
+   "thumb": "img/plans/new/thumb/ot45_4.webp",
+   "w": 824,
+   "h": 1051
+  },
+  {
+   "id": "ot45_5",
+   "rooms": 2,
+   "area": 69.51,
+   "img": "img/plans/new/ot45_5.webp",
+   "thumb": "img/plans/new/thumb/ot45_5.webp",
+   "w": 1051,
+   "h": 1014
+  },
+  {
+   "id": "ot45_6",
+   "rooms": 2,
+   "area": 68.85,
+   "img": "img/plans/new/ot45_6.webp",
+   "thumb": "img/plans/new/thumb/ot45_6.webp",
+   "w": 1051,
+   "h": 1014
+  },
+  {
+   "id": "ot45_7",
+   "rooms": 1,
+   "area": 45.32,
+   "img": "img/plans/new/ot45_7.webp",
+   "thumb": "img/plans/new/thumb/ot45_7.webp",
+   "w": 862,
+   "h": 1051
+  },
+  {
+   "id": "op45_1",
+   "rooms": 6,
+   "area": 193.54,
+   "apt": 169.3,
+   "terrace": 24.24,
+   "img": "img/plans/new/op45_1.webp",
+   "thumb": "img/plans/new/thumb/op45_1.webp",
+   "w": 844,
+   "h": 1051
+  },
+  {
+   "id": "op45_2",
+   "rooms": 3,
+   "area": 116.85,
+   "apt": 104.93,
+   "terrace": 11.92,
+   "img": "img/plans/new/op45_2.webp",
+   "thumb": "img/plans/new/thumb/op45_2.webp",
+   "w": 1051,
+   "h": 784
+  },
+  {
+   "id": "op45_3",
+   "rooms": 3,
+   "area": 114.94,
+   "apt": 102.34,
+   "terrace": 12.6,
+   "img": "img/plans/new/op45_3.webp",
+   "thumb": "img/plans/new/thumb/op45_3.webp",
+   "w": 1051,
+   "h": 793
+  },
+  {
+   "id": "ot47_1",
+   "rooms": 3,
+   "area": 105.87,
+   "img": "img/plans/new/ot47_1.webp",
+   "thumb": "img/plans/new/thumb/ot47_1.webp",
+   "w": 830,
+   "h": 1051
+  },
+  {
+   "id": "ot47_2",
+   "rooms": 2,
+   "area": 68.16,
+   "img": "img/plans/new/ot47_2.webp",
+   "thumb": "img/plans/new/thumb/ot47_2.webp",
+   "w": 988,
+   "h": 1051
+  },
+  {
+   "id": "ot47_3",
+   "rooms": 2,
+   "area": 72.77,
+   "img": "img/plans/new/ot47_3.webp",
+   "thumb": "img/plans/new/thumb/ot47_3.webp",
+   "w": 947,
+   "h": 1051
+  },
+  {
+   "id": "ot47_4",
+   "rooms": 2,
+   "area": 73.59,
+   "img": "img/plans/new/ot47_4.webp",
+   "thumb": "img/plans/new/thumb/ot47_4.webp",
+   "w": 996,
+   "h": 1051
+  },
+  {
+   "id": "ot47_5",
+   "rooms": 2,
+   "area": 67.3,
+   "img": "img/plans/new/ot47_5.webp",
+   "thumb": "img/plans/new/thumb/ot47_5.webp",
+   "w": 1051,
+   "h": 974
+  },
+  {
+   "id": "ot47_6",
+   "rooms": 2,
+   "area": 68.38,
+   "img": "img/plans/new/ot47_6.webp",
+   "thumb": "img/plans/new/thumb/ot47_6.webp",
+   "w": 1051,
+   "h": 966
+  },
+  {
+   "id": "ot47_7",
+   "rooms": 1,
+   "area": 47.2,
+   "img": "img/plans/new/ot47_7.webp",
+   "thumb": "img/plans/new/thumb/ot47_7.webp",
+   "w": 1051,
+   "h": 923
+  },
+  {
+   "id": "ot50_1",
+   "rooms": 1,
+   "area": 45.32,
+   "img": "img/plans/new/ot50_1.webp",
+   "thumb": "img/plans/new/thumb/ot50_1.webp",
+   "w": 862,
+   "h": 1051
+  },
+  {
+   "id": "ot50_2",
+   "rooms": 2,
+   "area": 68.85,
+   "img": "img/plans/new/ot50_2.webp",
+   "thumb": "img/plans/new/thumb/ot50_2.webp",
+   "w": 1051,
+   "h": 1014
+  },
+  {
+   "id": "ot50_3",
+   "rooms": 2,
+   "area": 69.51,
+   "img": "img/plans/new/ot50_3.webp",
+   "thumb": "img/plans/new/thumb/ot50_3.webp",
+   "w": 1051,
+   "h": 1014
+  },
+  {
+   "id": "ot50_4",
+   "rooms": 1,
+   "area": 47.15,
+   "img": "img/plans/new/ot50_4.webp",
+   "thumb": "img/plans/new/thumb/ot50_4.webp",
+   "w": 824,
+   "h": 1051
+  },
+  {
+   "id": "ot50_5",
+   "rooms": 1,
+   "area": 53.3,
+   "img": "img/plans/new/ot50_5.webp",
+   "thumb": "img/plans/new/thumb/ot50_5.webp",
+   "w": 892,
+   "h": 1051
+  },
+  {
+   "id": "ot50_6",
+   "rooms": 2,
+   "area": 70.36,
+   "img": "img/plans/new/ot50_6.webp",
+   "thumb": "img/plans/new/thumb/ot50_6.webp",
+   "w": 1051,
+   "h": 1014
+  },
+  {
+   "id": "ot50_7",
+   "rooms": 2,
+   "area": 68.8,
+   "img": "img/plans/new/ot50_7.webp",
+   "thumb": "img/plans/new/thumb/ot50_7.webp",
+   "w": 1051,
+   "h": 1014
+  },
+  {
+   "id": "op50_1",
+   "rooms": 3,
+   "area": 114.94,
+   "apt": 102.34,
+   "terrace": 12.6,
+   "img": "img/plans/new/op50_1.webp",
+   "thumb": "img/plans/new/thumb/op50_1.webp",
+   "w": 1051,
+   "h": 793
+  },
+  {
+   "id": "op50_2",
+   "rooms": 3,
+   "area": 116.85,
+   "apt": 104.93,
+   "terrace": 11.92,
+   "img": "img/plans/new/op50_2.webp",
+   "thumb": "img/plans/new/thumb/op50_2.webp",
+   "w": 1051,
+   "h": 784
+  },
+  {
+   "id": "op50_3",
+   "rooms": 6,
+   "area": 193.54,
+   "apt": 169.3,
+   "terrace": 24.24,
+   "img": "img/plans/new/op50_3.webp",
+   "thumb": "img/plans/new/thumb/op50_3.webp",
+   "w": 844,
+   "h": 1051
+  },
+  {
+   "id": "ot63_1",
+   "rooms": 1,
+   "area": 52.5,
+   "img": "img/plans/new/ot63_1.webp",
+   "thumb": "img/plans/new/thumb/ot63_1.webp",
+   "w": 1051,
+   "h": 978
+  },
+  {
+   "id": "ot63_2",
+   "rooms": 2,
+   "area": 74.02,
+   "img": "img/plans/new/ot63_2.webp",
+   "thumb": "img/plans/new/thumb/ot63_2.webp",
+   "w": 1051,
+   "h": 1016
+  },
+  {
+   "id": "ot63_3",
+   "rooms": 2,
+   "area": 72.98,
+   "img": "img/plans/new/ot63_3.webp",
+   "thumb": "img/plans/new/thumb/ot63_3.webp",
+   "w": 1051,
+   "h": 1025
+  },
+  {
+   "id": "ot63_4",
+   "rooms": 2,
+   "area": 77.75,
+   "img": "img/plans/new/ot63_4.webp",
+   "thumb": "img/plans/new/thumb/ot63_4.webp",
+   "w": 956,
+   "h": 1051
+  },
+  {
+   "id": "ot63_5",
+   "rooms": 2,
+   "area": 71.86,
+   "img": "img/plans/new/ot63_5.webp",
+   "thumb": "img/plans/new/thumb/ot63_5.webp",
+   "w": 971,
+   "h": 1051
+  },
+  {
+   "id": "ot63_6",
+   "rooms": 2,
+   "area": 68.59,
+   "img": "img/plans/new/ot63_6.webp",
+   "thumb": "img/plans/new/thumb/ot63_6.webp",
+   "w": 1051,
+   "h": 1026
+  },
+  {
+   "id": "ot63_7",
+   "rooms": 3,
+   "area": 100.45,
+   "img": "img/plans/new/ot63_7.webp",
+   "thumb": "img/plans/new/thumb/ot63_7.webp",
+   "w": 891,
+   "h": 1051
+  },
+  {
+   "id": "op63_1",
+   "rooms": 3,
+   "area": 131.99,
+   "apt": 113.08,
+   "terrace": 18.91,
+   "img": "img/plans/new/op63_1.webp",
+   "thumb": "img/plans/new/thumb/op63_1.webp",
+   "w": 756,
+   "h": 1051
+  },
+  {
+   "id": "op63_2",
+   "rooms": 4,
+   "area": 154.97,
+   "apt": 132.57,
+   "terrace": 22.4,
+   "img": "img/plans/new/op63_2.webp",
+   "thumb": "img/plans/new/thumb/op63_2.webp",
+   "w": 701,
+   "h": 1051
+  },
+  {
+   "id": "op63_3",
+   "rooms": 4,
+   "area": 140.82,
+   "apt": 120.45,
+   "terrace": 20.37,
+   "img": "img/plans/new/op63_3.webp",
+   "thumb": "img/plans/new/thumb/op63_3.webp",
+   "w": 636,
+   "h": 1051
+  },
+  {
+   "id": "op63_4",
+   "rooms": 2,
+   "area": 104.26,
+   "apt": 80.07,
+   "terrace": 24.19,
+   "img": "img/plans/new/op63_4.webp",
+   "thumb": "img/plans/new/thumb/op63_4.webp",
+   "w": 876,
+   "h": 1051
+  },
+  {
+   "id": "ot64_1",
+   "rooms": 1,
+   "area": 51.06,
+   "img": "img/plans/new/ot64_1.webp",
+   "thumb": "img/plans/new/thumb/ot64_1.webp",
+   "w": 834,
+   "h": 1051
+  },
+  {
+   "id": "ot64_2",
+   "rooms": 3,
+   "area": 111.97,
+   "img": "img/plans/new/ot64_2.webp",
+   "thumb": "img/plans/new/thumb/ot64_2.webp",
+   "w": 545,
+   "h": 1051
+  },
+  {
+   "id": "ot64_3",
+   "rooms": 2,
+   "area": 78.0,
+   "img": "img/plans/new/ot64_3.webp",
+   "thumb": "img/plans/new/thumb/ot64_3.webp",
+   "w": 1051,
+   "h": 938
+  },
+  {
+   "id": "ot64_4",
+   "rooms": 2,
+   "area": 78.0,
+   "img": "img/plans/new/ot64_4.webp",
+   "thumb": "img/plans/new/thumb/ot64_4.webp",
+   "w": 1051,
+   "h": 938
+  },
+  {
+   "id": "ot64_5",
+   "rooms": 3,
+   "area": 112.25,
+   "img": "img/plans/new/ot64_5.webp",
+   "thumb": "img/plans/new/thumb/ot64_5.webp",
+   "w": 545,
+   "h": 1051
+  },
+  {
+   "id": "ot64_6",
+   "rooms": 1,
+   "area": 51.17,
+   "img": "img/plans/new/ot64_6.webp",
+   "thumb": "img/plans/new/thumb/ot64_6.webp",
+   "w": 834,
+   "h": 1051
+  },
+  {
+   "id": "op64_1",
+   "rooms": 2,
+   "area": 107.61,
+   "apt": 91.08,
+   "terrace": 16.53,
+   "img": "img/plans/new/op64_1.webp",
+   "thumb": "img/plans/new/thumb/op64_1.webp",
+   "w": 1051,
+   "h": 1003
+  },
+  {
+   "id": "op64_2",
+   "rooms": 3,
+   "area": 135.98,
+   "apt": 101.04,
+   "terrace": 34.94,
+   "img": "img/plans/new/op64_2.webp",
+   "thumb": "img/plans/new/thumb/op64_2.webp",
+   "w": 1051,
+   "h": 745
+  },
+  {
+   "id": "op64_3",
+   "rooms": 3,
+   "area": 135.98,
+   "apt": 101.04,
+   "terrace": 34.94,
+   "img": "img/plans/new/op64_3.webp",
+   "thumb": "img/plans/new/thumb/op64_3.webp",
+   "w": 1051,
+   "h": 745
+  },
+  {
+   "id": "op64_4",
+   "rooms": 2,
+   "area": 107.61,
+   "apt": 91.08,
+   "terrace": 16.53,
+   "img": "img/plans/new/op64_4.webp",
+   "thumb": "img/plans/new/thumb/op64_4.webp",
+   "w": 1051,
+   "h": 1003
+  },
+  {
+   "id": "ot65_1",
+   "rooms": 1,
+   "area": 51.17,
+   "img": "img/plans/new/ot65_1.webp",
+   "thumb": "img/plans/new/thumb/ot65_1.webp",
+   "w": 834,
+   "h": 1051
+  },
+  {
+   "id": "ot65_2",
+   "rooms": 3,
+   "area": 112.25,
+   "img": "img/plans/new/ot65_2.webp",
+   "thumb": "img/plans/new/thumb/ot65_2.webp",
+   "w": 545,
+   "h": 1051
+  },
+  {
+   "id": "ot65_3",
+   "rooms": 2,
+   "area": 78.0,
+   "img": "img/plans/new/ot65_3.webp",
+   "thumb": "img/plans/new/thumb/ot65_3.webp",
+   "w": 1051,
+   "h": 938
+  },
+  {
+   "id": "ot65_4",
+   "rooms": 2,
+   "area": 78.0,
+   "img": "img/plans/new/ot65_4.webp",
+   "thumb": "img/plans/new/thumb/ot65_4.webp",
+   "w": 1051,
+   "h": 938
+  },
+  {
+   "id": "ot65_5",
+   "rooms": 3,
+   "area": 111.97,
+   "img": "img/plans/new/ot65_5.webp",
+   "thumb": "img/plans/new/thumb/ot65_5.webp",
+   "w": 545,
+   "h": 1051
+  },
+  {
+   "id": "ot65_6",
+   "rooms": 1,
+   "area": 51.06,
+   "img": "img/plans/new/ot65_6.webp",
+   "thumb": "img/plans/new/thumb/ot65_6.webp",
+   "w": 834,
+   "h": 1051
+  },
+  {
+   "id": "ot67_1",
+   "rooms": 3,
+   "area": 100.45,
+   "img": "img/plans/new/ot67_1.webp",
+   "thumb": "img/plans/new/thumb/ot67_1.webp",
+   "w": 891,
+   "h": 1051
+  },
+  {
+   "id": "ot67_2",
+   "rooms": 2,
+   "area": 68.59,
+   "img": "img/plans/new/ot67_2.webp",
+   "thumb": "img/plans/new/thumb/ot67_2.webp",
+   "w": 1051,
+   "h": 1026
+  },
+  {
+   "id": "ot67_3",
+   "rooms": 2,
+   "area": 71.86,
+   "img": "img/plans/new/ot67_3.webp",
+   "thumb": "img/plans/new/thumb/ot67_3.webp",
+   "w": 971,
+   "h": 1051
+  },
+  {
+   "id": "ot67_4",
+   "rooms": 2,
+   "area": 77.75,
+   "img": "img/plans/new/ot67_4.webp",
+   "thumb": "img/plans/new/thumb/ot67_4.webp",
+   "w": 955,
+   "h": 1051
+  },
+  {
+   "id": "ot67_5",
+   "rooms": 2,
+   "area": 72.98,
+   "img": "img/plans/new/ot67_5.webp",
+   "thumb": "img/plans/new/thumb/ot67_5.webp",
+   "w": 1051,
+   "h": 1025
+  },
+  {
+   "id": "ot67_6",
+   "rooms": 2,
+   "area": 74.02,
+   "img": "img/plans/new/ot67_6.webp",
+   "thumb": "img/plans/new/thumb/ot67_6.webp",
+   "w": 1051,
+   "h": 1016
+  },
+  {
+   "id": "ot67_7",
+   "rooms": 1,
+   "area": 52.5,
+   "img": "img/plans/new/ot67_7.webp",
+   "thumb": "img/plans/new/thumb/ot67_7.webp",
+   "w": 1051,
+   "h": 978
+  },
+  {
+   "id": "op67_1",
+   "rooms": 2,
+   "area": 104.26,
+   "apt": 80.07,
+   "terrace": 24.19,
+   "img": "img/plans/new/op67_1.webp",
+   "thumb": "img/plans/new/thumb/op67_1.webp",
+   "w": 876,
+   "h": 1051
+  },
+  {
+   "id": "op67_2",
+   "rooms": 4,
+   "area": 140.82,
+   "apt": 120.45,
+   "terrace": 20.37,
+   "img": "img/plans/new/op67_2.webp",
+   "thumb": "img/plans/new/thumb/op67_2.webp",
+   "w": 636,
+   "h": 1051
+  },
+  {
+   "id": "op67_3",
+   "rooms": 4,
+   "area": 154.97,
+   "apt": 132.57,
+   "terrace": 22.4,
+   "img": "img/plans/new/op67_3.webp",
+   "thumb": "img/plans/new/thumb/op67_3.webp",
+   "w": 700,
+   "h": 1051
+  },
+  {
+   "id": "op67_4",
+   "rooms": 3,
+   "area": 131.99,
+   "apt": 113.08,
+   "terrace": 18.91,
+   "img": "img/plans/new/op67_4.webp",
+   "thumb": "img/plans/new/thumb/op67_4.webp",
+   "w": 757,
+   "h": 1051
+  },
+  {
+   "id": "ot85_1",
+   "rooms": 2,
+   "area": 79.92,
+   "img": "img/plans/new/ot85_1.webp",
+   "thumb": "img/plans/new/thumb/ot85_1.webp",
+   "w": 754,
+   "h": 1051
+  },
+  {
+   "id": "ot85_2",
+   "rooms": 2,
+   "area": 85.93,
+   "img": "img/plans/new/ot85_2.webp",
+   "thumb": "img/plans/new/thumb/ot85_2.webp",
+   "w": 1051,
+   "h": 429
+  },
+  {
+   "id": "ot85_3",
+   "rooms": 1,
+   "area": 56.55,
+   "img": "img/plans/new/ot85_3.webp",
+   "thumb": "img/plans/new/thumb/ot85_3.webp",
+   "w": 1051,
+   "h": 764
+  },
+  {
+   "id": "ot85_4",
+   "rooms": 1,
+   "area": 55.69,
+   "img": "img/plans/new/ot85_4.webp",
+   "thumb": "img/plans/new/thumb/ot85_4.webp",
+   "w": 1051,
+   "h": 817
+  },
+  {
+   "id": "ot85_5",
+   "rooms": 3,
+   "area": 99.5,
+   "img": "img/plans/new/ot85_5.webp",
+   "thumb": "img/plans/new/thumb/ot85_5.webp",
+   "w": 1007,
+   "h": 1051
+  },
+  {
+   "id": "ot85_6",
+   "rooms": 3,
+   "area": 131.91,
+   "img": "img/plans/new/ot85_6.webp",
+   "thumb": "img/plans/new/thumb/ot85_6.webp",
+   "w": 1051,
+   "h": 1046
+  },
+  {
+   "id": "ot85_7",
+   "rooms": 2,
+   "area": 81.05,
+   "img": "img/plans/new/ot85_7.webp",
+   "thumb": "img/plans/new/thumb/ot85_7.webp",
+   "w": 1033,
+   "h": 1051
+  },
+  {
+   "id": "ot85_8",
+   "rooms": 3,
+   "area": 108.38,
+   "img": "img/plans/new/ot85_8.webp",
+   "thumb": "img/plans/new/thumb/ot85_8.webp",
+   "w": 402,
+   "h": 1051
+  },
+  {
+   "id": "ot85_9",
+   "rooms": 1,
+   "area": 51.42,
+   "img": "img/plans/new/ot85_9.webp",
+   "thumb": "img/plans/new/thumb/ot85_9.webp",
+   "w": 1051,
+   "h": 988
+  },
+  {
+   "id": "op85_1",
+   "rooms": 3,
+   "area": 136.52,
+   "apt": 119.24,
+   "terrace": 17.28,
+   "img": "img/plans/new/op85_1.webp",
+   "thumb": "img/plans/new/thumb/op85_1.webp",
+   "w": 1051,
+   "h": 806
+  },
+  {
+   "id": "op85_2",
+   "rooms": 3,
+   "area": 143.57,
+   "apt": 128.87,
+   "terrace": 14.7,
+   "img": "img/plans/new/op85_2.webp",
+   "thumb": "img/plans/new/thumb/op85_2.webp",
+   "w": 676,
+   "h": 1051
+  },
+  {
+   "id": "op85_3",
+   "rooms": 3,
+   "area": 115.57,
+   "apt": 92.85,
+   "terrace": 22.72,
+   "img": "img/plans/new/op85_3.webp",
+   "thumb": "img/plans/new/thumb/op85_3.webp",
+   "w": 975,
+   "h": 1051
+  },
+  {
+   "id": "op85_4",
+   "rooms": 3,
+   "area": 147.42,
+   "apt": 124.47,
+   "terrace": 22.95,
+   "img": "img/plans/new/op85_4.webp",
+   "thumb": "img/plans/new/thumb/op85_4.webp",
+   "w": 1051,
+   "h": 1018
+  },
+  {
+   "id": "op85_5",
+   "rooms": 2,
+   "area": 100.08,
+   "apt": 85.38,
+   "terrace": 14.7,
+   "img": "img/plans/new/op85_5.webp",
+   "thumb": "img/plans/new/thumb/op85_5.webp",
+   "w": 1051,
+   "h": 845
+  },
+  {
+   "id": "op85_6",
+   "rooms": 3,
+   "area": 137.54,
+   "apt": 119.03,
+   "terrace": 18.51,
+   "img": "img/plans/new/op85_6.webp",
+   "thumb": "img/plans/new/thumb/op85_6.webp",
+   "w": 681,
+   "h": 1051
+  },
+  {
+   "id": "ot87_1",
+   "rooms": 1,
+   "area": 51.42,
+   "img": "img/plans/new/ot87_1.webp",
+   "thumb": "img/plans/new/thumb/ot87_1.webp",
+   "w": 1051,
+   "h": 988
+  },
+  {
+   "id": "ot87_2",
+   "rooms": 3,
+   "area": 108.38,
+   "img": "img/plans/new/ot87_2.webp",
+   "thumb": "img/plans/new/thumb/ot87_2.webp",
+   "w": 402,
+   "h": 1051
+  },
+  {
+   "id": "ot87_3",
+   "rooms": 2,
+   "area": 81.05,
+   "img": "img/plans/new/ot87_3.webp",
+   "thumb": "img/plans/new/thumb/ot87_3.webp",
+   "w": 1033,
+   "h": 1051
+  },
+  {
+   "id": "ot87_4",
+   "rooms": 3,
+   "area": 131.91,
+   "img": "img/plans/new/ot87_4.webp",
+   "thumb": "img/plans/new/thumb/ot87_4.webp",
+   "w": 1051,
+   "h": 1046
+  },
+  {
+   "id": "ot87_5",
+   "rooms": 3,
+   "area": 99.5,
+   "img": "img/plans/new/ot87_5.webp",
+   "thumb": "img/plans/new/thumb/ot87_5.webp",
+   "w": 1007,
+   "h": 1051
+  },
+  {
+   "id": "ot87_6",
+   "rooms": 1,
+   "area": 55.69,
+   "img": "img/plans/new/ot87_6.webp",
+   "thumb": "img/plans/new/thumb/ot87_6.webp",
+   "w": 1051,
+   "h": 817
+  },
+  {
+   "id": "ot87_7",
+   "rooms": 1,
+   "area": 56.55,
+   "img": "img/plans/new/ot87_7.webp",
+   "thumb": "img/plans/new/thumb/ot87_7.webp",
+   "w": 1051,
+   "h": 764
+  },
+  {
+   "id": "ot87_8",
+   "rooms": 2,
+   "area": 85.93,
+   "img": "img/plans/new/ot87_8.webp",
+   "thumb": "img/plans/new/thumb/ot87_8.webp",
+   "w": 1051,
+   "h": 429
+  },
+  {
+   "id": "ot87_9",
+   "rooms": 2,
+   "area": 79.92,
+   "img": "img/plans/new/ot87_9.webp",
+   "thumb": "img/plans/new/thumb/ot87_9.webp",
+   "w": 754,
+   "h": 1051
+  },
+  {
+   "id": "op87_1",
+   "rooms": 3,
+   "area": 137.54,
+   "apt": 119.03,
+   "terrace": 18.51,
+   "img": "img/plans/new/op87_1.webp",
+   "thumb": "img/plans/new/thumb/op87_1.webp",
+   "w": 681,
+   "h": 1051
+  },
+  {
+   "id": "op87_2",
+   "rooms": 2,
+   "area": 100.08,
+   "apt": 85.38,
+   "terrace": 14.7,
+   "img": "img/plans/new/op87_2.webp",
+   "thumb": "img/plans/new/thumb/op87_2.webp",
+   "w": 1051,
+   "h": 845
+  },
+  {
+   "id": "op87_3",
+   "rooms": 3,
+   "area": 147.42,
+   "apt": 124.47,
+   "terrace": 22.95,
+   "img": "img/plans/new/op87_3.webp",
+   "thumb": "img/plans/new/thumb/op87_3.webp",
+   "w": 1051,
+   "h": 1018
+  },
+  {
+   "id": "op87_4",
+   "rooms": 3,
+   "area": 115.57,
+   "apt": 92.85,
+   "terrace": 22.72,
+   "img": "img/plans/new/op87_4.webp",
+   "thumb": "img/plans/new/thumb/op87_4.webp",
+   "w": 975,
+   "h": 1051
+  },
+  {
+   "id": "op87_5",
+   "rooms": 3,
+   "area": 143.57,
+   "apt": 128.87,
+   "terrace": 14.7,
+   "img": "img/plans/new/op87_5.webp",
+   "thumb": "img/plans/new/thumb/op87_5.webp",
+   "w": 677,
+   "h": 1051
+  },
+  {
+   "id": "op87_6",
+   "rooms": 3,
+   "area": 136.52,
+   "apt": 119.24,
+   "terrace": 17.28,
+   "img": "img/plans/new/op87_6.webp",
+   "thumb": "img/plans/new/thumb/op87_6.webp",
+   "w": 1051,
+   "h": 806
+  },
+  {
+   "id": "ot88_1",
+   "rooms": 2,
+   "area": 85.37,
+   "img": "img/plans/new/ot88_1.webp",
+   "thumb": "img/plans/new/thumb/ot88_1.webp",
+   "w": 777,
+   "h": 1051
+  },
+  {
+   "id": "ot88_2",
+   "rooms": 2,
+   "area": 85.93,
+   "img": "img/plans/new/ot88_2.webp",
+   "thumb": "img/plans/new/thumb/ot88_2.webp",
+   "w": 1051,
+   "h": 431
+  },
+  {
+   "id": "ot88_3",
+   "rooms": 1,
+   "area": 56.55,
+   "img": "img/plans/new/ot88_3.webp",
+   "thumb": "img/plans/new/thumb/ot88_3.webp",
+   "w": 1051,
+   "h": 766
+  },
+  {
+   "id": "ot88_4",
+   "rooms": 1,
+   "area": 55.35,
+   "img": "img/plans/new/ot88_4.webp",
+   "thumb": "img/plans/new/thumb/ot88_4.webp",
+   "w": 1051,
+   "h": 820
+  },
+  {
+   "id": "ot88_5",
+   "rooms": 3,
+   "area": 101.24,
+   "img": "img/plans/new/ot88_5.webp",
+   "thumb": "img/plans/new/thumb/ot88_5.webp",
+   "w": 1032,
+   "h": 1051
+  },
+  {
+   "id": "ot88_6",
+   "rooms": 3,
+   "area": 131.91,
+   "img": "img/plans/new/ot88_6.webp",
+   "thumb": "img/plans/new/thumb/ot88_6.webp",
+   "w": 1033,
+   "h": 1051
+  },
+  {
+   "id": "ot88_7",
+   "rooms": 2,
+   "area": 81.05,
+   "img": "img/plans/new/ot88_7.webp",
+   "thumb": "img/plans/new/thumb/ot88_7.webp",
+   "w": 1032,
+   "h": 1051
+  },
+  {
+   "id": "ot88_8",
+   "rooms": 2,
+   "area": 85.55,
+   "img": "img/plans/new/ot88_8.webp",
+   "thumb": "img/plans/new/thumb/ot88_8.webp",
+   "w": 434,
+   "h": 1051
+  },
+  {
+   "id": "ot88_9",
+   "rooms": 2,
+   "area": 85.18,
+   "img": "img/plans/new/ot88_9.webp",
+   "thumb": "img/plans/new/thumb/ot88_9.webp",
+   "w": 1051,
+   "h": 778
+  },
+  {
+   "id": "op88_1",
+   "rooms": 3,
+   "area": 141.82,
+   "apt": 119.36,
+   "terrace": 22.46,
+   "img": "img/plans/new/op88_1.webp",
+   "thumb": "img/plans/new/thumb/op88_1.webp",
+   "w": 1051,
+   "h": 810
+  },
+  {
+   "id": "op88_2",
+   "rooms": 3,
+   "area": 140.27,
+   "apt": 127.65,
+   "terrace": 12.62,
+   "img": "img/plans/new/op88_2.webp",
+   "thumb": "img/plans/new/thumb/op88_2.webp",
+   "w": 678,
+   "h": 1051
+  },
+  {
+   "id": "op88_3",
+   "rooms": 3,
+   "area": 117.76,
+   "apt": 94.82,
+   "terrace": 22.94,
+   "img": "img/plans/new/op88_3.webp",
+   "thumb": "img/plans/new/thumb/op88_3.webp",
+   "w": 1010,
+   "h": 1051
+  },
+  {
+   "id": "op88_4",
+   "rooms": 3,
+   "area": 148.83,
+   "apt": 125.66,
+   "terrace": 23.17,
+   "img": "img/plans/new/op88_4.webp",
+   "thumb": "img/plans/new/thumb/op88_4.webp",
+   "w": 1051,
+   "h": 1040
+  },
+  {
+   "id": "op88_5",
+   "rooms": 2,
+   "area": 101.11,
+   "apt": 85.53,
+   "terrace": 15.58,
+   "img": "img/plans/new/op88_5.webp",
+   "thumb": "img/plans/new/thumb/op88_5.webp",
+   "w": 1051,
+   "h": 846
+  },
+  {
+   "id": "op88_6",
+   "rooms": 3,
+   "area": 149.21,
+   "apt": 126.77,
+   "terrace": 22.44,
+   "img": "img/plans/new/op88_6.webp",
+   "thumb": "img/plans/new/thumb/op88_6.webp",
+   "w": 811,
+   "h": 1051
+  },
+  {
+   "id": "ot89_1",
+   "rooms": 1,
+   "area": 45.05,
+   "img": "img/plans/new/ot89_1.webp",
+   "thumb": "img/plans/new/thumb/ot89_1.webp",
+   "w": 890,
+   "h": 1051
+  },
+  {
+   "id": "ot89_2",
+   "rooms": 2,
+   "area": 63.58,
+   "img": "img/plans/new/ot89_2.webp",
+   "thumb": "img/plans/new/thumb/ot89_2.webp",
+   "w": 1051,
+   "h": 906
+  },
+  {
+   "id": "ot89_3",
+   "rooms": 2,
+   "area": 61.32,
+   "img": "img/plans/new/ot89_3.webp",
+   "thumb": "img/plans/new/thumb/ot89_3.webp",
+   "w": 1051,
+   "h": 908
+  },
+  {
+   "id": "ot89_4",
+   "rooms": 2,
+   "area": 77.9,
+   "img": "img/plans/new/ot89_4.webp",
+   "thumb": "img/plans/new/thumb/ot89_4.webp",
+   "w": 1051,
+   "h": 946
+  },
+  {
+   "id": "ot89_5",
+   "rooms": 2,
+   "area": 77.9,
+   "img": "img/plans/new/ot89_5.webp",
+   "thumb": "img/plans/new/thumb/ot89_5.webp",
+   "w": 1051,
+   "h": 946
+  },
+  {
+   "id": "ot89_6",
+   "rooms": 2,
+   "area": 61.64,
+   "img": "img/plans/new/ot89_6.webp",
+   "thumb": "img/plans/new/thumb/ot89_6.webp",
+   "w": 1051,
+   "h": 908
+  },
+  {
+   "id": "ot89_7",
+   "rooms": 2,
+   "area": 63.52,
+   "img": "img/plans/new/ot89_7.webp",
+   "thumb": "img/plans/new/thumb/ot89_7.webp",
+   "w": 1051,
+   "h": 906
+  },
+  {
+   "id": "ot89_8",
+   "rooms": 1,
+   "area": 45.05,
+   "img": "img/plans/new/ot89_8.webp",
+   "thumb": "img/plans/new/thumb/ot89_8.webp",
+   "w": 890,
+   "h": 1051
+  },
+  {
+   "id": "op89_1",
+   "rooms": 3,
+   "area": 111.44,
+   "apt": 94.65,
+   "terrace": 16.79,
+   "img": "img/plans/new/op89_1.webp",
+   "thumb": "img/plans/new/thumb/op89_1.webp",
+   "w": 1051,
+   "h": 755
+  },
+  {
+   "id": "op89_2",
+   "rooms": 4,
+   "area": 143.56,
+   "apt": 108.44,
+   "terrace": 35.12,
+   "img": "img/plans/new/op89_2.webp",
+   "thumb": "img/plans/new/thumb/op89_2.webp",
+   "w": 1051,
+   "h": 670
+  },
+  {
+   "id": "op89_3",
+   "rooms": 4,
+   "area": 143.56,
+   "apt": 108.44,
+   "terrace": 35.12,
+   "img": "img/plans/new/op89_3.webp",
+   "thumb": "img/plans/new/thumb/op89_3.webp",
+   "w": 1051,
+   "h": 670
+  },
+  {
+   "id": "op89_4",
+   "rooms": 3,
+   "area": 111.2,
+   "apt": 94.65,
+   "terrace": 16.55,
+   "img": "img/plans/new/op89_4.webp",
+   "thumb": "img/plans/new/thumb/op89_4.webp",
+   "w": 1051,
+   "h": 755
+  },
+  {
+   "id": "ot90_1",
+   "rooms": 2,
+   "area": 85.18,
+   "img": "img/plans/new/ot90_1.webp",
+   "thumb": "img/plans/new/thumb/ot90_1.webp",
+   "w": 1051,
+   "h": 778
+  },
+  {
+   "id": "ot90_2",
+   "rooms": 2,
+   "area": 85.55,
+   "img": "img/plans/new/ot90_2.webp",
+   "thumb": "img/plans/new/thumb/ot90_2.webp",
+   "w": 433,
+   "h": 1051
+  },
+  {
+   "id": "ot90_3",
+   "rooms": 2,
+   "area": 81.05,
+   "img": "img/plans/new/ot90_3.webp",
+   "thumb": "img/plans/new/thumb/ot90_3.webp",
+   "w": 1032,
+   "h": 1051
+  },
+  {
+   "id": "ot90_4",
+   "rooms": 3,
+   "area": 131.91,
+   "img": "img/plans/new/ot90_4.webp",
+   "thumb": "img/plans/new/thumb/ot90_4.webp",
+   "w": 1034,
+   "h": 1051
+  },
+  {
+   "id": "ot90_5",
+   "rooms": 3,
+   "area": 101.24,
+   "img": "img/plans/new/ot90_5.webp",
+   "thumb": "img/plans/new/thumb/ot90_5.webp",
+   "w": 1031,
+   "h": 1051
+  },
+  {
+   "id": "ot90_6",
+   "rooms": 1,
+   "area": 55.35,
+   "img": "img/plans/new/ot90_6.webp",
+   "thumb": "img/plans/new/thumb/ot90_6.webp",
+   "w": 1051,
+   "h": 820
+  },
+  {
+   "id": "ot90_7",
+   "rooms": 1,
+   "area": 56.55,
+   "img": "img/plans/new/ot90_7.webp",
+   "thumb": "img/plans/new/thumb/ot90_7.webp",
+   "w": 1051,
+   "h": 766
+  },
+  {
+   "id": "ot90_8",
+   "rooms": 2,
+   "area": 85.93,
+   "img": "img/plans/new/ot90_8.webp",
+   "thumb": "img/plans/new/thumb/ot90_8.webp",
+   "w": 1051,
+   "h": 431
+  },
+  {
+   "id": "ot90_9",
+   "rooms": 2,
+   "area": 85.37,
+   "img": "img/plans/new/ot90_9.webp",
+   "thumb": "img/plans/new/thumb/ot90_9.webp",
+   "w": 777,
+   "h": 1051
+  },
+  {
+   "id": "op90_1",
+   "rooms": 3,
+   "area": 149.21,
+   "apt": 126.77,
+   "terrace": 22.44,
+   "img": "img/plans/new/op90_1.webp",
+   "thumb": "img/plans/new/thumb/op90_1.webp",
+   "w": 810,
+   "h": 1051
+  },
+  {
+   "id": "op90_2",
+   "rooms": 2,
+   "area": 101.11,
+   "apt": 85.53,
+   "terrace": 15.58,
+   "img": "img/plans/new/op90_2.webp",
+   "thumb": "img/plans/new/thumb/op90_2.webp",
+   "w": 1051,
+   "h": 846
+  },
+  {
+   "id": "op90_3",
+   "rooms": 3,
+   "area": 148.83,
+   "apt": 125.66,
+   "terrace": 23.17,
+   "img": "img/plans/new/op90_3.webp",
+   "thumb": "img/plans/new/thumb/op90_3.webp",
+   "w": 1051,
+   "h": 1040
+  },
+  {
+   "id": "op90_4",
+   "rooms": 3,
+   "area": 117.76,
+   "apt": 94.82,
+   "terrace": 22.94,
+   "img": "img/plans/new/op90_4.webp",
+   "thumb": "img/plans/new/thumb/op90_4.webp",
+   "w": 1010,
+   "h": 1051
+  },
+  {
+   "id": "op90_5",
+   "rooms": 3,
+   "area": 140.27,
+   "apt": 127.65,
+   "terrace": 12.62,
+   "img": "img/plans/new/op90_5.webp",
+   "thumb": "img/plans/new/thumb/op90_5.webp",
+   "w": 678,
+   "h": 1051
+  },
+  {
+   "id": "op90_6",
+   "rooms": 3,
+   "area": 141.82,
+   "apt": 119.36,
+   "terrace": 22.46,
+   "img": "img/plans/new/op90_6.webp",
+   "thumb": "img/plans/new/thumb/op90_6.webp",
+   "w": 1051,
+   "h": 810
+  },
+  {
+   "id": "ot96_1",
+   "rooms": 1,
+   "area": 44.54,
+   "img": "img/plans/new/ot96_1.webp",
+   "thumb": "img/plans/new/thumb/ot96_1.webp",
+   "w": 883,
+   "h": 1051
+  },
+  {
+   "id": "ot96_2",
+   "rooms": 2,
+   "area": 62.53,
+   "img": "img/plans/new/ot96_2.webp",
+   "thumb": "img/plans/new/thumb/ot96_2.webp",
+   "w": 1051,
+   "h": 900
+  },
+  {
+   "id": "ot96_3",
+   "rooms": 2,
+   "area": 60.2,
+   "img": "img/plans/new/ot96_3.webp",
+   "thumb": "img/plans/new/thumb/ot96_3.webp",
+   "w": 1051,
+   "h": 901
+  },
+  {
+   "id": "ot96_4",
+   "rooms": 2,
+   "area": 77.22,
+   "img": "img/plans/new/ot96_4.webp",
+   "thumb": "img/plans/new/thumb/ot96_4.webp",
+   "w": 1051,
+   "h": 944
+  },
+  {
+   "id": "ot96_5",
+   "rooms": 2,
+   "area": 77.22,
+   "img": "img/plans/new/ot96_5.webp",
+   "thumb": "img/plans/new/thumb/ot96_5.webp",
+   "w": 1051,
+   "h": 944
+  },
+  {
+   "id": "ot96_6",
+   "rooms": 2,
+   "area": 60.2,
+   "img": "img/plans/new/ot96_6.webp",
+   "thumb": "img/plans/new/thumb/ot96_6.webp",
+   "w": 1051,
+   "h": 901
+  },
+  {
+   "id": "ot96_7",
+   "rooms": 2,
+   "area": 62.53,
+   "img": "img/plans/new/ot96_7.webp",
+   "thumb": "img/plans/new/thumb/ot96_7.webp",
+   "w": 1051,
+   "h": 900
+  },
+  {
+   "id": "ot96_8",
+   "rooms": 1,
+   "area": 44.54,
+   "img": "img/plans/new/ot96_8.webp",
+   "thumb": "img/plans/new/thumb/ot96_8.webp",
+   "w": 884,
+   "h": 1051
+  },
+  {
+   "id": "op96_1",
+   "rooms": 3,
+   "area": 110.96,
+   "apt": 94.17,
+   "terrace": 16.79,
+   "img": "img/plans/new/op96_1.webp",
+   "thumb": "img/plans/new/thumb/op96_1.webp",
+   "w": 1051,
+   "h": 755
+  },
+  {
+   "id": "op96_2",
+   "rooms": 4,
+   "area": 142.04,
+   "apt": 106.92,
+   "terrace": 35.12,
+   "img": "img/plans/new/op96_2.webp",
+   "thumb": "img/plans/new/thumb/op96_2.webp",
+   "w": 1051,
+   "h": 670
+  },
+  {
+   "id": "op96_3",
+   "rooms": 4,
+   "area": 142.05,
+   "apt": 106.93,
+   "terrace": 35.12,
+   "img": "img/plans/new/op96_3.webp",
+   "thumb": "img/plans/new/thumb/op96_3.webp",
+   "w": 1051,
+   "h": 670
+  },
+  {
+   "id": "op96_4",
+   "rooms": 3,
+   "area": 110.72,
+   "apt": 94.17,
+   "terrace": 16.55,
+   "img": "img/plans/new/op96_4.webp",
+   "thumb": "img/plans/new/thumb/op96_4.webp",
+   "w": 1051,
+   "h": 755
   }
  ],
  "floors": [
@@ -2929,293 +3137,7 @@
   }
  },
  "byBlockUnit": {
-  "58": {
-   "5/72.77/2": {
-    "plan": "l4own_30_5",
-    "typical": true,
-    "src": "numbering"
-   },
-   "4/73.59/2": {
-    "plan": "l4own_30_4",
-    "typical": true,
-    "src": "numbering"
-   },
-   "7/105.72/3": {
-    "plan": "pdf12_b58_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "62": {
-   "1/105.87/3": {
-    "plan": "l4own_19_1",
-    "typical": true,
-    "src": "numbering"
-   },
-   "4/73.59/2": {
-    "plan": "l4own_19_4",
-    "typical": true,
-    "src": "numbering"
-   },
-   "5/67.30/2": {
-    "plan": "l4own_19_5",
-    "typical": true,
-    "src": "numbering"
-   },
-   "7/47.20/1": {
-    "plan": "pdf12_b62_4720",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/68.80/2": {
-    "plan": "pdf12_b62_6816",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "3/72.40/2": {
-    "plan": "pdf12_b62_7277",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "6/67.81/2": {
-    "plan": "pdf12_b62_6838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "1/105.22/3": {
-    "plan": "pdf15_b62_10318",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area",
-    "tol": 2.05
-   }
-  },
-  "28": {
-   "1/49.66/1": {
-    "plan": "l4own_28_1",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "2/108.69/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "3/78.34/2": {
-    "plan": "l4own_28_3",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "4/76.30/2": {
-    "plan": "l4own_28_4",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "5/110.49/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "6/50.32/1": {
-    "plan": "l4own_28_6",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   }
-  },
-  "49": {
-   "1/50.44/1": {
-    "plan": "l4own_28_1",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "2/109.77/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "3/77.24/2": {
-    "plan": "l4own_28_3",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "4/77.24/2": {
-    "plan": "l4own_28_4",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "5/109.77/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   }
-  },
-  "56": {
-   "2/108.69/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "5/110.49/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "6/50.44/1": {
-    "plan": "l4own_28_6",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "1/50.44/1": {
-    "plan": "l4own_28_1",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "4/77.24/2": {
-    "plan": "l4own_28_4",
-    "typical": true,
-    "src": "numbering"
-   }
-  },
-  "59": {
-   "2/108.69/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "3/78.34/2": {
-    "plan": "l4own_28_3",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "4/76.30/2": {
-    "plan": "l4own_28_4",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "5/110.49/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "6/50.44/1": {
-    "plan": "l4own_28_6",
-    "typical": true,
-    "src": "numbering"
-   }
-  },
-  "82": {
-   "1/50.32/1": {
-    "plan": "l4own_28_1",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "2/110.49/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "5/108.69/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "6/49.66/1": {
-    "plan": "l4own_28_6",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   }
-  },
-  "83": {
-   "2/108.69/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "5/110.49/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   },
-   "6/50.32/1": {
-    "plan": "l4own_28_6",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "numbering"
-   }
-  },
   "103": {
-   "4/131.21/3": {
-    "plan": "t27_4",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "8/84.84/2": {
-    "plan": "t27_8",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "1/49.75/1": {
-    "plan": "t27_1",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "5/98.22/3": {
-    "plan": "t27_5",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "3/79.20/2": {
-    "plan": "t27_3",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "9/79.51/2": {
-    "plan": "t27_9",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "6/55.53/1": {
-    "plan": "t27_6",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "2/106.05/3": {
-    "plan": "pdf16_b103_10838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area",
-    "tol": 2.34
-   },
    "5/131.44/3": {
     "plan": "pdf17_b103_12887",
     "typical": true,
@@ -3225,139 +3147,15 @@
    }
   },
   "119": {
-   "4/131.21/3": {
-    "plan": "t27_4",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "1/49.75/1": {
-    "plan": "t27_1",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "8/84.84/2": {
-    "plan": "t27_8",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "5/98.22/3": {
-    "plan": "t27_5",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "9/79.51/2": {
-    "plan": "t27_9",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "7/56.74/1": {
-    "plan": "t27_7",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "3/80.04/2": {
-    "plan": "t27_3",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "2/106.05/3": {
-    "plan": "pdf18_b119_10838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area",
-    "tol": 2.34
-   },
    "5/131.44/3": {
     "plan": "pdf19_b119_12887",
     "typical": true,
     "src": "pdf",
     "match": "block-area",
     "tol": 2.58
-   },
-   "6/55.50/1": {
-    "plan": "t27_6",
-    "typical": true,
-    "src": "same-type"
-   }
-  },
-  "87": {
-   "4/131.21/3": {
-    "plan": "t27_4",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "5/98.22/3": {
-    "plan": "t27_5",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "3/79.20/2": {
-    "plan": "t27_3",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "8/84.84/2": {
-    "plan": "t27_8",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "9/79.51/2": {
-    "plan": "t27_9",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "2/106.05/3": {
-    "plan": "pdf16_b103_10838",
-    "typical": true,
-    "src": "numbering",
-    "match": "type",
-    "tol": 2.34
-   },
-   "6/55.53/1": {
-    "plan": "t27_6",
-    "typical": true,
-    "src": "same-type"
    }
   },
   "100": {
-   "5/98.22/3": {
-    "plan": "t7_5",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "6/131.21/3": {
-    "plan": "t7_6",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "1/79.51/2": {
-    "plan": "t7_1",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "2/84.84/2": {
-    "plan": "t7_2",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "4/55.53/1": {
-    "plan": "t7_4",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "9/49.75/1": {
-    "plan": "pdf16_b100_5142",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "8/106.05/3": {
-    "plan": "pdf16_b100_10838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area",
-    "tol": 2.34
-   },
    "2/131.44/3": {
     "plan": "pdf17_b100_12887",
     "typical": true,
@@ -3367,1207 +3165,44 @@
    }
   },
   "117": {
-   "1/79.51/2": {
-    "plan": "t7_1",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "6/131.21/3": {
-    "plan": "t7_6",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "2/84.84/2": {
-    "plan": "t7_2",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "5/98.22/3": {
-    "plan": "t7_5",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "7/79.20/2": {
-    "plan": "t7_7",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "8/106.05/3": {
-    "plan": "pdf18_b117_10838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area",
-    "tol": 2.34
-   },
-   "5/99.50/3": {
-    "plan": "pdf18_b117_9950",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "8/106.50/3": {
-    "plan": "pdf18_b117_10838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
    "2/131.44/3": {
     "plan": "pdf19_b117_12887",
     "typical": true,
     "src": "pdf",
     "match": "block-area",
     "tol": 2.58
-   },
-   "4/55.55/1": {
-    "plan": "t7_4",
-    "typical": true,
-    "src": "same-type"
-   }
-  },
-  "85": {
-   "1/79.51/2": {
-    "plan": "t7_1",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "5/98.22/3": {
-    "plan": "t7_5",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "6/131.21/3": {
-    "plan": "t7_6",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "9/49.75/1": {
-    "plan": "t7_9",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "2/84.84/2": {
-    "plan": "t7_2",
-    "typical": true,
-    "maxFloor": 12
-   },
-   "8/106.05/3": {
-    "plan": "pdf16_b100_10838",
-    "typical": true,
-    "src": "pdf",
-    "match": "type",
-    "tol": 2.34
-   },
-   "3/56.77/1": {
-    "plan": "t7_3",
-    "typical": true,
-    "src": "same-type"
-   },
-   "4/55.69/1": {
-    "plan": "t7_4",
-    "typical": true,
-    "src": "same-type"
-   }
-  },
-  "14": {
-   "6/50.80/1": {
-    "plan": "pdf02_b14_5080",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "7/53.29/1": {
-    "plan": "pdf02_b14_5329",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "8/54.17/1": {
-    "plan": "pdf02_b14_5417",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "3/53.29/1": {
-    "plan": "pdf02_b14_5329m",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "9/50.81/1": {
-    "plan": "pdf02_b14_5081",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "4/50.80/1": {
-    "plan": "pdf02_b14_5080m",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "1/50.81/1": {
-    "plan": "pdf02_b14_5081m",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "2/54.17/1": {
-    "plan": "pdf02_b14_5417m",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   }
-  },
-  "43": {
-   "7/105.87/3": {
-    "plan": "pdf08_b43_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/67.30/2": {
-    "plan": "pdf08_b43_6730",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "1/47.20/1": {
-    "plan": "pdf08_b43_4720",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/72.77/2": {
-    "plan": "pdf08_b43_7277",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/73.59/2": {
-    "plan": "pdf08_b43_7359",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "6/68.16/2": {
-    "plan": "pdf08_b43_6816",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/68.38/2": {
-    "plan": "pdf08_b43_6838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "44": {
-   "2/109.77/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "5/109.77/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "6/50.44/1": {
-    "plan": "l4own_28_6",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "3/77.24/2": {
-    "plan": "l4own_28_3",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "1/50.44/1": {
-    "plan": "l4own_28_1",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "4/77.24/2": {
-    "plan": "l4own_28_4",
-    "typical": true,
-    "src": "numbering"
-   }
-  },
-  "45": {
-   "7/45.32/1": {
-    "plan": "pdf08_b45_4532",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/53.30/1": {
-    "plan": "pdf08_b45_5330",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/70.36/2": {
-    "plan": "pdf08_b45_7036",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "1/68.80/2": {
-    "plan": "pdf08_b45_6880",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/69.51/2": {
-    "plan": "pdf08_b45_6951",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "6/68.85/2": {
-    "plan": "pdf08_b45_6885",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "46": {
-   "3/77.24/2": {
-    "plan": "l4own_28_3",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "6/50.44/1": {
-    "plan": "l4own_28_6",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "4/77.24/2": {
-    "plan": "l4own_28_4",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "2/109.77/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "5/109.77/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   }
-  },
-  "47": {
-   "1/105.87/3": {
-    "plan": "pdf08_b47_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "48": {
-   "7/105.87/3": {
-    "plan": "pdf08_b48_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/68.38/2": {
-    "plan": "pdf08_b48_6838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "1/47.20/1": {
-    "plan": "pdf08_b43_4720",
-    "typical": true,
-    "src": "same-type"
-   }
-  },
-  "50": {
-   "5/53.30/1": {
-    "plan": "pdf08_b50_5330",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/69.51/2": {
-    "plan": "pdf08_b50_6951",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "7/68.80/2": {
-    "plan": "pdf08_b50_6880",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/47.15/1": {
-    "plan": "pdf08_b50_4715",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/68.85/2": {
-    "plan": "pdf08_b50_6885",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "6/70.36/2": {
-    "plan": "pdf08_b50_7036",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "51": {
-   "2/109.77/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "5/109.77/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "4/77.24/2": {
-    "plan": "l4own_28_4",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "1/50.44/1": {
-    "plan": "l4own_28_1",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "6/50.44/1": {
-    "plan": "l4own_28_6",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "3/77.24/2": {
-    "plan": "l4own_28_3",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   }
-  },
-  "52": {
-   "1/105.87/3": {
-    "plan": "pdf08_b52_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/68.16/2": {
-    "plan": "pdf08_b52_6816",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/72.77/2": {
-    "plan": "pdf08_b52_7277",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/73.59/2": {
-    "plan": "pdf08_b52_7359",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/67.30/2": {
-    "plan": "pdf08_b52_6730",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "6/68.38/2": {
-    "plan": "pdf08_b52_6838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
    }
   },
   "53": {
-   "7/105.72/3": {
-    "plan": "pdf12_b53_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "6/67.65/2": {
-    "plan": "pdf12_b53_6816",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "3/68.47/2": {
-    "plan": "pdf12_b53_6730",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
    "3/74.30/2": {
     "plan": "pdf12_b53_7359",
     "typical": true,
     "src": "pdf",
     "match": "block-area"
-   },
-   "5/73.94/2": {
-    "plan": "pdf12_b53_7277",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "54": {
-   "2/108.69/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   },
-   "5/110.49/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   },
-   "1/50.44/1": {
-    "plan": "l4own_28_1",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "1/50.80/1": {
-    "plan": "l4own_28_1",
-    "typical": true,
-    "src": "numbering"
    }
   },
   "55": {
-   "3/53.30/1": {
-    "plan": "pdf12_b55_5330",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "1/68.76/2": {
-    "plan": "pdf12_b55_6880",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "2/70.10/2": {
-    "plan": "pdf12_b55_7036",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "5/69.41/2": {
-    "plan": "pdf12_b55_6951",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "6/68.93/2": {
-    "plan": "pdf12_b55_6885",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
    "3/100.79/3": {
     "plan": "pdf15_b55_10234",
     "typical": true,
     "src": "pdf",
     "match": "block-area"
-   },
-   "4/46.85/1": {
-    "plan": "pdf08_b50_4715",
-    "typical": true,
-    "src": "same-type"
    }
   },
   "57": {
-   "1/105.72/3": {
-    "plan": "pdf12_b57_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
    "6/74.61/2": {
     "plan": "pdf12_b57_7277",
     "typical": true,
     "src": "pdf",
     "match": "block-area"
-   },
-   "6/67.81/2": {
-    "plan": "pdf08_b52_6838",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
    }
   },
   "60": {
-   "1/45.32/1": {
-    "plan": "pdf12_b60_4532",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
    "1/100.79/3": {
     "plan": "pdf15_b60_10234",
     "typical": true,
     "src": "pdf",
     "match": "block-area"
-   }
-  },
-  "61": {
-   "2/108.69/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   },
-   "5/110.49/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   }
-  },
-  "63": {
-   "2/74.02/2": {
-    "plan": "pdf22_b63_7402",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/72.98/2": {
-    "plan": "pdf22_b63_7298",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/77.75/2": {
-    "plan": "pdf22_b63_7775",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "7/100.45/3": {
-    "plan": "pdf22_b63_10045",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "1/52.50/1": {
-    "plan": "pdf22_b63_5250",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "64": {
-   "3/78.00/2": {
-    "plan": "pdf22_b64_7800",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/78.00/2": {
-    "plan": "pdf22_b64_7800m",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/111.97/3": {
-    "plan": "pdf22_b64_11197",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/112.25/3": {
-    "plan": "pdf22_b64_11225",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "65": {
-   "2/112.25/3": {
-    "plan": "pdf22_b65_11225",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/78.00/2": {
-    "plan": "pdf22_b65_7800",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/111.97/3": {
-    "plan": "pdf22_b65_11197",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "1/51.17/1": {
-    "plan": "pdf22_b65_5117",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/78.00/2": {
-    "plan": "pdf22_b65_7800m",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "72": {
-   "7/52.50/1": {
-    "plan": "pdf22_b72_5250",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "81": {
-   "7/105.72/3": {
-    "plan": "pdf08_b43_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "type"
-   },
-   "2/67.81/2": {
-    "plan": "pdf08_b43_6838",
-    "typical": true,
-    "src": "pdf",
-    "match": "type"
-   },
-   "3/68.47/2": {
-    "plan": "pdf08_b43_6730",
-    "typical": true,
-    "src": "pdf",
-    "match": "type"
-   },
-   "4/75.06/2": {
-    "plan": "pdf08_b43_7359",
-    "typical": true,
-    "src": "pdf",
-    "match": "type"
-   },
-   "5/73.94/2": {
-    "plan": "pdf08_b43_7277",
-    "typical": true,
-    "src": "pdf",
-    "match": "type"
-   },
-   "6/67.65/2": {
-    "plan": "pdf08_b43_6816",
-    "typical": true,
-    "src": "pdf",
-    "match": "type"
-   }
-  },
-  "84": {
-   "1/105.72/3": {
-    "plan": "pdf08_b52_10587",
-    "typical": true,
-    "src": "numbering",
-    "match": "type"
-   },
-   "1/105.87/3": {
-    "plan": "pdf08_b52_10587",
-    "typical": true,
-    "src": "numbering",
-    "match": "type"
-   }
-  },
-  "88": {
-   "1/85.37/2": {
-    "plan": "pdf24_b88_8537",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/85.93/2": {
-    "plan": "pdf24_b88_8593",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/56.55/1": {
-    "plan": "pdf24_b88_5655",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/55.35/1": {
-    "plan": "pdf24_b88_5535",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/101.24/3": {
-    "plan": "pdf24_b88_10124",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "6/131.91/3": {
-    "plan": "pdf24_b88_13191",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "7/81.05/2": {
-    "plan": "pdf24_b88_8105",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "8/85.55/2": {
-    "plan": "pdf24_b88_8555",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "9/85.18/2": {
-    "plan": "pdf24_b88_8518",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/117.76/3": {
-    "plan": "pdf25_b88_11936",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "89": {
-   "3/61.32/2": {
-    "plan": "pdf24_b89_6132",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/77.90/2": {
-    "plan": "pdf24_b89_7790",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/77.90/2": {
-    "plan": "pdf24_b89_7790",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "7/63.52/2": {
-    "plan": "pdf24_b89_6352",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "90": {
-   "1/85.18/2": {
-    "plan": "pdf24_b90_8518",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/85.55/2": {
-    "plan": "pdf24_b90_8555",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/81.05/2": {
-    "plan": "pdf24_b90_8105",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/131.91/3": {
-    "plan": "pdf24_b90_13191",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/101.24/3": {
-    "plan": "pdf24_b90_10124",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "6/55.35/1": {
-    "plan": "pdf24_b90_5535",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "8/86.93/2": {
-    "plan": "pdf24_b90_8593",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "9/85.37/2": {
-    "plan": "pdf24_b90_8537",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "7/56.55/1": {
-    "plan": "pdf24_b90_5655",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/117.76/3": {
-    "plan": "pdf25_b90_11936",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "95": {
-   "1/46.94/1": {
-    "plan": "pdf16_b95_4720",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "3/68.47/2": {
-    "plan": "pdf16_b95_6730",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "7/105.72/3": {
-    "plan": "pdf16_b95_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "96": {
-   "3/60.94/2": {
-    "plan": "pdf16_b96_6020",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "8/44.52/1": {
-    "plan": "pdf16_b96_4454",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "98": {
-   "6/49.66/1": {
-    "plan": "pdf16_b98_5044",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "3/77.24/2": {
-    "plan": "pdf16_b98_7724",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "99": {
-   "4/75.06/2": {
-    "plan": "pdf16_b99_7359",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "3/73.94/2": {
-    "plan": "pdf16_b99_7277",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "6/67.81/2": {
-    "plan": "pdf16_b99_6838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "101": {
-   "7/68.76/2": {
-    "plan": "pdf16_b101_6880",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "104": {
-   "1/85.37/2": {
-    "plan": "pdf26_b104_8537",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/85.93/2": {
-    "plan": "pdf26_b104_8593",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/101.24/3": {
-    "plan": "pdf26_b104_10124",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "6/131.91/3": {
-    "plan": "pdf26_b104_13191",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "7/81.05/2": {
-    "plan": "pdf26_b104_8105",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "8/85.55/2": {
-    "plan": "pdf26_b104_8555",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "9/85.18/2": {
-    "plan": "pdf26_b104_8518",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/56.55/1": {
-    "plan": "pdf26_b104_5655",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/117.76/3": {
-    "plan": "pdf27_b104_11936",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "105": {
-   "2/111.97/3": {
-    "plan": "pdf26_b105_11197",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/112.25/3": {
-    "plan": "pdf26_b105_11225",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/78.00/2": {
-    "plan": "pdf26_b105_7800",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/78.88/2": {
-    "plan": "pdf26_b105_7800m",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "106": {
-   "2/112.25/3": {
-    "plan": "pdf26_b106_11225",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/78.00/2": {
-    "plan": "pdf26_b106_7800m",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/78.00/2": {
-    "plan": "pdf26_b106_7800",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/111.97/3": {
-    "plan": "pdf26_b106_11197",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "107": {
-   "1/85.18/2": {
-    "plan": "pdf26_b107_8518",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/85.55/2": {
-    "plan": "pdf26_b107_8555",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/81.05/2": {
-    "plan": "pdf26_b107_8105",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/101.24/3": {
-    "plan": "pdf26_b107_10124",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "8/86.93/2": {
-    "plan": "pdf26_b107_8593",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "9/85.37/2": {
-    "plan": "pdf26_b107_8537",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/131.91/3": {
-    "plan": "pdf26_b107_13191",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "6/55.35/1": {
-    "plan": "pdf26_b107_5535",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "7/56.55/1": {
-    "plan": "pdf26_b107_5655",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/117.76/3": {
-    "plan": "pdf27_b107_11936",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "113": {
-   "7/105.72/3": {
-    "plan": "pdf18_b113_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "2/67.81/2": {
-    "plan": "pdf18_b113_6838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "3/68.47/2": {
-    "plan": "pdf18_b113_6730",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "4/75.06/2": {
-    "plan": "pdf18_b113_7359",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "114": {
-   "2/110.49/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   },
-   "1/50.32/1": {
-    "plan": "l4own_28_1",
-    "typical": true,
-    "src": "numbering"
-   }
-  },
-  "115": {
-   "1/49.66/1": {
-    "plan": "l4own_28_1",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   },
-   "5/110.49/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   }
-  },
-  "116": {
-   "1/105.72/3": {
-    "plan": "pdf18_b116_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "4/75.06/2": {
-    "plan": "pdf16_b99_7359",
-    "typical": true,
-    "src": "same-type"
    }
   },
   "118": {
@@ -4576,812 +3211,1747 @@
     "typical": true,
     "src": "pdf",
     "match": "block-area"
-   },
-   "6/70.10/2": {
-    "plan": "pdf08_b50_7036",
-    "typical": true,
-    "src": "same-type"
-   }
-  },
-  "120": {
-   "1/85.37/2": {
-    "plan": "pdf29_b120_8537",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/85.93/2": {
-    "plan": "pdf29_b120_8593",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/101.24/3": {
-    "plan": "pdf29_b120_10124",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "6/131.91/3": {
-    "plan": "pdf29_b120_13191",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "7/81.05/2": {
-    "plan": "pdf29_b120_8105",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "9/85.18/2": {
-    "plan": "pdf29_b120_8518",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/56.55/1": {
-    "plan": "pdf29_b120_5655",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "4/55.35/1": {
-    "plan": "pdf29_b120_5535",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "8/85.55/2": {
-    "plan": "pdf29_b120_8555",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "3/117.76/3": {
-    "plan": "pdf28_b120_11936",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "121": {
-   "3/61.32/2": {
-    "plan": "pdf29_b121_6132",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "6/61.64/2": {
-    "plan": "pdf29_b121_6164",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "7/63.52/2": {
-    "plan": "pdf29_b121_6352",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/63.58/2": {
-    "plan": "pdf29_b121_6358",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/77.90/2": {
-    "plan": "pdf29_b121_7790",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "122": {
-   "1/85.18/2": {
-    "plan": "pdf29_b122_8518",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "2/85.55/2": {
-    "plan": "pdf29_b122_8555",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "7/56.55/1": {
-    "plan": "pdf29_b122_5655",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   }
-  },
-  "127": {
-   "5/72.40/2": {
-    "plan": "pdf20_b127_7277",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "7/105.72/3": {
-    "plan": "pdf20_b127_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "2/67.81/2": {
-    "plan": "pdf20_b127_6838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "3/68.47/2": {
-    "plan": "pdf20_b127_6730",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   }
-  },
-  "129": {
-   "5/108.69/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   },
-   "4/78.34/2": {
-    "plan": "l4own_28_4",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   },
-   "2/110.49/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   },
-   "3/76.30/2": {
-    "plan": "l4own_28_3",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   }
-  },
-  "130": {
-   "1/105.72/3": {
-    "plan": "pdf20_b130_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "1/105.87/3": {
-    "plan": "pdf20_b130_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "6/67.81/2": {
-    "plan": "pdf20_b130_6838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "2/68.80/2": {
-    "plan": "pdf20_b134_6816",
-    "typical": true,
-    "src": "same-type"
    }
   },
   "131": {
-   "7/105.72/3": {
-    "plan": "pdf20_b131_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
    "3/74.30/2": {
     "plan": "pdf12_b53_7359",
-    "typical": true,
-    "src": "same-type"
-   },
-   "5/72.40/2": {
-    "plan": "pdf20_b127_7277",
     "typical": true,
     "src": "same-type"
    }
   },
   "132": {
-   "2/68.93/2": {
-    "plan": "pdf20_b132_6885",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "7/68.76/2": {
-    "plan": "pdf20_b132_6880",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
    "1/100.79/3": {
     "plan": "pdf21_b132_10234",
     "typical": true,
     "src": "pdf",
     "match": "block-area"
-   },
-   "5/53.19/1": {
-    "plan": "pdf08_b50_5330",
-    "typical": true,
-    "src": "same-type"
-   }
-  },
-  "133": {
-   "2/108.69/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   },
-   "5/110.49/3": {
-    "plan": "l4own_28_5",
-    "typical": true,
-    "src": "numbering",
-    "match": "block-area"
-   },
-   "1/50.80/1": {
-    "plan": "l4own_28_1",
-    "typical": true,
-    "src": "numbering"
-   }
-  },
-  "134": {
-   "1/105.87/3": {
-    "plan": "pdf20_b134_10587",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "5/67.30/2": {
-    "plan": "pdf20_b134_6730",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "6/67.81/2": {
-    "plan": "pdf20_b134_6838",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "2/68.80/2": {
-    "plan": "pdf20_b134_6816",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "3/72.40/2": {
-    "plan": "pdf20_b134_7277",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area"
-   },
-   "4/73.59/2": {
-    "plan": "pdf20_b134_7359",
-    "typical": true,
-    "src": "pdf",
-    "match": "block"
-   },
-   "1/105.22/3": {
-    "plan": "pdf21_b134_10318",
-    "typical": true,
-    "src": "pdf",
-    "match": "block-area",
-    "tol": 2.05
-   }
-  },
-  "70": {
-   "1/51.06/1": {
-    "plan": "pdf22_b65_5117",
-    "typical": true,
-    "src": "same-type"
-   },
-   "6/51.17/1": {
-    "plan": "verified22_64_5117",
-    "typical": true,
-    "src": "numbering"
-   }
-  },
-  "71": {
-   "1/51.17/1": {
-    "plan": "pdf22_b65_5117",
-    "typical": true,
-    "src": "same-type"
-   },
-   "6/51.06/1": {
-    "plan": "verified22_64_5117",
-    "typical": true,
-    "src": "numbering"
-   }
-  },
-  "86": {
-   "3/69.51/2": {
-    "plan": "pdf08_b50_6951",
-    "typical": true,
-    "src": "same-type"
-   }
-  },
-  "91": {
-   "7/100.45/3": {
-    "plan": "pdf22_b63_10045",
-    "typical": true,
-    "src": "same-type"
-   }
-  },
-  "94": {
-   "1/100.45/3": {
-    "plan": "verified22_67_10045",
-    "typical": true,
-    "src": "same-type"
-   },
-   "4/77.75/2": {
-    "plan": "verified22_67_7775",
-    "typical": true,
-    "src": "numbering"
-   }
-  },
-  "102": {
-   "2/109.77/3": {
-    "plan": "l4own_28_2",
-    "typical": true,
-    "src": "numbering"
-   }
-  },
-  "108": {
-   "7/100.45/3": {
-    "plan": "pdf22_b63_10045",
-    "typical": true,
-    "src": "same-type"
-   }
-  },
-  "112": {
-   "4/77.75/2": {
-    "plan": "verified22_67_7775",
-    "typical": true,
-    "src": "numbering"
-   }
-  },
-  "128": {
-   "6/50.80/1": {
-    "plan": "l4own_28_6",
-    "typical": true,
-    "src": "numbering"
-   }
-  },
-  "16": {
-   "1/47.20/1": {
-    "plan": "pdf08_b43_4720",
-    "typical": true,
-    "src": "same-type"
-   },
-   "2/68.38/2": {
-    "plan": "pdf08_b43_6838",
-    "typical": true,
-    "src": "same-type"
-   },
-   "3/67.30/2": {
-    "plan": "pdf08_b43_6730",
-    "typical": true,
-    "src": "same-type"
-   }
-  },
-  "5": {
-   "9/47.20/1": {
-    "plan": "pdf12_b62_4720",
-    "typical": true,
-    "src": "same-type"
-   },
-   "8/68.38/2": {
-    "plan": "pdf08_b52_6838",
-    "typical": true,
-    "src": "same-type"
-   },
-   "7/67.30/2": {
-    "plan": "pdf08_b52_6730",
-    "typical": true,
-    "src": "same-type"
-   }
-  },
-  "19": {
-   "1/105.72/3": {
-    "plan": "l4own_19_1",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "2/67.24/2": {
-    "plan": "l4own_19_2",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "3/73.94/2": {
-    "plan": "l4own_19_3",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "4/75.06/2": {
-    "plan": "l4own_19_4",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "5/68.47/2": {
-    "plan": "l4own_19_5",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "6/67.81/2": {
-    "plan": "l4own_19_6",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "7/46.94/1": {
-    "plan": "l4own_19_7",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   }
-  },
-  "30": {
-   "1/46.94/1": {
-    "plan": "l4own_30_1",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "2/67.81/2": {
-    "plan": "l4own_30_2",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "3/68.47/2": {
-    "plan": "l4own_30_3",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "4/75.06/2": {
-    "plan": "l4own_30_4",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "5/73.94/2": {
-    "plan": "l4own_30_5",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "6/67.24/2": {
-    "plan": "l4own_30_6",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "7/105.72/3": {
-    "plan": "l4own_30_7",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
    }
   },
   "33": {
    "3/60.20/2": {
-    "plan": "pdf16_b96_6020",
+    "plan": "ot96_3",
     "typical": true,
-    "src": "same-type"
+    "src": "pos-type"
    }
   },
   "35": {
    "1/47.20/1": {
-    "plan": "pdf08_b43_4720",
+    "plan": "ot16_1",
     "typical": true,
-    "src": "same-type"
+    "src": "pos-type"
    }
   },
   "38": {
    "1/44.54/1": {
-    "plan": "pdf16_b96_4454",
+    "plan": "ot96_1",
     "typical": true,
-    "src": "same-type"
+    "src": "pos-type"
    },
    "9/44.54/1": {
-    "plan": "pdf16_b96_4454",
+    "plan": "ot96_8",
     "typical": true,
-    "src": "same-type"
-   }
-  },
-  "135": {
-   "4/77.75/2": {
-    "plan": "pdf22_b63_7775",
-    "typical": true,
-    "src": "same-type"
+    "src": "pos-type"
    },
-   "6/68.59/2": {
-    "plan": "verified22_63_6859",
+   "8/62.53/2": {
+    "plan": "ot96_7",
     "typical": true,
-    "src": "same-type"
+    "src": "pos-type"
    }
+  }
+ },
+ "byBlockPos": {
+  "4": {
+   "t": [
+    "ot4_1",
+    "ot4_2",
+    "ot4_3",
+    "ot4_4",
+    "ot4_5",
+    "ot4_6",
+    "ot4_7"
+   ],
+   "p": [
+    "op4_1",
+    "op4_2",
+    "op4_3"
+   ]
   },
-  "136": {
-   "1/51.06/1": {
-    "plan": "pdf22_b65_5117",
-    "typical": true,
-    "src": "same-type"
-   },
-   "6/51.17/1": {
-    "plan": "verified22_64_5117",
-    "typical": true,
-    "src": "numbering"
-   }
-  },
-  "138": {
-   "6/74.02/2": {
-    "plan": "verified22_67_7402",
-    "typical": true,
-    "src": "same-type"
-   },
-   "7/52.50/1": {
-    "plan": "verified22_67_5250",
-    "typical": true,
-    "src": "same-type"
-   }
+  "5": {
+   "t": [
+    "ot5_1",
+    "ot5_2",
+    "ot5_3",
+    "ot5_4",
+    "ot5_5",
+    "ot5_6",
+    "ot5_7",
+    "ot5_8",
+    "ot5_9"
+   ]
   },
   "6": {
-   "6/50.80/1": {
-    "plan": "pdf02_b14_5080",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "7/53.29/1": {
-    "plan": "pdf02_b14_5329",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "8/54.17/1": {
-    "plan": "pdf02_b14_5417",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "3/53.29/1": {
-    "plan": "pdf02_b14_5329m",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "9/50.81/1": {
-    "plan": "pdf02_b14_5081",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "4/50.80/1": {
-    "plan": "pdf02_b14_5080m",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "1/50.81/1": {
-    "plan": "pdf02_b14_5081m",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "2/54.17/1": {
-    "plan": "pdf02_b14_5417m",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   }
+   "t": [
+    "ot6_1",
+    "ot6_2",
+    "ot6_3",
+    "ot6_4",
+    "ot6_5",
+    "ot6_6",
+    "ot6_7",
+    "ot6_8",
+    "ot6_9"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "7": {
+   "t": [
+    "ot6_1",
+    "ot6_2",
+    "ot6_3",
+    "ot6_4",
+    "ot6_5",
+    "ot6_6",
+    "ot6_7",
+    "ot6_8",
+    "ot6_9"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "14": {
+   "t": [
+    "ot6_1",
+    "ot6_2",
+    "ot6_3",
+    "ot6_4",
+    "ot6_5",
+    "ot6_6",
+    "ot6_7",
+    "ot6_8",
+    "ot6_9"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
   },
   "15": {
-   "6/50.80/1": {
-    "plan": "pdf02_b14_5080",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "7/53.29/1": {
-    "plan": "pdf02_b14_5329",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "8/54.17/1": {
-    "plan": "pdf02_b14_5417",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "3/53.29/1": {
-    "plan": "pdf02_b14_5329m",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "9/50.81/1": {
-    "plan": "pdf02_b14_5081",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "4/50.80/1": {
-    "plan": "pdf02_b14_5080m",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "1/50.81/1": {
-    "plan": "pdf02_b14_5081m",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   },
-   "2/54.17/1": {
-    "plan": "pdf02_b14_5417m",
-    "typical": true,
-    "src": "numbering",
-    "match": "block"
-   }
+   "t": [
+    "ot6_1",
+    "ot6_2",
+    "ot6_3",
+    "ot6_4",
+    "ot6_5",
+    "ot6_6",
+    "ot6_7",
+    "ot6_8",
+    "ot6_9"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
   },
-  "20": {
-   "1/49.66/1": {
-    "plan": "l4own_20_1",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "2/108.69/3": {
-    "plan": "l4own_20_2",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "3/78.34/2": {
-    "plan": "l4own_20_3",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "4/76.30/2": {
-    "plan": "l4own_20_4",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "5/110.49/3": {
-    "plan": "l4own_20_5",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "6/50.32/1": {
-    "plan": "l4own_20_6",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   }
+  "16": {
+   "t": [
+    "ot16_1",
+    "ot16_2",
+    "ot16_3",
+    "ot16_4",
+    "ot16_5",
+    "ot16_6",
+    "ot16_7",
+    "ot16_8",
+    "ot16_9"
+   ],
+   "p": [
+    "op16_1",
+    "op16_2",
+    "op16_3",
+    "op16_4"
+   ]
   },
-  "29": {
-   "1/49.66/1": {
-    "plan": "l4own_29_1",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "2/108.69/3": {
-    "plan": "l4own_29_2",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "3/78.34/2": {
-    "plan": "l4own_29_3",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "4/76.30/2": {
-    "plan": "l4own_29_4",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "5/110.49/3": {
-    "plan": "l4own_29_5",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "6/50.32/1": {
-    "plan": "l4own_29_6",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   }
+  "17": {
+   "t": [
+    "ot17_1",
+    "ot17_2",
+    "ot17_3",
+    "ot17_4",
+    "ot17_5",
+    "ot17_6",
+    "ot17_7"
+   ],
+   "p": [
+    "op17_1",
+    "op17_2",
+    "op17_3"
+   ]
   },
   "18": {
-   "1/80.71/2": {
-    "plan": "l4own_18_1",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "2/86.71/2": {
-    "plan": "l4own_18_2",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "3/82.10/2": {
-    "plan": "l4own_18_3",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "4/79.96/2": {
-    "plan": "l4own_18_4",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "5/41.92/1": {
-    "plan": "l4own_18_5",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   }
+   "t": [
+    "l4own_18_1",
+    "l4own_18_2",
+    "l4own_18_3",
+    "l4own_18_4",
+    "l4own_18_5"
+   ],
+   "p": [
+    "op4_1",
+    "op4_2",
+    "op4_3"
+   ]
+  },
+  "19": {
+   "t": [
+    "l4own_19_1",
+    "l4own_19_2",
+    "l4own_19_3",
+    "l4own_19_4",
+    "l4own_19_5",
+    "l4own_19_6",
+    "l4own_19_7"
+   ],
+   "p": [
+    "op5_1",
+    "op5_2",
+    "op5_3",
+    "op5_4"
+   ]
+  },
+  "20": {
+   "t": [
+    "l4own_20_1",
+    "l4own_20_2",
+    "l4own_20_3",
+    "l4own_20_4",
+    "l4own_20_5",
+    "l4own_20_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "21": {
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "28": {
+   "t": [
+    "l4own_28_1",
+    "l4own_28_2",
+    "l4own_28_3",
+    "l4own_28_4",
+    "l4own_28_5",
+    "l4own_28_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "29": {
+   "t": [
+    "l4own_29_1",
+    "l4own_29_2",
+    "l4own_29_3",
+    "l4own_29_4",
+    "l4own_29_5",
+    "l4own_29_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "30": {
+   "t": [
+    "l4own_30_1",
+    "l4own_30_2",
+    "l4own_30_3",
+    "l4own_30_4",
+    "l4own_30_5",
+    "l4own_30_6",
+    "l4own_30_7"
+   ],
+   "p": [
+    "op16_1",
+    "op16_2",
+    "op16_3",
+    "op16_4"
+   ]
   },
   "31": {
-   "1/41.92/1": {
-    "plan": "l4own_31_1",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "2/79.96/2": {
-    "plan": "l4own_31_2",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "3/82.10/2": {
-    "plan": "l4own_31_3",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "4/86.71/2": {
-    "plan": "l4own_31_4",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   },
-   "5/80.71/2": {
-    "plan": "l4own_31_5",
-    "typical": true,
-    "maxFloor": 14,
-    "src": "lot4"
-   }
+   "t": [
+    "l4own_31_1",
+    "l4own_31_2",
+    "l4own_31_3",
+    "l4own_31_4",
+    "l4own_31_5"
+   ],
+   "p": [
+    "op17_1",
+    "op17_2",
+    "op17_3"
+   ]
+  },
+  "43": {
+   "t": [
+    "ot43_1",
+    "ot43_2",
+    "ot43_3",
+    "ot43_4",
+    "ot43_5",
+    "ot43_6",
+    "ot43_7"
+   ],
+   "p": [
+    "op16_1",
+    "op16_2",
+    "op16_3",
+    "op16_4"
+   ]
+  },
+  "44": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "45": {
+   "t": [
+    "ot45_1",
+    "ot45_2",
+    "ot45_3",
+    "ot45_4",
+    "ot45_5",
+    "ot45_6",
+    "ot45_7"
+   ],
+   "p": [
+    "op45_1",
+    "op45_2",
+    "op45_3"
+   ]
+  },
+  "46": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "47": {
+   "t": [
+    "ot47_1",
+    "ot47_2",
+    "ot47_3",
+    "ot47_4",
+    "ot47_5",
+    "ot47_6",
+    "ot47_7"
+   ],
+   "p": [
+    "op5_1",
+    "op5_2",
+    "op5_3",
+    "op5_4"
+   ]
+  },
+  "48": {
+   "t": [
+    "ot43_1",
+    "ot43_2",
+    "ot43_3",
+    "ot43_4",
+    "ot43_5",
+    "ot43_6",
+    "ot43_7"
+   ],
+   "p": [
+    "op16_1",
+    "op16_2",
+    "op16_3",
+    "op16_4"
+   ]
+  },
+  "49": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "50": {
+   "t": [
+    "ot50_1",
+    "ot50_2",
+    "ot50_3",
+    "ot50_4",
+    "ot50_5",
+    "ot50_6",
+    "ot50_7"
+   ],
+   "p": [
+    "op50_1",
+    "op50_2",
+    "op50_3"
+   ]
+  },
+  "51": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "52": {
+   "t": [
+    "ot47_1",
+    "ot47_2",
+    "ot47_3",
+    "ot47_4",
+    "ot47_5",
+    "ot47_6",
+    "ot47_7"
+   ],
+   "p": [
+    "op5_1",
+    "op5_2",
+    "op5_3",
+    "op5_4"
+   ]
+  },
+  "53": {
+   "t": [
+    "ot43_1",
+    "ot43_2",
+    "ot43_3",
+    "ot43_4",
+    "ot43_5",
+    "ot43_6",
+    "ot43_7"
+   ],
+   "p": [
+    "op16_1",
+    "op16_2",
+    "op16_3",
+    "op16_4"
+   ]
+  },
+  "54": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "55": {
+   "t": [
+    "ot45_1",
+    "ot45_2",
+    "ot45_3",
+    "ot45_4",
+    "ot45_5",
+    "ot45_6",
+    "ot45_7"
+   ],
+   "p": [
+    "op45_1",
+    "op45_2",
+    "op45_3"
+   ]
+  },
+  "56": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "57": {
+   "t": [
+    "ot47_1",
+    "ot47_2",
+    "ot47_3",
+    "ot47_4",
+    "ot47_5",
+    "ot47_6",
+    "ot47_7"
+   ],
+   "p": [
+    "op5_1",
+    "op5_2",
+    "op5_3",
+    "op5_4"
+   ]
+  },
+  "58": {
+   "t": [
+    "ot43_1",
+    "ot43_2",
+    "ot43_3",
+    "ot43_4",
+    "ot43_5",
+    "ot43_6",
+    "ot43_7"
+   ],
+   "p": [
+    "op16_1",
+    "op16_2",
+    "op16_3",
+    "op16_4"
+   ]
+  },
+  "59": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "60": {
+   "t": [
+    "ot50_1",
+    "ot50_2",
+    "ot50_3",
+    "ot50_4",
+    "ot50_5",
+    "ot50_6",
+    "ot50_7"
+   ],
+   "p": [
+    "op50_1",
+    "op50_2",
+    "op50_3"
+   ]
+  },
+  "61": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "62": {
+   "t": [
+    "ot47_1",
+    "ot47_2",
+    "ot47_3",
+    "ot47_4",
+    "ot47_5",
+    "ot47_6",
+    "ot47_7"
+   ],
+   "p": [
+    "op5_1",
+    "op5_2",
+    "op5_3",
+    "op5_4"
+   ]
+  },
+  "63": {
+   "t": [
+    "ot63_1",
+    "ot63_2",
+    "ot63_3",
+    "ot63_4",
+    "ot63_5",
+    "ot63_6",
+    "ot63_7"
+   ],
+   "p": [
+    "op63_1",
+    "op63_2",
+    "op63_3",
+    "op63_4"
+   ]
+  },
+  "64": {
+   "t": [
+    "ot64_1",
+    "ot64_2",
+    "ot64_3",
+    "ot64_4",
+    "ot64_5",
+    "ot64_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "65": {
+   "t": [
+    "ot65_1",
+    "ot65_2",
+    "ot65_3",
+    "ot65_4",
+    "ot65_5",
+    "ot65_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "66": {
+   "t": [
+    "ot65_1",
+    "ot65_2",
+    "ot65_3",
+    "ot65_4",
+    "ot65_5",
+    "ot65_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "67": {
+   "t": [
+    "ot67_1",
+    "ot67_2",
+    "ot67_3",
+    "ot67_4",
+    "ot67_5",
+    "ot67_6",
+    "ot67_7"
+   ],
+   "p": [
+    "op67_1",
+    "op67_2",
+    "op67_3",
+    "op67_4"
+   ]
+  },
+  "68": {
+   "t": [
+    "ot63_1",
+    "ot63_2",
+    "ot63_3",
+    "ot63_4",
+    "ot63_5",
+    "ot63_6",
+    "ot63_7"
+   ],
+   "p": [
+    "op63_1",
+    "op63_2",
+    "op63_3",
+    "op63_4"
+   ]
+  },
+  "69": {
+   "t": [
+    "ot64_1",
+    "ot64_2",
+    "ot64_3",
+    "ot64_4",
+    "ot64_5",
+    "ot64_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "70": {
+   "t": [
+    "ot64_1",
+    "ot64_2",
+    "ot64_3",
+    "ot64_4",
+    "ot64_5",
+    "ot64_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "71": {
+   "t": [
+    "ot65_1",
+    "ot65_2",
+    "ot65_3",
+    "ot65_4",
+    "ot65_5",
+    "ot65_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "72": {
+   "t": [
+    "ot67_1",
+    "ot67_2",
+    "ot67_3",
+    "ot67_4",
+    "ot67_5",
+    "ot67_6",
+    "ot67_7"
+   ],
+   "p": [
+    "op67_1",
+    "op67_2",
+    "op67_3",
+    "op67_4"
+   ]
+  },
+  "81": {
+   "t": [
+    "ot43_1",
+    "ot43_2",
+    "ot43_3",
+    "ot43_4",
+    "ot43_5",
+    "ot43_6",
+    "ot43_7"
+   ],
+   "p": [
+    "op16_1",
+    "op16_2",
+    "op16_3",
+    "op16_4"
+   ]
+  },
+  "82": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "83": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "84": {
+   "t": [
+    "ot47_1",
+    "ot47_2",
+    "ot47_3",
+    "ot47_4",
+    "ot47_5",
+    "ot47_6",
+    "ot47_7"
+   ],
+   "p": [
+    "op5_1",
+    "op5_2",
+    "op5_3",
+    "op5_4"
+   ]
+  },
+  "85": {
+   "t": [
+    "ot85_1",
+    "ot85_2",
+    "ot85_3",
+    "ot85_4",
+    "ot85_5",
+    "ot85_6",
+    "ot85_7",
+    "ot85_8",
+    "ot85_9"
+   ],
+   "p": [
+    "op85_1",
+    "op85_2",
+    "op85_3",
+    "op85_4",
+    "op85_5",
+    "op85_6"
+   ]
+  },
+  "86": {
+   "t": [
+    "ot50_1",
+    "ot50_2",
+    "ot50_3",
+    "ot50_4",
+    "ot50_5",
+    "ot50_6",
+    "ot50_7"
+   ],
+   "p": [
+    "op50_1",
+    "op50_2",
+    "op50_3"
+   ]
+  },
+  "87": {
+   "t": [
+    "ot87_1",
+    "ot87_2",
+    "ot87_3",
+    "ot87_4",
+    "ot87_5",
+    "ot87_6",
+    "ot87_7",
+    "ot87_8",
+    "ot87_9"
+   ],
+   "p": [
+    "op87_1",
+    "op87_2",
+    "op87_3",
+    "op87_4",
+    "op87_5",
+    "op87_6"
+   ]
+  },
+  "88": {
+   "t": [
+    "ot88_1",
+    "ot88_2",
+    "ot88_3",
+    "ot88_4",
+    "ot88_5",
+    "ot88_6",
+    "ot88_7",
+    "ot88_8",
+    "ot88_9"
+   ],
+   "p": [
+    "op88_1",
+    "op88_2",
+    "op88_3",
+    "op88_4",
+    "op88_5",
+    "op88_6"
+   ]
+  },
+  "89": {
+   "t": [
+    "ot89_1",
+    "ot89_2",
+    "ot89_3",
+    "ot89_4",
+    "ot89_5",
+    "ot89_6",
+    "ot89_7",
+    "ot89_8"
+   ],
+   "p": [
+    "op89_1",
+    "op89_2",
+    "op89_3",
+    "op89_4"
+   ]
+  },
+  "90": {
+   "t": [
+    "ot90_1",
+    "ot90_2",
+    "ot90_3",
+    "ot90_4",
+    "ot90_5",
+    "ot90_6",
+    "ot90_7",
+    "ot90_8",
+    "ot90_9"
+   ],
+   "p": [
+    "op90_1",
+    "op90_2",
+    "op90_3",
+    "op90_4",
+    "op90_5",
+    "op90_6"
+   ]
+  },
+  "91": {
+   "t": [
+    "ot63_1",
+    "ot63_2",
+    "ot63_3",
+    "ot63_4",
+    "ot63_5",
+    "ot63_6",
+    "ot63_7"
+   ],
+   "p": [
+    "op63_1",
+    "op63_2",
+    "op63_3",
+    "op63_4"
+   ]
+  },
+  "92": {
+   "t": [
+    "ot65_1",
+    "ot65_2",
+    "ot65_3",
+    "ot65_4",
+    "ot65_5",
+    "ot65_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "93": {
+   "t": [
+    "ot64_1",
+    "ot64_2",
+    "ot64_3",
+    "ot64_4",
+    "ot64_5",
+    "ot64_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "94": {
+   "t": [
+    "ot67_1",
+    "ot67_2",
+    "ot67_3",
+    "ot67_4",
+    "ot67_5",
+    "ot67_6",
+    "ot67_7"
+   ],
+   "p": [
+    "op67_1",
+    "op67_2",
+    "op67_3",
+    "op67_4"
+   ]
+  },
+  "95": {
+   "t": [
+    "ot43_1",
+    "ot43_2",
+    "ot43_3",
+    "ot43_4",
+    "ot43_5",
+    "ot43_6",
+    "ot43_7"
+   ],
+   "p": [
+    "op16_1",
+    "op16_2",
+    "op16_3",
+    "op16_4"
+   ]
+  },
+  "96": {
+   "t": [
+    "ot96_1",
+    "ot96_2",
+    "ot96_3",
+    "ot96_4",
+    "ot96_5",
+    "ot96_6",
+    "ot96_7",
+    "ot96_8"
+   ],
+   "p": [
+    "op96_1",
+    "op96_2",
+    "op96_3",
+    "op96_4"
+   ]
+  },
+  "98": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "99": {
+   "t": [
+    "ot47_1",
+    "ot47_2",
+    "ot47_3",
+    "ot47_4",
+    "ot47_5",
+    "ot47_6",
+    "ot47_7"
+   ],
+   "p": [
+    "op5_1",
+    "op5_2",
+    "op5_3",
+    "op5_4"
+   ]
+  },
+  "100": {
+   "t": [
+    "ot85_1",
+    "ot85_2",
+    "ot85_3",
+    "ot85_4",
+    "ot85_5",
+    "ot85_6",
+    "ot85_7",
+    "ot85_8",
+    "ot85_9"
+   ],
+   "p": [
+    "op85_1",
+    "op85_2",
+    "op85_3",
+    "op85_4",
+    "op85_5",
+    "op85_6"
+   ]
+  },
+  "101": {
+   "t": [
+    "ot50_1",
+    "ot50_2",
+    "ot50_3",
+    "ot50_4",
+    "ot50_5",
+    "ot50_6",
+    "ot50_7"
+   ],
+   "p": [
+    "op50_1",
+    "op50_2",
+    "op50_3"
+   ]
+  },
+  "102": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "103": {
+   "t": [
+    "ot87_1",
+    "ot87_2",
+    "ot87_3",
+    "ot87_4",
+    "ot87_5",
+    "ot87_6",
+    "ot87_7",
+    "ot87_8",
+    "ot87_9"
+   ],
+   "p": [
+    "op87_1",
+    "op87_2",
+    "op87_3",
+    "op87_4",
+    "op87_5",
+    "op87_6"
+   ]
+  },
+  "104": {
+   "t": [
+    "ot88_1",
+    "ot88_2",
+    "ot88_3",
+    "ot88_4",
+    "ot88_5",
+    "ot88_6",
+    "ot88_7",
+    "ot88_8",
+    "ot88_9"
+   ],
+   "p": [
+    "op88_1",
+    "op88_2",
+    "op88_3",
+    "op88_4",
+    "op88_5",
+    "op88_6"
+   ]
+  },
+  "105": {
+   "t": [
+    "ot64_1",
+    "ot64_2",
+    "ot64_3",
+    "ot64_4",
+    "ot64_5",
+    "ot64_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "106": {
+   "t": [
+    "ot65_1",
+    "ot65_2",
+    "ot65_3",
+    "ot65_4",
+    "ot65_5",
+    "ot65_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "107": {
+   "t": [
+    "ot90_1",
+    "ot90_2",
+    "ot90_3",
+    "ot90_4",
+    "ot90_5",
+    "ot90_6",
+    "ot90_7",
+    "ot90_8",
+    "ot90_9"
+   ],
+   "p": [
+    "op90_1",
+    "op90_2",
+    "op90_3",
+    "op90_4",
+    "op90_5",
+    "op90_6"
+   ]
+  },
+  "108": {
+   "t": [
+    "ot63_1",
+    "ot63_2",
+    "ot63_3",
+    "ot63_4",
+    "ot63_5",
+    "ot63_6",
+    "ot63_7"
+   ],
+   "p": [
+    "op63_1",
+    "op63_2",
+    "op63_3",
+    "op63_4"
+   ]
+  },
+  "109": {
+   "t": [
+    "ot64_1",
+    "ot64_2",
+    "ot64_3",
+    "ot64_4",
+    "ot64_5",
+    "ot64_6"
+   ]
+  },
+  "112": {
+   "t": [
+    "ot67_1",
+    "ot67_2",
+    "ot67_3",
+    "ot67_4",
+    "ot67_5",
+    "ot67_6",
+    "ot67_7"
+   ],
+   "p": [
+    "op67_1",
+    "op67_2",
+    "op67_3",
+    "op67_4"
+   ]
+  },
+  "113": {
+   "t": [
+    "ot43_1",
+    "ot43_2",
+    "ot43_3",
+    "ot43_4",
+    "ot43_5",
+    "ot43_6",
+    "ot43_7"
+   ],
+   "p": [
+    "op16_1",
+    "op16_2",
+    "op16_3",
+    "op16_4"
+   ]
+  },
+  "114": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "115": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "116": {
+   "t": [
+    "ot47_1",
+    "ot47_2",
+    "ot47_3",
+    "ot47_4",
+    "ot47_5",
+    "ot47_6",
+    "ot47_7"
+   ],
+   "p": [
+    "op5_1",
+    "op5_2",
+    "op5_3",
+    "op5_4"
+   ]
+  },
+  "117": {
+   "t": [
+    "ot85_1",
+    "ot85_2",
+    "ot85_3",
+    "ot85_4",
+    "ot85_5",
+    "ot85_6",
+    "ot85_7",
+    "ot85_8",
+    "ot85_9"
+   ],
+   "p": [
+    "op85_1",
+    "op85_2",
+    "op85_3",
+    "op85_4",
+    "op85_5",
+    "op85_6"
+   ]
+  },
+  "118": {
+   "t": [
+    "ot50_1",
+    "ot50_2",
+    "ot50_3",
+    "ot50_4",
+    "ot50_5",
+    "ot50_6",
+    "ot50_7"
+   ],
+   "p": [
+    "op50_1",
+    "op50_2",
+    "op50_3"
+   ]
+  },
+  "119": {
+   "t": [
+    "ot87_1",
+    "ot87_2",
+    "ot87_3",
+    "ot87_4",
+    "ot87_5",
+    "ot87_6",
+    "ot87_7",
+    "ot87_8",
+    "ot87_9"
+   ],
+   "p": [
+    "op87_1",
+    "op87_2",
+    "op87_3",
+    "op87_4",
+    "op87_5",
+    "op87_6"
+   ]
+  },
+  "120": {
+   "t": [
+    "ot88_1",
+    "ot88_2",
+    "ot88_3",
+    "ot88_4",
+    "ot88_5",
+    "ot88_6",
+    "ot88_7",
+    "ot88_8",
+    "ot88_9"
+   ],
+   "p": [
+    "op88_1",
+    "op88_2",
+    "op88_3",
+    "op88_4",
+    "op88_5",
+    "op88_6"
+   ]
+  },
+  "121": {
+   "t": [
+    "ot89_1",
+    "ot89_2",
+    "ot89_3",
+    "ot89_4",
+    "ot89_5",
+    "ot89_6",
+    "ot89_7",
+    "ot89_8"
+   ],
+   "p": [
+    "op89_1",
+    "op89_2",
+    "op89_3",
+    "op89_4"
+   ]
+  },
+  "122": {
+   "t": [
+    "ot90_1",
+    "ot90_2",
+    "ot90_3",
+    "ot90_4",
+    "ot90_5",
+    "ot90_6",
+    "ot90_7",
+    "ot90_8",
+    "ot90_9"
+   ],
+   "p": [
+    "op90_1",
+    "op90_2",
+    "op90_3",
+    "op90_4",
+    "op90_5",
+    "op90_6"
+   ]
+  },
+  "123": {
+   "t": [
+    "ot63_1",
+    "ot63_2",
+    "ot63_3",
+    "ot63_4",
+    "ot63_5",
+    "ot63_6",
+    "ot63_7"
+   ],
+   "p": [
+    "op63_1",
+    "op63_2",
+    "op63_3",
+    "op63_4"
+   ]
+  },
+  "124": {
+   "t": [
+    "ot65_1",
+    "ot65_2",
+    "ot65_3",
+    "ot65_4",
+    "ot65_5",
+    "ot65_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "125": {
+   "t": [
+    "ot64_1",
+    "ot64_2",
+    "ot64_3",
+    "ot64_4",
+    "ot64_5",
+    "ot64_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "126": {
+   "t": [
+    "ot67_1",
+    "ot67_2",
+    "ot67_3",
+    "ot67_4",
+    "ot67_5",
+    "ot67_6",
+    "ot67_7"
+   ],
+   "p": [
+    "op67_1",
+    "op67_2",
+    "op67_3",
+    "op67_4"
+   ]
+  },
+  "127": {
+   "t": [
+    "ot43_1",
+    "ot43_2",
+    "ot43_3",
+    "ot43_4",
+    "ot43_5",
+    "ot43_6",
+    "ot43_7"
+   ],
+   "p": [
+    "op16_1",
+    "op16_2",
+    "op16_3",
+    "op16_4"
+   ]
+  },
+  "128": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "129": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "130": {
+   "t": [
+    "ot47_1",
+    "ot47_2",
+    "ot47_3",
+    "ot47_4",
+    "ot47_5",
+    "ot47_6",
+    "ot47_7"
+   ],
+   "p": [
+    "op5_1",
+    "op5_2",
+    "op5_3",
+    "op5_4"
+   ]
+  },
+  "131": {
+   "t": [
+    "ot43_1",
+    "ot43_2",
+    "ot43_3",
+    "ot43_4",
+    "ot43_5",
+    "ot43_6",
+    "ot43_7"
+   ],
+   "p": [
+    "op16_1",
+    "op16_2",
+    "op16_3",
+    "op16_4"
+   ]
+  },
+  "132": {
+   "t": [
+    "ot50_1",
+    "ot50_2",
+    "ot50_3",
+    "ot50_4",
+    "ot50_5",
+    "ot50_6",
+    "ot50_7"
+   ],
+   "p": [
+    "op50_1",
+    "op50_2",
+    "op50_3"
+   ]
+  },
+  "133": {
+   "t": [
+    "ot44_1",
+    "ot44_2",
+    "ot44_3",
+    "ot44_4",
+    "ot44_5",
+    "ot44_6"
+   ],
+   "p": [
+    "op6_1",
+    "op6_2",
+    "op6_3",
+    "op6_4"
+   ]
+  },
+  "134": {
+   "t": [
+    "ot47_1",
+    "ot47_2",
+    "ot47_3",
+    "ot47_4",
+    "ot47_5",
+    "ot47_6",
+    "ot47_7"
+   ],
+   "p": [
+    "op5_1",
+    "op5_2",
+    "op5_3",
+    "op5_4"
+   ]
+  },
+  "135": {
+   "t": [
+    "ot63_1",
+    "ot63_2",
+    "ot63_3",
+    "ot63_4",
+    "ot63_5",
+    "ot63_6",
+    "ot63_7"
+   ],
+   "p": [
+    "op63_1",
+    "op63_2",
+    "op63_3",
+    "op63_4"
+   ]
+  },
+  "136": {
+   "t": [
+    "ot64_1",
+    "ot64_2",
+    "ot64_3",
+    "ot64_4",
+    "ot64_5",
+    "ot64_6"
+   ],
+   "p": [
+    "op64_1",
+    "op64_2",
+    "op64_3",
+    "op64_4"
+   ]
+  },
+  "138": {
+   "t": [
+    "ot67_1",
+    "ot67_2",
+    "ot67_3",
+    "ot67_4",
+    "ot67_5",
+    "ot67_6",
+    "ot67_7"
+   ],
+   "p": [
+    "op67_1",
+    "op67_2",
+    "op67_3",
+    "op67_4"
+   ]
   }
  }
 }

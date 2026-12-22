@@ -11,7 +11,7 @@
   const MAX_CMP = 3;
 
   const state = {
-    blocksFree: new Map(), loaded: new Map(), byId: new Map(), plans: new Map(), floors: new Map(), byBlock: {}, byBlockUnit: {},
+    blocksFree: new Map(), loaded: new Map(), byId: new Map(), plans: new Map(), floors: new Map(), byBlock: {}, byBlockUnit: {}, byBlockPos: {},
     block: null, filter: { rooms: 0, budget: Infinity, floor: "", sort: "month" },
     shown: PAGE, list: [], cmp: loadCmp(), fav: loadList("oc_fav"), recent: loadList("oc_recent"), updated: ""
   };
@@ -35,7 +35,17 @@
     const plan = e && state.plans.get(e.plan);
     // tol — допуск в м², записанный в самой записи (чертежи из PDF по номеру квартиры, tools/pdf_units)
     const tolerance = e === unit && e?.typical ? (e.tol != null ? Math.round(e.tol * 100) : [1, 2, 3].includes(a.r) ? 200 : 0) : 0;
-    return plan && !e.approx && plan.rooms === a.r && Math.abs(Math.round(plan.area * 100) - Math.round(a.a * 100)) <= tolerance ? e : null;
+    if (plan && !e.approx && plan.rooms === a.r && Math.abs(Math.round(plan.area * 100) - Math.round(a.a * 100)) <= tolerance) return e;
+    return posLayout(a);
+  }
+  // Чертёж по номеру квартиры на этаже: №1 слева от лестницы, дальше по часовой стрелке («Планировки Ош Сити.pdf»).
+  // t — типовой этаж, p — верхний (площадь вместе с террасой). Берём, только если площадь отличается не больше чем на 4 %.
+  function posLayout(a) {
+    const pos = state.byBlockPos[a.b];
+    if (!pos) return null;
+    const best = ["t", "p"].map((k) => state.plans.get((pos[k] || [])[a.n - 1])).filter(Boolean)
+      .map((p) => ({ p, d: Math.abs(p.area - a.a) / a.a })).filter((x) => x.d <= .04).sort((x, y) => x.d - y.d)[0];
+    return best ? { plan: best.p.id, typical: true, pos: true } : null;
   }
   function layoutFor(a) {
     const blk = CFG.blocks[a.b];
@@ -44,7 +54,7 @@
     const map = CFG.layouts[blk.type];
     const key = blk.type === "k" ? a.a.toFixed(2) : a.n;
     const plan = state.plans.get(map[key]);
-    return plan && plan.area === a.a && plan.rooms === a.r ? plan : null;
+    return plan && Math.abs(plan.area - a.a) <= plan.area * .02 && plan.rooms === a.r ? plan : null;
   }
   function floorPlanFor(a) {
     const blk = CFG.blocks[a.b];
@@ -61,6 +71,7 @@
     plans.floors.forEach((p) => state.floors.set(p.id, p));
     state.byBlock = plans.byBlock || {};
     state.byBlockUnit = plans.byBlockUnit || {};
+    state.byBlockPos = plans.byBlockPos || {};
     state.updated = index.updated;
     // блок → сколько свободных (старый формат — просто список блоков)
     if (Array.isArray(index.blocks)) index.blocks.forEach((b) => state.blocksFree.set(b, 0));
@@ -1062,11 +1073,13 @@
         <div style="margin-top:14px">
           ${lay ? `<div class="tabs" role="tablist"><button class="on" data-tab="draw" role="tab">Чертёж</button>${fp ? `<button data-tab="floor" role="tab">На этаже</button>` : ""}${lay.real ? `<button data-tab="plan" role="tab">Планировка</button>` : ""}</div>` : ""}
           <div class="flat-3d" hidden></div>
-          ${newLayout(a)?.typical ? `<p class="card-meta">Типовой чертёж. Площадь указана в карточке. Планировка может быть зеркальной.</p>` : ""}
+          ${newLayout(a)?.typical ? `<p class="card-meta">${newLayout(a).pos ? "Чертёж по номеру квартиры на этаже." : "Типовой чертёж. Площадь указана в карточке. Планировка может быть зеркальной."}</p>` : ""}
           <div class="flat-plan" data-zoom="${lay ? lay.img : ""}">
             ${lay ? `<span class="fp-wrap"><img src="${lay.img}" alt="Чертёж квартиры ${fmtArea(a.a)} м²" data-plan="${lay.real || lay.img}" data-draw="${lay.img}" data-floor="${fp ? fp.img : ""}">${spotHtml(a)}</span>` : `<p class="card-meta" style="padding:40px 0;text-align:center">Планировку пришлём в WhatsApp</p>`}
             ${lay ? `<span class="zoom-ico">Увеличить</span>` : ""}
           </div>
+          ${lay && lay.terrace ? `<p class="card-meta" style="margin:8px 2px 0">По проекту: квартира ${fmtArea(lay.apt)} м² + терраса ${fmtArea(lay.terrace)} м².</p>` : ""}
+          ${lay && lay.rooms !== a.r ? `<p class="card-meta" style="margin:8px 2px 0">По чертежу комнат: ${lay.rooms}. Уточните у менеджера.</p>` : ""}
           ${lay && lay.area && Math.abs(lay.area - a.a) >= 0.02 ? `<p class="card-meta" style="margin:8px 2px 0">Планировка этого типа из проекта (${fmtArea(lay.area)} м²). Точная площадь квартиры по базе — ${fmtArea(a.a)} м².</p>` : ""}
         </div>
       </div>
