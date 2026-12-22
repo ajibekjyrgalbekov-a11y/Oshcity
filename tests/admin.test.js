@@ -35,7 +35,7 @@ global.Utilities = {
 global.LockService = { getScriptLock: () => ({ tryLock() {}, releaseLock() {} }) };
 global.Logger = { log: (m) => (global.lastLog = m) };
 global.ContentService = { MimeType: { JSON: "json" }, createTextOutput: (t) => ({ t, setMimeType() { return JSON.parse(t); } }) };
-eval(fs.readFileSync("google/admin/Admin.gs", "utf8") + ";global.doPost=doPost;global.prepareAdmin=prepareAdmin;global.phoneKey=phoneKey;");
+eval((fs.readFileSync("google/admin/Admin.gs", "utf8") + "\n" + fs.readFileSync("google/admin/Access.gs", "utf8")) + ";global.doPost=doPost;global.prepareAdmin=prepareAdmin;global.phoneKey=phoneKey;");
 const post = (o) => doPost({ postData: { contents: JSON.stringify(o) } });
 
 assert.strictEqual(phoneKey("0555 12 34 56"), "996555123456");

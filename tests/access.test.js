@@ -14,7 +14,7 @@ global.ContentService = { MimeType: {}, createTextOutput: (t) => ({ setMimeType:
 const G = { aud: "cid", iss: "https://accounts.google.com", exp: Date.now() / 1000 + 3600, email_verified: "true", sub: "123456789012345678901", email: "A@x.kg", name: "=Айбек", picture: "https://lh3.googleusercontent.com/a" };
 let google = G, code = 200;
 global.UrlFetchApp = { fetch: () => ({ getResponseCode: () => code, getContentText: () => JSON.stringify(google) }) };
-eval(fs.readFileSync("google/admin/Admin.gs", "utf8").replace(/GOOGLE_CLIENT_ID = "[^"]*"/, 'GOOGLE_CLIENT_ID = "cid"') + ";global.doPost=doPost;");
+eval((fs.readFileSync("google/admin/Admin.gs", "utf8") + "\n" + fs.readFileSync("google/admin/Access.gs", "utf8")).replace(/GOOGLE_CLIENT_ID = "[^"]*"/, 'GOOGLE_CLIENT_ID = "cid"') + ";global.doPost=doPost;");
 const post = (o) => doPost({ postData: { contents: JSON.stringify(o) } }), credential = "a.b.c";
 for (const bad of [{ aud: "other" }, { iss: "evil.com" }, { exp: 1 }, { email_verified: "false" }]) { google = { ...G, ...bad }; assert.strictEqual(post({ action: "access", credential }).error, "google"); }
 google = G; code = 400; assert.strictEqual(post({ action: "access", credential }).error, "google"); code = 200;

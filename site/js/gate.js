@@ -7,7 +7,7 @@
   var SALT = "oshcity-gate-2";
   var KEY = "oc_gate", DAYS = 30;
   // Вход через Google: Client ID из Google Cloud (не секрет). Пока пусто — кнопки Google нет, работает только пароль.
-  var GOOGLE_ID = "";
+  var GOOGLE_ID = "828473829664-udd5foql9rbobp12s15ojkam184iug3j.apps.googleusercontent.com";
   var API = "https://script.google.com/macros/s/AKfycbyqhmT5Hh7gTgDrPIwhVBsaOlxmr95jrOcAjuY_R9N4_9eqjpAJcZ3HGFiemZ6grzHRMg/exec";   // «Osh City Admin»
   var GKEY = "oc_pass";
 
