@@ -3,7 +3,7 @@
 // Сменить пароль: новый хеш = SHA-256(SALT + пароль маленькими буквами) — попросите Claude. Регистр и пробелы по краям не важны.
 (function () {
   "use strict";
-  var HASH = "671dbd738c9127df9ad6236e09ac6418feeed2009e1b180c51268f92aea56606";
+  var HASH = "c21494754485a72d6adb7c8c5b4ad90304ce3aabccff37db37f086b2dd634073";
   var SALT = "oshcity-gate-2";
   var KEY = "oc_gate", DAYS = 30;
 
