@@ -1160,3 +1160,8 @@ html.big .infra li span, html.big .infra li b { font-size: 18px; } html.big .inf
 .lite .full-only, html:not(.lite) .lite-only { display: none; }
 .lite .tabbar { display: flex; justify-content: space-around; }
 .lite .pay-month b { white-space: nowrap; }
+
+/* вкладка «С ремонтом» */
+.fp-wrap img { transition: opacity .45s ease, transform .6s ease; }
+.fp-wrap img.swap { opacity: 0; transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) { .fp-wrap img { transition: none; } }

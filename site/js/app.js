@@ -1145,11 +1145,12 @@
           <p>${a.f} этаж · подъезд ${a.p} · квартира №${a.n}</p>
         </div>
         <div style="margin-top:14px">
-          ${lay ? `<div class="tabs" role="tablist"><button class="on" data-tab="draw" role="tab">Чертёж</button>${fp ? `<button data-tab="floor" role="tab">На этаже</button>` : ""}${lay.real ? `<button data-tab="plan" role="tab">Планировка</button>` : ""}</div>` : ""}
+          ${lay ? `<div class="tabs" role="tablist"><button class="on" data-tab="draw" role="tab">Чертёж</button>${lay.reno ? `<button data-tab="reno" role="tab">✨ С ремонтом</button>` : ""}${fp ? `<button data-tab="floor" role="tab">На этаже</button>` : ""}${lay.real ? `<button data-tab="plan" role="tab">Планировка</button>` : ""}</div>` : ""}
           <div class="flat-3d" hidden></div>
           ${newLayout(a)?.typical ? `<p class="card-meta">${newLayout(a).pos ? "Чертёж по номеру квартиры на этаже." : "Типовой чертёж. Площадь указана в карточке. Планировка может быть зеркальной."}</p>` : ""}
+          <p class="card-meta reno-note" hidden>Пример ремонта и мебели, для идеи. Что входит в квартиру, уточните у менеджера.</p>
           <div class="flat-plan" data-zoom="${lay ? lay.img : ""}">
-            ${lay ? `<span class="fp-wrap"><img src="${lay.img}" alt="Чертёж квартиры ${fmtArea(a.a)} м²" data-plan="${lay.real || lay.img}" data-draw="${lay.img}" data-floor="${fp ? fp.img : ""}">${spotHtml(a)}</span>` : `<p class="card-meta" style="padding:40px 0;text-align:center">Планировку пришлём в WhatsApp</p>`}
+            ${lay ? `<span class="fp-wrap"><img src="${lay.img}" alt="Чертёж квартиры ${fmtArea(a.a)} м²" data-plan="${lay.real || lay.img}" data-draw="${lay.img}" data-reno="${lay.reno ? `img/plans/reno/${lay.reno}.webp` : ""}" data-floor="${fp ? fp.img : ""}">${spotHtml(a)}</span>` : `<p class="card-meta" style="padding:40px 0;text-align:center">Планировку пришлём в WhatsApp</p>`}
             ${lay ? `<span class="zoom-ico">Увеличить</span>` : ""}
           </div>
           ${sunBox(a)}
@@ -1276,7 +1277,12 @@
       if (is3d) { View3D.open($(".flat-3d", body), a.layout.id, { north: (CFG.planNorth || {})[CFG.blocks[a.b].type] }); track("view_3d", { flat: a.id }); return; }
       View3D.dispose();
       const img = $("[data-plan]", body);
-      const src = t.dataset.tab === "floor" ? img.dataset.floor : t.dataset.tab === "draw" ? img.dataset.draw : img.dataset.plan;
+      const src = t.dataset.tab === "floor" ? img.dataset.floor : t.dataset.tab === "draw" ? img.dataset.draw : t.dataset.tab === "reno" ? img.dataset.reno : img.dataset.plan;
+      const reno = t.dataset.tab === "reno";
+      $(".reno-note", body).hidden = !reno;
+      if (reno) track("view_reno", { flat: a.id });
+      // плавная смена картинки: новая проявляется, когда загрузилась
+      img.classList.add("swap"); img.onload = img.onerror = () => img.classList.remove("swap");
       img.src = src; $(".flat-plan", body).dataset.zoom = src;
       const spot = $(".fp-spot", body);
       if (spot) spot.hidden = t.dataset.tab !== "floor";
