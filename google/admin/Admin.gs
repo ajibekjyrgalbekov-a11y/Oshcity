@@ -19,7 +19,7 @@ const SESSION_SEC = 6 * 3600;
 const MAX_FAILS = 5, LOCK_SEC = 15 * 60;
 
 // Доступ к сайту через Google: Client ID из Google Cloud (не секрет, тот же, что в site/js/gate.js)
-const GOOGLE_CLIENT_ID = "";
+const GOOGLE_CLIENT_ID = "828473829664-udd5foql9rbobp12s15ojkam184iug3j.apps.googleusercontent.com";
 const ACCESS_SHEET = "Доступ";
 const ACCESS_HEADER = ["Запрос", "Почта", "Имя", "Телефон", "Кто", "Статус", "Решение", "Последний вход", "Google ID", "Фото", "Согласие"];
 const ACCESS_WHO = ["сотрудник", "партнёр", "клиент"];
