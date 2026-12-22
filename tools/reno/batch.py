@@ -14,8 +14,14 @@ def one(i):
         im=ren.render(i,side.get(i,(1,)));cv2.imwrite(D+i+'.webp',im,[cv2.IMWRITE_WEBP_QUALITY,74]);json.dump(ren.render.info,open(f,'w'))
     except Exception as e: json.dump(dict(err=repr(e)+traceback.format_exc()[-300:]),open(f,'w'))
 if __name__=='__main__':
+    import qc
+    want=[i for i in order if i in qc.bad and not all(w.startswith('без подписи') for w in qc.bad[i])]
+    if 'fix' in sys.argv:
+        want=[i for i in open('/home/claude/w/fixed.txt').read().split() if os.path.exists(f'/home/claude/w/info/{i}.json')]
+        order=want
+        for i in want: os.remove(f'/home/claude/w/info/{i}.json')
     print(len(order),'нет в JOBS',[i for i in al if i not in J][:20],flush=True)
-    for pn in {j[1] for j in ren.B.JOBS}: ren.page(pn)
+    for pn in {j[1] for j in ren.B.JOBS}: ren.page(pn);ren.tiles(pn)
     cv2.setNumThreads(1)
-    with ProcessPoolExecutor(2) as ex: list(ex.map(one,order,chunksize=4))
+    with ProcessPoolExecutor(2,max_tasks_per_child=60) as ex: list(ex.map(one,order,chunksize=4))
     print('готово')

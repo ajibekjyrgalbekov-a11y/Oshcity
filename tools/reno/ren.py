@@ -100,7 +100,11 @@ def furnish(g):
     rs=[Room(g,i) for i in range(len(g['rooms']))];wets=[r for r in rs if r.t in('bath','wc')]
     for ri,r in enumerate(rs):
         A=r.P.area
-        if r.t=='living':
+        if r.t=='studio':
+            for w in(2.8,2.4,2.0,1.6):
+                pl=r.wall(w,.62,lambda q:-q['onw']*3-q['corner']-q['door']*.15,front=.7)
+                if pl: add(r,counter(w,w>=2.4),pl,w,.62,.6);break
+        if r.t in('living','studio'):
             done=False
             for w,d in((2.55,1.55),(2.2,1.35),(1.9,1.15)):
                 pl=r.wall(w,d,lambda q:(q['l']>3)*1.0-q['mid']*.5-q['onw']*2+min(q['door'],2.5)*.5,front=.7)
@@ -118,7 +122,7 @@ def furnish(g):
                     if tv and np.dot(tv[2],n)<-.7:
                         add(r,cabinet(1.6,.42,3),tv,1.6,.42,.35);o2,v2,n2,_=tv;out.append((SP['tv'],o2+v2*.8+n2*.17,v2,1.15,.26,.3))
                     break
-            if A>17:
+            if A>17 or r.t=='studio':
                 bst=None
                 for x in np.arange(r.P.bounds[0]+.9,r.P.bounds[2]-.8,.2):
                     for y in np.arange(r.P.bounds[1]+.9,r.P.bounds[3]-.8,.2):
@@ -262,7 +266,7 @@ def render(pid,sides=(1,)):
     li=cv2.GaussianBlur(li,(0,0),4);inn=mask(env).astype(np.float32)[...,None]/255
     f=1-.42*np.clip(ao*1.5,0,1);f=(f*.93)[...,None]+li[...,None]*np.array([.16,.27,.36]);im=np.clip(im*(f*inn+1-inn),0,255).astype(np.uint8)
     # грани стен
-    cols={'living':(96,126,196),'bed':(188,208,226),'kitchen':(140,168,214),'hall':(196,212,226),'bath':(120,132,82),'wc':(120,132,82),'balcony':(214,224,230),'terrace':(214,224,230),None:(196,212,226)}
+    cols={'studio':(96,126,196),'living':(96,126,196),'bed':(188,208,226),'kitchen':(140,168,214),'hall':(196,212,226),'bath':(120,132,82),'wc':(120,132,82),'balcony':(214,224,230),'terrace':(214,224,230),None:(196,212,226)}
     for ring in [r for q in getattr(wall,'geoms',[wall]) for r in [q.exterior,*q.interiors]]:
         c=np.array(ring.coords)
         for a,b in zip(c,c[1:]):

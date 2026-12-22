@@ -6,6 +6,7 @@ good={i for i in have if all(w.startswith('без подписи') for w in qc.b
 n=0;used=set()
 for p in P['plans']:
     p.pop('reno',None);i=p['id'].replace('op5as6_','op6_')
+    if i.endswith('a') and i[:-1] in have: i=i[:-1]
     if i in good: p['reno']=i;n+=1;used.add(i)
 s=json.dumps(P,ensure_ascii=False,separators=(',',':')) if '": ' not in raw[:300] else json.dumps(P,ensure_ascii=False)
 open(f,'w').write(s+('\n' if raw.endswith('\n') else ''))

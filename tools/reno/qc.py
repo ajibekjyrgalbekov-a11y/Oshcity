@@ -8,9 +8,9 @@ for f in glob.glob('/home/claude/w/info/*.json'):
     if None in t: w.append('без подписи %d'%t.count(None))
     if not d['win']: w.append('нет окон')
     if not d['ent']: w.append('нет входа')
-    if 'kitchen' not in t: w.append('нет кухни')
+    if not {'kitchen','studio'}&set(t): w.append('нет кухни')
     if not {'bath','wc'}&set(t): w.append('нет санузла')
-    lr=sum(x in('living','bed') for x in t)
+    lr=sum(x in('living','bed') for x in t);lr=lr or ('studio' in t)
     if p.get('rooms') and lr!=p['rooms']: w.append(f'комнат {lr}/{p["rooms"]}')
     if w: bad[i]=w
 if __name__=='__main__':
