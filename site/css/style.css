@@ -1108,3 +1108,20 @@ html.big .infra li span, html.big .infra li b { font-size: 18px; } html.big .inf
 #commercialFind .find-count { grid-column: auto; }
 #commercialFindReset { justify-self: start; }
 @media (min-width: 900px) { #commercialFindReset { justify-self: end; } }
+
+/* ---------- план лота с выделенной квартирой ---------- */
+.lot-btn { width: 100%; margin-top: 10px; }
+.lot-map, .lot-bar { display: none; }
+.zoom.lot #zoomImg, .zoom.lot .zoom-hint { display: none; }
+.zoom.lot .lot-map { display: block; position: relative; flex: none; width: min(100vw, calc((100vh - 200px) * var(--k, 1.5))); aspect-ratio: var(--k, 1.5); transform-origin: 50% 50%; }
+.zoom.lot .zoom-stage { height: calc(100% - 140px); align-self: flex-start; }
+.lot-map.anim { transition: transform .45s ease; }
+.lot-map.anim polygon { transition: stroke-width .45s ease; }
+.zoom.lot .lot-map img { display: block; width: 100%; height: 100%; max-width: none; max-height: none; }
+.lot-map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lot-map polygon { fill: rgba(224, 70, 91, .2); stroke: #e0263f; stroke-width: 3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.zoom.lot .lot-bar { display: grid; gap: 4px; position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); text-align: center; color: #1c2a24; z-index: 2; }
+.lot-bar span { font-size: 13px; color: #555; }
+.lot-bar .btn { margin: 6px auto 0; }
+.zoom .sheet-x { z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .lot-map.anim { transition: none; } }

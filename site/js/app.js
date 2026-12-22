@@ -56,6 +56,11 @@
     const plan = state.plans.get(map[key]);
     return plan && Math.abs(plan.area - a.a) <= plan.area * .02 && plan.rooms === a.r ? plan : null;
   }
+  // общий план лота с контуром этой квартиры (лист из «Планировки Ош Сити.pdf»); blk — на листе другой этаж, обведён весь блок
+  function lotSheet(a) {
+    const l = a.layout, s = l && l.lot && state.lots[l.lot];
+    return s && l.lot.slice(0, -1) === `lot${(CFG.blocks[a.b] || {}).lot}` ? { ...s, poly: l.poly, blk: !!l.blk, top: l.lot.endsWith("p") } : null;
+  }
   function floorPlanFor(a) {
     const blk = CFG.blocks[a.b];
     if (blk && !CFG.layouts[blk.type]) { const e = newLayout(a); return e && e.floor ? state.floors.get(e.floor) || null : null; }
@@ -72,6 +77,7 @@
     state.byBlock = plans.byBlock || {};
     state.byBlockUnit = plans.byBlockUnit || {};
     state.byBlockPos = plans.byBlockPos || {};
+    state.lots = plans.lots || {};
     state.updated = index.updated;
     // блок → сколько свободных (старый формат — просто список блоков)
     if (Array.isArray(index.blocks)) index.blocks.forEach((b) => state.blocksFree.set(b, 0));
@@ -1078,6 +1084,7 @@
             ${lay ? `<span class="fp-wrap"><img src="${lay.img}" alt="Чертёж квартиры ${fmtArea(a.a)} м²" data-plan="${lay.real || lay.img}" data-draw="${lay.img}" data-floor="${fp ? fp.img : ""}">${spotHtml(a)}</span>` : `<p class="card-meta" style="padding:40px 0;text-align:center">Планировку пришлём в WhatsApp</p>`}
             ${lay ? `<span class="zoom-ico">Увеличить</span>` : ""}
           </div>
+          ${lotSheet(a) ? `<button type="button" class="btn btn-outline lot-btn" id="flatLot"><svg class="ico"><use href="#i-pin"/></svg>Показать на плане лота ${CFG.blocks[a.b].lot}</button>` : ""}
           ${lay && lay.terrace ? `<p class="card-meta" style="margin:8px 2px 0">По проекту: квартира ${fmtArea(lay.apt)} м² + терраса ${fmtArea(lay.terrace)} м².</p>` : ""}
           ${lay && lay.rooms !== a.r ? `<p class="card-meta" style="margin:8px 2px 0">По чертежу комнат: ${lay.rooms}. Уточните у менеджера.</p>` : ""}
           ${lay && lay.area && Math.abs(lay.area - a.a) >= 0.02 ? `<p class="card-meta" style="margin:8px 2px 0">Планировка этого типа из проекта (${fmtArea(lay.area)} м²). Точная площадь квартиры по базе — ${fmtArea(a.a)} м².</p>` : ""}
@@ -1212,6 +1219,8 @@
     });
     const plan = $(".flat-plan", body);
     if (plan.dataset.zoom) plan.addEventListener("click", () => openZoom(plan.dataset.zoom));
+    const lotBtn = $("#flatLot", body);
+    if (lotBtn) lotBtn.addEventListener("click", () => { openLot(a); track("lot_plan", { flat: a.id }); });
     $("#flatPdf").addEventListener("click", () => { $(".sched", body).open = true; track("pdf", { flat: a.id }); setTimeout(() => window.print(), 50); });
     $("#flatCall").addEventListener("click", () => {
       closeSheet();
@@ -1321,8 +1330,41 @@
 
   // ---------- увеличение планировки (щипок пальцами) ----------
   const z = { s: 1, x: 0, y: 0, pts: new Map(), start: null };
-  function applyZ() { $("#zoomImg").style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.s})`; }
+  function applyZ() {
+    const lot = $("#zoom").classList.contains("lot");
+    (lot ? $("#lotMap") : $("#zoomImg")).style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.s})`;
+    if (lot) { $("#lotPoly").style.strokeWidth = `${3 / z.s}px`; $("#lotPoly").style.fillOpacity = z.s > 2 ? 0 : 1; }   // вблизи только контур: цвет квартиры не меняется
+  }
+  // план лота: лист целиком, квартира обведена красным; кнопка приближает к ней и обратно
+  function openLot(a) {
+    const s = lotSheet(a);
+    if (!s) return;
+    const pts = s.poly.split(" ").map((p) => p.split(",").map(Number));
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    z.box = [Math.min(...xs) / 1000, Math.min(...ys) / 1000, Math.max(...xs) / 1000, Math.max(...ys) / 1000];
+    z.max = 14; z.flat = false; z.blk = s.blk;
+    $("#zoom").classList.add("lot");
+    $("#lotMap").style.setProperty("--k", s.w / s.h);
+    $("#lotImg").removeAttribute("src"); $("#lotImg").src = s.img;
+    $("#lotPoly").setAttribute("points", s.poly);
+    $("#lotName").textContent = `Лот ${CFG.blocks[a.b].lot} · блок ${a.b.replace("/", "-")} · №${a.n}, ${fmtArea(a.a)} м²`;
+    $("#lotNote").textContent = s.blk ? `Обведён ваш блок. На плане ${s.top ? "верхний" : "обычный"} этаж, квартира на другом.` : "Обведено по цвету комнат. Белые санузлы и балкон рядом тоже ваши.";
+    lotView(false);
+    $("#zoom").hidden = false;
+  }
+  function lotView(flat) {
+    const m = $("#lotMap"), st = $("#zoomStage");
+    z.flat = flat; z.pts.clear();
+    if (flat) {
+      const w = m.offsetWidth, h = m.offsetHeight, [x0, y0, x1, y1] = z.box;
+      z.s = Math.min(z.max, .72 * Math.min(st.clientWidth / ((x1 - x0) * w), st.clientHeight / ((y1 - y0) * h)));
+      z.x = -((x0 + x1) / 2 - .5) * w * z.s; z.y = -((y0 + y1) / 2 - .5) * h * z.s;
+    } else { z.s = 1; z.x = 0; z.y = 0; }
+    $("#lotToggle").textContent = flat ? "Весь лот" : z.blk ? "Приблизить блок" : "Приблизить квартиру";
+    m.classList.add("anim"); applyZ();
+  }
   function openZoom(src) {
+    $("#zoom").classList.remove("lot"); z.max = 6;
     const img = $("#zoomImg");
     img.src = src; Object.assign(z, { s: 1, x: 0, y: 0 }); z.pts.clear();
     img.style.transformOrigin = "50% 50%"; applyZ();
@@ -1332,7 +1374,8 @@
   function bindZoom() {
     const st = $("#zoomStage");
     $("#zoomClose").addEventListener("click", closeZoom);
-    st.addEventListener("pointerdown", (e) => { st.setPointerCapture(e.pointerId); z.pts.set(e.pointerId, [e.clientX, e.clientY]); z.start = null; });
+    $("#lotToggle").addEventListener("click", () => lotView(!z.flat));
+    st.addEventListener("pointerdown", (e) => { st.setPointerCapture(e.pointerId); $("#lotMap").classList.remove("anim"); z.pts.set(e.pointerId, [e.clientX, e.clientY]); z.start = null; });
     st.addEventListener("pointermove", (e) => {
       if (!z.pts.has(e.pointerId)) return;
       const prev = z.pts.get(e.pointerId);
@@ -1341,7 +1384,11 @@
         const [p1, p2] = [...z.pts.values()];
         const d = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]);
         if (!z.start) z.start = { d, s: z.s };
-        z.s = Math.min(6, Math.max(1, z.start.s * d / z.start.d));
+        const was = z.s, r = st.getBoundingClientRect();
+        z.s = Math.min(z.max || 6, Math.max(1, z.start.s * d / z.start.d));
+        // приближаем туда, где пальцы
+        const cx = (p1[0] + p2[0]) / 2 - r.left - r.width / 2, cy = (p1[1] + p2[1]) / 2 - r.top - r.height / 2;
+        z.x = cx - (cx - z.x) * z.s / was; z.y = cy - (cy - z.y) * z.s / was;
       } else if (z.s > 1) {
         z.x += e.clientX - prev[0]; z.y += e.clientY - prev[1];
       }
@@ -1349,7 +1396,7 @@
     });
     const up = (e) => { z.pts.delete(e.pointerId); z.start = null; if (z.s <= 1.02) { z.s = 1; z.x = 0; z.y = 0; applyZ(); } };
     st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
-    st.addEventListener("wheel", (e) => { e.preventDefault(); z.s = Math.min(6, Math.max(1, z.s * (e.deltaY < 0 ? 1.15 : 0.87))); if (z.s === 1) { z.x = z.y = 0; } applyZ(); }, { passive: false });
+    st.addEventListener("wheel", (e) => { e.preventDefault(); z.s = Math.min(z.max || 6, Math.max(1, z.s * (e.deltaY < 0 ? 1.15 : 0.87))); if (z.s === 1) { z.x = z.y = 0; } applyZ(); }, { passive: false });
     st.addEventListener("dblclick", () => { z.s = z.s > 1 ? 1 : 2.5; z.x = z.y = 0; applyZ(); });
   }
 
