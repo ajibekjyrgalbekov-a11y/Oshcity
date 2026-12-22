@@ -56,6 +56,7 @@
     if (!spec) { box.innerHTML = `<div class="v3d-load">3D пока недоступно — посмотрите вкладку «Планировка»</div>`; return; }
 
     const W = spec.w / spec.ppm, D = spec.h / spec.ppm, R0 = Math.max(W, D);
+    const noNorth = opts.north == null;
     const north = (opts.north || 0) * Math.PI / 180;   // где север на чертеже: 0 — вверху
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -122,6 +123,7 @@
       </div>`;
     box.appendChild(ui);
     const marks = [...ui.querySelectorAll("[data-s]")];
+    if (noNorth) marks.forEach((m) => { m.style.display = "none"; });
     // ровный дневной свет сверху-сбоку: мягкие тени от стен и мебели
     sun.position.set(R0 * 1.1, R0 * 2.2, R0 * 0.9);
 

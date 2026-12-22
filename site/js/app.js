@@ -5,7 +5,9 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const NB = " ";
   const fmt = (n) => Math.round(n).toLocaleString("ru-RU").replace(/\s/g, NB);
-  const fmtArea = (a) => String(a).replace(".", ",");
+  // Простой просмотр (второй пароль или вход через Google): примерные цифры, размытые чертежи, без фильтров и солнца
+  const LITE = window.OC_LITE !== false;
+  const fmtArea = (a) => (LITE ? "≈" + Math.round(a / 5) * 5 : String(a).replace(".", ","));
   const roomsLabel = (r) => `${r}-комн.`;
   const PAGE = 24;
   const MAX_CMP = 3;
@@ -25,7 +27,8 @@
   const usdOf = (q) => q.totalUsd || toUsd(q.total);
   const mKey = (a) => Calc.monthlyKey(a.q);                  // «сначала дешевле»: квартиры за наличные — после рассрочки
   // короткая цена для списков и сообщений
-  const priceShort = (a) => (a.q.ask ? "цена по запросу" : a.q.cash ? `${usd(usdOf(a.q))} наличными` : `${fmt(a.q.monthly)} сом/мес`);
+  const priceLite = (a) => (a.q.ask ? "Цена по запросу" : "≈" + usd(Math.round(usdOf(a.q) / 5000) * 5000));
+  const priceShort = (a) => (LITE ? priceLite(a) : a.q.ask ? "цена по запросу" : a.q.cash ? `${usd(usdOf(a.q))} наличными` : `${fmt(a.q.monthly)} сом/мес`);
   const handoverOf = (b) => { const t = CFG.blocks[b] && CFG.blocks[b].terms; return t && CFG.terms[t] ? CFG.terms[t].handover : CFG.blocks[b] ? CFG.baseHandover || "" : ""; };
   // новые лоты: планировка по блоку и площади (вырезана из PDF, см. tools/new_layouts.py)
   function newLayout(a) {
@@ -61,6 +64,37 @@
     const l = a.layout, s = l && l.lot && state.lots[l.lot];
     return s && l.lot.slice(0, -1) === `lot${(CFG.blocks[a.b] || {}).lot}` ? { ...s, poly: l.poly, blk: !!l.blk, top: l.lot.endsWith("p") } : null;
   }
+  // ---------- солнце (data/sun.json): стороны окон и утро/день/вечер по этажам, с тенями соседних домов ----------
+  const SIDES = ["северо-восток", "юго-восток", "юго-запад", "северо-запад"];
+  function sunOf(a) {
+    const r = state.sun && a.layout && (state.sun.plans[a.b] || {})[a.layout.id];
+    const c = r ? parseInt(r[1][a.f - 2], 16) : NaN;
+    return isNaN(c) ? null : { sides: [...r[0]].map(Number), am: !!(c & 1), day: !!(c & 2), pm: !!(c & 4), all: !!(c & 8) };
+  }
+  const sunWords = (s) => [s.am && "утром", s.day && "днём", s.pm && "вечером"].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " и $1");
+  const sunMatch = (a, v) => { if (!v) return true; const s = sunOf(a); return !!s && !!s[v]; };
+  const sunLine = (a) => { const s = sunOf(a); return s ? `<div class="card-sun${s.all ? " all" : ""}">${s.am || s.day || s.pm ? `☀️ Солнце ${sunWords(s)}` : "Мягкий свет без прямого солнца"}</div>` : ""; };
+  // компас повёрнут так же, как чертёж и генплан; золотые дуги — стороны, куда выходят окна
+  function compass(sides) {
+    const at = (deg, r) => [60 + r * Math.sin(deg * Math.PI / 180), 60 - r * Math.cos(deg * Math.PI / 180)].map((v) => v.toFixed(1)).join(" ");
+    const n = state.sun ? state.sun.north : -48.3;
+    return `<svg class="compass" viewBox="0 0 120 120" role="img" aria-label="Компас${sides.length ? ": окна на " + sides.map((s) => SIDES[s]).join(", ") : ""}">
+      <circle cx="60" cy="60" r="36" class="c-ring"/>${sides.map((s) => `<path class="c-win" d="M${at(s * 90 - 38, 36)}A36 36 0 0 1 ${at(s * 90 + 38, 36)}"/>`).join("")}
+      <path class="c-n" d="M${at(n, 28)}L${at(n + 90, 6)}L${at(n - 90, 6)}Z"/><path class="c-s" d="M${at(n + 180, 28)}L${at(n + 90, 6)}L${at(n - 90, 6)}Z"/>
+      ${["С", "В", "Ю", "З"].map((t, i) => { const [x, y] = at(n + i * 90, 50).split(" "); return `<text x="${x}" y="${y}" class="c-${i}">${t}</text>`; }).join("")}</svg>`;
+  }
+  function sunBox(a) {
+    const s = sunOf(a);
+    if (!s) return "";
+    const has = s.am || s.day || s.pm;
+    return `<div class="sun-box">${compass(s.sides)}<div><b>${has ? `☀️ Солнце ${sunWords(s)}` : "Мягкий свет без прямого солнца"}</b>
+      <p>Окна на ${s.sides.map((x) => SIDES[x]).join(", ")}.</p>
+      <p>${s.all ? "Солнце есть и зимой." : "Зимой прямого солнца мало."} По расчёту, примерно.</p></div></div>`;
+  }
+  // простой просмотр: размытая картинка есть только у половины планировок (tools/soft_plans.py)
+  const softPlan = (l) => (l && [...l.id].reduce((t, ch) => t + ch.charCodeAt(0), 0) % 2 === 0 ? `img/plans/soft/${l.id}.webp` : "");
+  const softHtml = (a) => (softPlan(a.layout) ? `<img class="soft" loading="lazy" decoding="async" src="${softPlan(a.layout)}" alt="Примерная планировка">` : `<span class="card-meta">Планировка по запросу</span>`);
+
   function floorPlanFor(a) {
     const blk = CFG.blocks[a.b];
     if (blk && !CFG.layouts[blk.type]) { const e = newLayout(a); return e && e.floor ? state.floors.get(e.floor) || null : null; }
@@ -79,6 +113,7 @@
     state.byBlockPos = plans.byBlockPos || {};
     state.lots = plans.lots || {};
     state.updated = index.updated;
+    if (!LITE) state.sun = await fetch("data/sun.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     // блок → сколько свободных (старый формат — просто список блоков)
     if (Array.isArray(index.blocks)) index.blocks.forEach((b) => state.blocksFree.set(b, 0));
     else Object.entries(index.blocks).forEach(([b, n]) => state.blocksFree.set(b, n));
@@ -131,12 +166,12 @@
 
   // ---------- WhatsApp ----------
   const siteBase = () => CFG.siteUrl || location.origin + location.pathname;
-  const flatLink = (a) => `${siteBase()}kv/${a.id}.html`;   // страница с превью для WhatsApp, сразу открывает квартиру
+  const flatLink = (a) => (LITE ? `${siteBase()}#/kv/${a.id}` : `${siteBase()}kv/${a.id}.html`);   // страница с превью для WhatsApp, сразу открывает квартиру
   function waText(a) {
     if (!a) return "Здравствуйте! Интересуют квартиры в Osh City. Подскажите, пожалуйста, по наличию и рассрочке.";
     return `Здравствуйте! Интересует квартира в Osh City:\n` +
       `${roomsLabel(a.r)} ${fmtArea(a.a)} м², ${blockName(a.b)}, ${a.f} этаж, кв. №${a.n}\n` +
-      (a.q.ask ? "Подскажите, пожалуйста, цену и условия оплаты.\n" : a.q.cash
+      (LITE || a.q.ask ? "Подскажите, пожалуйста, цену и условия оплаты.\n" : a.q.cash
         ? `Цена ${usd(usdOf(a.q))} (${fmt(a.q.total)} сом), оплата наличными${a.q.handover ? ", сдача " + a.q.handover : ""}.\n`
         : `Цена ${a.q.totalUsd ? "" : "≈"}${usd(usdOf(a.q))} (${fmt(a.q.total)} сом), взнос ${fmt(a.q.down)} сом, ${fmt(a.q.monthly)} сом/мес × ${a.q.months} мес.${a.q.handover ? " Сдача " + a.q.handover + "." : ""}\n`) +
       flatLink(a);
@@ -523,7 +558,7 @@
     const pins = entries.map(([b, blk]) => {
       const n = count(b);
       const x = ((blk.pos[0] - cx0) / (cx1 - cx0)) * 100, y = ((blk.pos[1] - cy0) / (cy1 - cy0)) * 100;
-      const txt = commercialMap ? "Коммерческие помещения" : n ? `свободно ${n} ${plural(n, "квартира", "квартиры", "квартир")}` : "продано";
+      const txt = commercialMap ? "Коммерческие помещения" : n ? (LITE ? "есть квартиры" : `свободно ${n} ${plural(n, "квартира", "квартиры", "квартир")}`) : "продано";
       return `<button class="hot ${n ? "has" : "none"}" data-block="${b}" data-x="${x}" data-y="${y}" style="left:${x}%;top:${y}%"
         aria-label="${blockName(b)}: ${txt}">${b}<span class="hot-tip">${txt}</span></button>`;
     }).join("");
@@ -545,18 +580,27 @@
       if (n) (lots[blk.lot] = lots[blk.lot] || []).push([b, n]);
     });
     const chips = Object.entries(lots).sort((x, y) => +x[0] - +y[0]).map(([lot, list]) =>
-      `<div class="gp-lot"><span>Лот ${lot}</span>${list.map(([b, n]) => `<button class="gp-chip" data-go="${b}">${b}<small>${commercialMap ? "коммерция" : n + " кв."}</small></button>`).join("")}</div>`).join("");
+      `<div class="gp-lot"><span>Лот ${lot}</span>${list.map(([b, n]) => `<button class="gp-chip" data-go="${b}">${b}${LITE ? "" : `<small>${commercialMap ? "коммерция" : n + " кв."}</small>`}</button>`).join("")}</div>`).join("");
     wrap.innerHTML = `<div class="gp-controls">
       ${wrap.id === "genplanScroll" ? `<button type="button" data-mode="flats" aria-pressed="${!commercialMap}">Квартиры</button>
       <button type="button" data-mode="commercial" aria-pressed="${commercialMap}">Коммерческие помещения</button>` : ""}
+      ${state.sun && !commercialMap ? `<button type="button" id="gpSun" aria-pressed="false">☀️ Солнце</button>` : ""}
       <button type="button" data-zoom="in" aria-label="Приблизить">+</button>
       <button type="button" data-zoom="out" aria-label="Отдалить">−</button>
       <button type="button" data-zoom="reset">Весь план</button>
       <button type="button" data-zoom="expand" aria-pressed="${wrap.classList.contains("gp-expanded")}">${wrap.classList.contains("gp-expanded") ? "Свернуть" : "Развернуть"}</button>
       </div><div class="genplan" tabindex="0" aria-label="Интерактивный генплан" style="aspect-ratio:${vw}/${GP.h}"><div class="gp-stage">
-      <img src="${GP.src}" alt="Генеральный план Osh City" loading="lazy" width="${GP.w}" height="${GP.h}">${pins}${lotPins}</div>
+      <img src="${GP.src}" alt="Генеральный план Osh City" loading="lazy" width="${GP.w}" height="${GP.h}">${state.sun && !commercialMap ? sunWalls() : ""}${pins}${lotPins}</div>
       <div class="gp-flash" aria-hidden="true"></div></div>
+      ${state.sun && !commercialMap ? `<div class="gp-sun" hidden>${compass([])}<ul><li><i class="w3"></i>Много солнца</li><li><i class="w2"></i>Хорошо</li><li><i class="w1"></i>Немного</li><li><i class="w0"></i>Почти нет</li></ul>
+        <p>Верх плана: солнце утром. Правая сторона: утром и днём. Нижняя: днём и вечером. Левая: вечером, зимой почти нет.</p></div>` : ""}
       <div class="gp-lots">${chips}</div>`;
+    const sunBtn = $("#gpSun", wrap);
+    if (sunBtn) sunBtn.addEventListener("click", () => {
+      const on = wrap.classList.toggle("sun-on");
+      sunBtn.setAttribute("aria-pressed", on); $(".gp-sun", wrap).hidden = !on;
+      track("genplan_sun", { budget: on ? 1 : 0 });
+    });
     const map = $(".genplan", wrap);
     map.dataset.commercial = String(commercialMap);
     $(".gp-lots", wrap).addEventListener("click", (e) => {
@@ -703,6 +747,7 @@
 
   // Номера блоков: размер на экране постоянный (не растёт вместе с планом), а если номера одного лота
   // налезают друг на друга — вместо них один значок «Лот N». Приблизили — значок снова раскрывается в номера.
+  const sunWalls = () => `<svg class="gp-walls" viewBox="0 0 ${GP.w} ${GP.h}" aria-hidden="true">${state.sun.walls.map(([l, x1, y1, x2, y2]) => `<line class="w${l}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`).join("")}</svg>`;
   function declutter(map, s) {
     const stage = $(".gp-stage", map);
     if (!stage) return;
@@ -784,10 +829,10 @@
     const hv = handoverOf(b);
     // подсказка под этажами: для новых лотов — их условия вместо цен по этажам
     const tid = CFG.blocks[b].terms, tt = tid && CFG.terms[tid];
-    $("#floorNote").textContent = tt && tt.ask ? "цену и условия оплаты уточняйте у менеджера" : !tt ? "до 13 этажа — 92 400 сом/м², с 14 этажа — 88 000 сом/м²"
+    $("#floorNote").textContent = LITE ? "" : tt && tt.ask ? "цену и условия оплаты уточняйте у менеджера" : !tt ? "до 13 этажа — 92 400 сом/м², с 14 этажа — 88 000 сом/м²"
       : tt.plans ? `наличными — $${tt.cashUsd}/м²; рассрочка ${tt.months} мес.: взнос от ${fmt(tt.plans[0].down)} сом — $${tt.plans[0].usd}/м². 1–${tt.cashOnly.maxRooms}-комн. до ${tt.cashOnly.maxFloor} этажа — только наличными`
       : `только наличными — $${tt.cashUsd}/м² (${fmt(tt.cashUsd * CFG.usdRate)} сом)`;
-    $("#blockFree").textContent = (n ? `Свободно ${n} ${plural(n, "квартира", "квартиры", "квартир")}` : "") + (hv ? ` · сдача ${hv}` : "");
+    $("#blockFree").textContent = (n && LITE ? "Есть свободные квартиры" : n ? `Свободно ${n} ${plural(n, "квартира", "квартиры", "квартир")}` : "") + (hv ? ` · сдача ${hv}` : "");
     $("#flatsPick").hidden = true; $("#flatsBlock").hidden = false;
     $("#cards").innerHTML = `<div class="empty">Загружаем квартиры…</div>`;
     $("#flats").scrollIntoView({ behavior: "smooth" });
@@ -813,7 +858,7 @@
     let list = (state.loaded.get(state.block) || []).filter((a) =>
       (!f.rooms || a.r === f.rooms) &&
       (f.budget === Infinity || (!a.q.cash && a.q.monthly <= f.budget)) &&
-      (!f.floor || a.f === +f.floor));
+      (!f.floor || a.f === +f.floor) && sunMatch(a, f.sun));
     const sorts = {
       month: (x, y) => mKey(x) - mKey(y) || y.f - x.f,
       area: (x, y) => y.a - x.a || mKey(x) - mKey(y),
@@ -824,7 +869,7 @@
     state.list = list;
     state.shown = PAGE;
     renderCards(true);
-    const dirty = f.rooms || f.budget !== Infinity || f.floor;
+    const dirty = f.rooms || f.budget !== Infinity || f.floor || f.sun;
     $("#resetFilters").hidden = !dirty;
   }
 
@@ -834,7 +879,13 @@
   }
 
   const minByLayout = new Map();
+  const cardLite = (a) => `<article class="card" data-id="${a.id}" tabindex="0" aria-label="${roomsLabel(a.r)} ${fmtArea(a.a)} м²">
+      <div class="card-plan">${softHtml(a)}<span class="card-tag">${roomsLabel(a.r)}</span></div>
+      <div class="card-body"><div class="card-title">${fmtArea(a.a)} м² · ${a.f} этаж</div>
+        <div class="card-meta">${blockName(a.b)} · лот ${CFG.blocks[a.b].lot} · кв. №${a.n}</div>
+        <div class="card-month"><b>${priceLite(a)}</b></div></div></article>`;
   function cardHtml(a) {
+    if (LITE) return cardLite(a);
     const key = a.layout ? a.layout.id : a.a;
     const cheapest = !a.q.ask && minByLayout.get(a.b + "|" + key) === a.id;
     const on = state.cmp.includes(a.id);
@@ -851,6 +902,7 @@
       <div class="card-body">
         <div class="card-title">${fmtArea(a.a)} м² · ${a.f} этаж</div>
         <div class="card-meta">${blockName(a.b)} · лот ${CFG.blocks[a.b].lot} · кв. №${a.n}${a.q.handover ? ` · сдача ${a.q.handover}` : ""}</div>
+        ${sunLine(a)}
         ${a.q.ask ? `<div class="card-month"><b>Цена по запросу</b></div>` : a.q.cash
           ? `<div class="card-month"><b>${usd(usdOf(a.q))}</b><span>наличными</span></div>
         <div class="card-total">${fmt(a.q.total)} сом · ${usd(a.q.usd || toUsd(a.q.ppm))} за м²</div>`
@@ -879,6 +931,12 @@
 
 
   function bindFilters() {
+    $("#sunChips").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sun]"); if (!b) return;
+      $$("#sunChips .chip").forEach((x) => x.classList.toggle("on", x === b));
+      setFilter({ sun: b.dataset.sun });
+      track("filter_sun", { budget: b.dataset.sun });
+    });
     $$("[data-rooms]").forEach((b) => b.addEventListener("click", () => {
       $$("[data-rooms]").forEach((x) => x.classList.toggle("on", x === b));
       setFilter({ rooms: +b.dataset.rooms });
@@ -908,8 +966,9 @@
       $$("[data-rooms]").forEach((x) => x.classList.toggle("on", x.dataset.rooms === "0"));
       budget.value = max; $("#budgetOut").textContent = "любой суммы";
       $$("#floorChips .fl").forEach((x) => x.classList.toggle("on", x.dataset.floor === ""));
+      $$("#sunChips .chip").forEach((x) => x.classList.toggle("on", x.dataset.sun === ""));
       setStep(2);
-      setFilter({ rooms: 0, budget: Infinity, floor: "" });
+      setFilter({ rooms: 0, budget: Infinity, floor: "", sun: "" });
     });
     $("#changeBlock").addEventListener("click", () => $("#genplan").scrollIntoView({ behavior: "smooth" }));
     $("#moreBtn").addEventListener("click", () => { state.shown += PAGE; renderCards(false); });
@@ -976,7 +1035,7 @@
   }
   async function renderRecent() {
     const box = $("#recentBox");
-    if (!state.recent.length) { box.hidden = true; return; }
+    if (LITE || !state.recent.length) { box.hidden = true; return; }
     await loadBlocksFor(state.recent);
     const list = state.recent.map((id) => state.byId.get(id)).filter(Boolean);
     if (!list.length) { box.hidden = true; return; }
@@ -1067,6 +1126,15 @@
         <div class="cards">${sim.map(cardHtml).join("")}</div>
         ${sim.length ? "" : `<p style="text-align:center"><a class="btn btn-gold" href="#genplan" data-close-go>Открыть генплан</a></p>`}`;
     }
+    if (LITE) return `<div class="flat"><div>
+        <div class="flat-head"><p class="eyebrow" style="margin:0">${blockName(a.b)} · лот ${CFG.blocks[a.b].lot}</p>
+          <h3 id="sheetTitle">${roomsLabel(a.r)} квартира ${fmtArea(a.a)} м²</h3><p>${a.f} этаж · подъезд ${a.p} · квартира №${a.n}</p></div>
+        <div class="flat-plan" style="margin-top:14px;cursor:default">${softHtml(a)}</div>
+        <p class="card-meta">Цифры и чертёж примерные. Точные данные покажет менеджер.</p></div>
+      <div style="display:grid;gap:14px;align-content:start"><div class="specs">
+          <div><span>Площадь</span><b>${fmtArea(a.a)} м²</b></div><div><span>Этаж</span><b>${a.f}</b></div><div><span>Комнат</span><b>${a.r}</b></div></div>
+        <div class="pay"><div class="pay-month"><span>Стоимость квартиры</span><b>${priceLite(a)}</b></div></div>
+        <div class="actions"><a class="btn btn-wa" id="flatWa" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Узнать точные данные</a></div></div></div>`;
     const lay = a.layout, fp = floorPlanFor(a);
     const q = a.q;
     return `<div class="flat">
@@ -1084,6 +1152,7 @@
             ${lay ? `<span class="fp-wrap"><img src="${lay.img}" alt="Чертёж квартиры ${fmtArea(a.a)} м²" data-plan="${lay.real || lay.img}" data-draw="${lay.img}" data-floor="${fp ? fp.img : ""}">${spotHtml(a)}</span>` : `<p class="card-meta" style="padding:40px 0;text-align:center">Планировку пришлём в WhatsApp</p>`}
             ${lay ? `<span class="zoom-ico">Увеличить</span>` : ""}
           </div>
+          ${sunBox(a)}
           ${lotSheet(a) ? `<button type="button" class="btn btn-outline lot-btn" id="flatLot"><svg class="ico"><use href="#i-pin"/></svg>Показать на плане лота ${CFG.blocks[a.b].lot}</button>` : ""}
           ${lay && lay.terrace ? `<p class="card-meta" style="margin:8px 2px 0">По проекту: квартира ${fmtArea(lay.apt)} м² + терраса ${fmtArea(lay.terrace)} м².</p>` : ""}
           ${lay && lay.rooms !== a.r ? `<p class="card-meta" style="margin:8px 2px 0">По чертежу комнат: ${lay.rooms}. Уточните у менеджера.</p>` : ""}
@@ -1161,6 +1230,7 @@
   function bindFlat(a) {
     const body = $("#sheetBody");
     if (!a || a.s !== "free") return;
+    if (LITE) { bindWa($("#flatWa", body), a); return; }
     let q = a.q;
     const wa = $("#flatWa", body);
     const tiers = q.terms && CFG.terms[q.terms].plans
@@ -1202,7 +1272,7 @@
       const is3d = t.dataset.tab === "3d";
       $(".flat-3d", body).hidden = !is3d;
       $(".flat-plan", body).hidden = is3d;
-      if (is3d) { View3D.open($(".flat-3d", body), a.layout.id, { north: (CFG.planNorth || {})[CFG.blocks[a.b].type] || 0 }); track("view_3d", { flat: a.id }); return; }
+      if (is3d) { View3D.open($(".flat-3d", body), a.layout.id, { north: (CFG.planNorth || {})[CFG.blocks[a.b].type] }); track("view_3d", { flat: a.id }); return; }
       View3D.dispose();
       const img = $("[data-plan]", body);
       const src = t.dataset.tab === "floor" ? img.dataset.floor : t.dataset.tab === "draw" ? img.dataset.draw : img.dataset.plan;
@@ -1258,6 +1328,7 @@
 
   async function route() {
     const h = decodeURIComponent(location.hash);
+    if (LITE && /^#\/(compare|fav)/.test(h)) { history.replaceState(null, "", location.pathname); return; }
     if (h.startsWith("#/kv/")) {
       const id = h.slice(5);
       await loadBlock(blockOf(id));
@@ -1349,6 +1420,8 @@
     $("#lotPoly").setAttribute("points", s.poly);
     $("#lotName").textContent = `Лот ${CFG.blocks[a.b].lot} · блок ${a.b.replace("/", "-")} · №${a.n}, ${fmtArea(a.a)} м²`;
     $("#lotNote").textContent = s.blk ? `Обведён ваш блок. На плане ${s.top ? "верхний" : "обычный"} этаж, квартира на другом.` : "Обведено по цвету комнат. Белые санузлы и балкон рядом тоже ваши.";
+    const sn = sunOf(a);
+    $("#lotCompass").innerHTML = sn ? compass(sn.sides) : state.sun ? compass([]) : "";
     lotView(false);
     $("#zoom").hidden = false;
   }
@@ -1406,8 +1479,8 @@
   // Квартиры всех блоков грузятся, когда клиент дошёл до раздела (файлы маленькие). Бюджет — в долларах.
   function bindFind() {
     const sec = $("#find");
-    if (!sec) return;
-    const f = { pay: "inst", rooms: 0, budget: Infinity, hand: "", area: "", block: "", floor: "", sort: "price" };
+    if (!sec || LITE) return;
+    const f = { pay: "inst", rooms: 0, budget: Infinity, hand: "", area: "", block: "", floor: "", sun: "", sort: "price" };
     const FA = window.FindArea;
     let all = null, list = [], shown = 0;
     const hands = [["", "Любой"]].concat(
@@ -1430,6 +1503,7 @@
       if (f.pay === "cash" ? !blk.terms : !a.q.canInstall) return false;  // наличные — в новых лотах; рассрочка — где она есть
       if (f.rooms && (f.rooms === 4 ? a.r < 4 : a.r !== f.rooms)) return false;
       if (f.hand && (f.hand === "base" ? blk.terms : blk.terms !== f.hand)) return false;
+      if (!sunMatch(a, f.sun)) return false;
       if (f.budget !== Infinity && (a.q.ask || (f.pay === "cash" ? usdOf(cashQ(a)) : a.q.monthly) > f.budget)) return false;
       return true;
     };
@@ -1508,6 +1582,12 @@
       f.budget = v >= +budget.max ? Infinity : v;
       $("#fdBudgetOut").textContent = f.budget === Infinity ? "любой суммы" : f.pay === "cash" ? usd(v) : fmt(v) + " сом";
       apply();
+    });
+    $("#fdSun").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-fs]"); if (!b) return;
+      $$("[data-fs]", sec).forEach((x) => x.classList.toggle("on", x === b));
+      f.sun = b.dataset.fs; apply();
+      track("find_sun", { budget: f.sun });
     });
     budget.addEventListener("change", () => track("find_budget", { budget: f.pay + ":" + budget.value }));
     $("#fdHand").addEventListener("change", (e) => { f.hand = e.target.value; apply(); });
@@ -1657,7 +1737,7 @@
   // ---------- старт ----------
   document.documentElement.classList.add("js-anim");
   window.addEventListener("DOMContentLoaded", async () => {
-    initCommercial();
+    if (!LITE) initCommercial();
     try {
       await load();
     } catch (e) {

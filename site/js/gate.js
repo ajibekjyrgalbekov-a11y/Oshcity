@@ -4,6 +4,8 @@
 (function () {
   "use strict";
   var HASH = "c21494754485a72d6adb7c8c5b4ad90304ce3aabccff37db37f086b2dd634073";
+  // Второй пароль: простой просмотр (генплан и квартиры, примерные цифры, размытые чертежи).
+  var HASH_LITE = "3017526d8e5fae347b6a58e344b415e8a258c97704229fc120fc610cdb24a2ae";
   var SALT = "oshcity-gate-2";
   var KEY = "oc_gate", DAYS = 30;
   // Вход через Google: Client ID из Google Cloud (не секрет). Пока пусто — кнопки Google нет, работает только пароль.
@@ -31,10 +33,31 @@
   function remembered() {
     try {
       var v = JSON.parse(localStorage.getItem(KEY) || "null");
-      return v && v.h === HASH && v.until > Date.now();
-    } catch (e) { return false; }
+      if (v && v.until > Date.now() && (v.h === HASH || v.h === HASH_LITE)) return v.h;
+    } catch (e) { /* нет */ }
+    try {
+      var s = sessionStorage.getItem(KEY);
+      if (s === HASH || s === HASH_LITE) return s;
+    } catch (e) { /* нет */ }
+    return "";
   }
-  if (remembered() || googlePass()) return;
+  // Полный вид — только по основному паролю. Второй пароль и вход через Google — простой просмотр.
+  var known = remembered();
+  window.OC_LITE = known !== HASH;
+  window.OC_LOGOUT = function () {
+    try { localStorage.removeItem(KEY); localStorage.removeItem(GKEY); sessionStorage.removeItem(KEY); } catch (e) { /* нет */ }
+    location.reload();
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-logout]");
+    if (b) { e.preventDefault(); window.OC_LOGOUT(); }
+  });
+  if (window.OC_LITE) document.documentElement.classList.add("lite");
+  // в простом просмотре есть только главная страница
+  var extra = /\/(catalog|resale)(\.html)?$/.test(location.pathname);
+  function home() { location.replace("index.html"); }
+  if (known === HASH) return;
+  if (known || googlePass()) { if (extra) home(); return; }
 
   // прячем страницу до ввода пароля (стиль ставится до отрисовки)
   var hide = document.createElement("style");
@@ -88,17 +111,21 @@
       e.preventDefault();
       if (!window.crypto || !crypto.subtle) { err.textContent = "Браузер слишком старый. Откройте сайт в Chrome или Safari."; return; }
       sha256(SALT + input.value.trim().toLowerCase()).then(function (h) {
-        if (h !== HASH) { err.textContent = "Неверный пароль"; input.select(); return; }
+        if (h !== HASH && h !== HASH_LITE) { err.textContent = "Неверный пароль"; input.select(); return; }
         try {
-          if (form.elements.remember.checked) localStorage.setItem(KEY, JSON.stringify({ h: HASH, until: Date.now() + DAYS * 864e5 }));
-          else sessionStorage.setItem(KEY, HASH);
-        } catch (x) { /* приватный режим: пустим только на эту вкладку */ }
-        open(g);
+          if (form.elements.remember.checked) localStorage.setItem(KEY, JSON.stringify({ h: h, until: Date.now() + DAYS * 864e5 }));
+          else sessionStorage.setItem(KEY, h);
+        } catch (x) {
+          if (h === HASH) { err.textContent = "Браузер не запоминает вход. Откройте сайт не в приватном режиме."; return; }
+        }
+        if (h === HASH) location.reload();   // страница под паролем загружена в простом виде — открываем полный
+        else open(g);
       });
     });
   }
 
   function open(g) {
+    if (extra) { home(); return; }
     g.remove();
     var st = document.getElementById("gate-hide");
     if (st) st.remove();
@@ -169,7 +196,6 @@
     f.addEventListener("submit", function (e) { e.preventDefault(); login(g, f, f.querySelector(".g-err"), credential); });
   }
 
-  try { if (sessionStorage.getItem(KEY) === HASH) { hide.remove(); return; } } catch (e) { /* нет */ }
   if (document.body) show();
   else document.addEventListener("DOMContentLoaded", show);
 })();

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Osh City — квартиры в рассрочку</title>
 <meta name="robots" content="noindex, nofollow">
-<script src="js/gate.js?v=20261222d"></script>
+<script src="js/gate.js?v=20261223a"></script>
 <meta name="description" content="Актуальные свободные квартиры в Osh City (Ош Сити — IT городок): планировки, цены и платёж в месяц по рассрочке застройщика без процентов.">
 <meta name="theme-color" content="#0d3326">
 <meta property="og:title" content="Osh City — квартиры в рассрочку без процентов">
@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/photos/aerial-sm.webp" media="(max-width: 900px)">
 <link rel="preload" as="image" href="img/photos/aerial.webp" media="(min-width: 901px)">
-<link rel="stylesheet" href="css/style.css?v=20261222lot">
+<link rel="stylesheet" href="css/style.css?v=20261223sun3">
 </head>
 <body>
 
@@ -56,6 +56,8 @@
           <div class="pay-modes" id="fdPay" role="tablist"><button type="button" class="on" data-pay="inst">Рассрочка</button><button type="button" data-pay="cash">Наличными</button></div></div>
         <div class="field"><span>Комнат</span>
           <div class="chips" id="fdRooms" role="group" aria-label="Комнат"><button class="chip on" data-fr="0">Все</button><button class="chip" data-fr="1">1</button><button class="chip" data-fr="2">2</button><button class="chip" data-fr="3">3</button><button class="chip" data-fr="4">4+</button></div></div>
+        <div class="field"><span>Солнце в квартире</span>
+          <div class="chips" id="fdSun" role="group" aria-label="Солнце"><button type="button" class="chip on" data-fs="">Любое</button><button type="button" class="chip" data-fs="all">☀️ Круглый год</button><button type="button" class="chip" data-fs="am">Утром</button><button type="button" class="chip" data-fs="day">Днём</button><button type="button" class="chip" data-fs="pm">Вечером</button></div></div>
         <label class="field"><span id="fdBudgetL">В месяц до: <b id="fdBudgetOut">любой суммы</b></span>
           <input type="range" id="fdBudget" min="25000" max="200000" step="5000" value="200000"></label>
         <div class="find-row">
@@ -83,7 +85,7 @@
         <li class="on"><b>1</b>Блок</li><li><b>2</b>Этаж</li><li><b>3</b>Планировка</li>
       </ol>
       <h2 class="h2 reveal">Генеральный план Ош Сити</h2>
-      <p class="lead reveal">Выберите квартиры или коммерческие помещения, затем лот и блок. План можно приблизить кнопками или жестом двумя пальцами.</p>
+      <p class="lead reveal"><span class="full-only">Выберите квартиры или коммерческие помещения, затем лот и блок.</span><span class="lite-only">Выберите лот и блок.</span> План можно приблизить кнопками или жестом двумя пальцами.</p>
     </div>
     <div class="genplan-wrap reveal" id="genplanScroll"></div>
   </section>
@@ -198,6 +200,7 @@
             <button class="chip" data-rooms="3">3-комн</button>
           </div>
         </div>
+        <div class="f-row"><div class="chips" id="sunChips" role="group" aria-label="Солнце"><button type="button" class="chip on" data-sun="">Любое солнце</button><button type="button" class="chip" data-sun="all">☀️ Круглый год</button><button type="button" class="chip" data-sun="am">Утром</button><button type="button" class="chip" data-sun="day">Днём</button><button type="button" class="chip" data-sun="pm">Вечером</button></div></div>
         <label class="budget">
           <span>Могу платить в месяц до <b id="budgetOut">любой суммы</b></span>
           <input type="range" id="fBudget" min="40000" max="110000" step="1000" value="110000">
@@ -266,6 +269,7 @@
         <div class="geo-box" id="geoBox" hidden aria-live="polite"></div>
       </div>
     </div>
+    <p class="wrap" style="margin:18px auto 0"><button class="link" type="button" data-logout style="color:inherit">Войти с другим паролем</button></p>
     <footer class="wrap footer">© Osh City · Цены и наличие носят информационный характер, точные условия уточняйте у менеджера. · <a href="privacy.html">Политика конфиденциальности</a></footer>
   </section>
 </main>
@@ -310,6 +314,7 @@
   <button class="sheet-x" id="zoomClose" aria-label="Закрыть">×</button>
   <div class="zoom-stage" id="zoomStage"><img id="zoomImg" alt="">
     <div class="lot-map" id="lotMap"><img id="lotImg" alt="План лота"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><polygon id="lotPoly" points=""/></svg></div></div>
+  <div class="lot-compass" id="lotCompass"></div>
   <div class="lot-bar"><b id="lotName"></b><span id="lotNote"></span><button type="button" class="btn btn-gold" id="lotToggle">Приблизить квартиру</button></div>
   <p class="zoom-hint">Разведите пальцы, чтобы увеличить</p>
 </div>
@@ -344,11 +349,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="js/updated.js?v=20261201" defer></script>
-<script src="js/config.js?v=20261222plans" defer></script>
+<script src="js/config.js?v=20261223sun" defer></script>
 <script src="js/calc.js?v=20261222plans" defer></script>
 <script src="js/visitor.js?v=20261111135350" defer></script>
-<script src="js/view3d.js?v=20261111135350" defer></script>
+<script src="js/view3d.js?v=20261223sun" defer></script>
 <script src="js/find-area.js?v=20261218floor" defer></script>
-<script src="js/app.js?v=20261222type" defer></script>
+<script src="js/app.js?v=20261223sun3" defer></script>
 </body>
 </html>

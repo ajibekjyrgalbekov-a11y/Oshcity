@@ -1125,3 +1125,38 @@ html.big .infra li span, html.big .infra li b { font-size: 18px; } html.big .inf
 .lot-bar .btn { margin: 6px auto 0; }
 .zoom .sheet-x { z-index: 3; }
 @media (prefers-reduced-motion: reduce) { .lot-map.anim { transition: none; } }
+
+/* солнце: карточка, квартира, генплан, план лота */
+.card-sun { font-size: 14px; font-weight: 700; color: #6b5a2a; margin-top: 4px; }
+.card-sun.all { color: #a86400; }
+.sun-box { display: flex; gap: 14px; align-items: center; margin-top: 10px; padding: 12px 14px; border-radius: 16px; background: #fff6dd; color: #3a2f12; }
+.sun-box .compass { width: 104px; flex: none; }
+.sun-box b { font-size: 17px; }
+.sun-box p { margin: 4px 0 0; font-size: 14px; }
+.compass .c-ring { fill: #fff; stroke: #d5cdb8; stroke-width: 5; }
+.compass .c-win { fill: none; stroke: #f0a400; stroke-width: 9; }
+.compass .c-n { fill: #c8201a; } .compass .c-s { fill: #55605b; }
+.compass text { font: 800 15px Manrope, sans-serif; text-anchor: middle; dominant-baseline: central; fill: #26332d; }
+.compass text.c-0 { fill: #c8201a; }
+.lot-compass { display: none; position: absolute; top: 14px; left: 14px; width: 92px; padding: 6px; border-radius: 16px; background: rgba(255,255,255,.94); box-shadow: 0 4px 16px rgba(0,0,0,.18); pointer-events: none; z-index: 2; }
+.zoom.lot .lot-compass:not(:empty) { display: block; }
+.gp-walls { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+.sun-on .gp-walls { display: block; }
+.gp-walls line { stroke-width: 13; }
+.sun-on .hot { opacity: .92; } .sun-on .lotpin { background: rgba(7,31,23,.3); border-color: transparent; box-shadow: none; }
+#fdSun, #sunChips { flex-wrap: wrap; }
+.w3 { stroke: #e13c14; background: #e13c14; } .w2 { stroke: #faa000; background: #faa000; } .w1 { stroke: #5aa5e1; background: #5aa5e1; } .w0 { stroke: #1e3c82; background: #1e3c82; }
+.gp-sun { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 12px 0; padding: 12px 14px; border-radius: 14px; background: #fff; color: #13201b; }
+.gp-sun[hidden] { display: none; }
+.gp-sun .compass { width: 96px; flex: none; }
+.gp-sun ul { list-style: none; margin: 0; padding: 0; font-size: 15px; font-weight: 700; }
+.gp-sun li { display: flex; align-items: center; gap: 8px; }
+.gp-sun i { width: 26px; height: 10px; border-radius: 3px; }
+.gp-sun p { flex: 1 1 240px; margin: 0; font-size: 14px; }
+/* простой просмотр: второй пароль или вход через Google */
+.lite #find, .lite #commercial, .lite #filters, .lite .result-bar, .lite .topnav, .lite #top > .wrap, .lite .gp-controls [data-mode],
+.lite .tabbar a[href="#find"], .lite .tabbar #tabFav, .lite .tabbar #tabCompare { display: none !important; }
+.soft { image-rendering: auto; width: 100%; height: 100%; object-fit: contain; }
+.lite .full-only, html:not(.lite) .lite-only { display: none; }
+.lite .tabbar { display: flex; justify-content: space-around; }
+.lite .pay-month b { white-space: nowrap; }
