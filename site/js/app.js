@@ -1153,7 +1153,6 @@
             ${lay ? `<span class="fp-wrap"><img src="${lay.img}" alt="Чертёж квартиры ${fmtArea(a.a)} м²" data-plan="${lay.real || lay.img}" data-draw="${lay.img}" data-reno="${lay.reno ? `img/plans/reno/${lay.reno}.webp?v=2` : ""}" data-floor="${fp ? fp.img : ""}">${spotHtml(a)}</span>` : `<p class="card-meta" style="padding:40px 0;text-align:center">Планировку пришлём в WhatsApp</p>`}
             ${lay ? `<span class="zoom-ico">Увеличить</span>` : ""}
           </div>
-          ${lay && (CFG.tours || []).includes(lay.id) ? `<button type="button" class="btn btn-gold tour-btn" id="flatTour">🚶 Прогулка по квартире в 3D</button>` : ""}
           ${sunBox(a)}
           ${lotSheet(a) ? `<button type="button" class="btn btn-outline lot-btn" id="flatLot"><svg class="ico"><use href="#i-pin"/></svg>Показать на плане лота ${CFG.blocks[a.b].lot}</button>` : ""}
           ${lay && lay.terrace ? `<p class="card-meta" style="margin:8px 2px 0">По проекту: квартира ${fmtArea(lay.apt)} м² + терраса ${fmtArea(lay.terrace)} м².</p>` : ""}
@@ -1297,8 +1296,6 @@
     });
     const plan = $(".flat-plan", body);
     if (plan.dataset.zoom) plan.addEventListener("click", () => openZoom(plan.dataset.zoom));
-    const tourBtn = $("#flatTour", body);
-    if (tourBtn) tourBtn.addEventListener("click", () => { Tour.open(a.layout.id, `Блок ${a.b} · ${a.f} этаж · ${fmtArea(a.a)} м²`); track("tour_3d", { flat: a.id }); });
     const lotBtn = $("#flatLot", body);
     if (lotBtn) lotBtn.addEventListener("click", () => { openLot(a); track("lot_plan", { flat: a.id }); });
     $("#flatPdf").addEventListener("click", () => { $(".sched", body).open = true; track("pdf", { flat: a.id }); setTimeout(() => window.print(), 50); });
