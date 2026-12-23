@@ -113,7 +113,7 @@
     state.byBlockPos = plans.byBlockPos || {};
     state.lots = plans.lots || {};
     state.updated = index.updated;
-    if (!LITE) state.fresh = await fetch("data/new.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d) => (d && d.flats) || {}).catch(() => ({}));
+    if (!LITE) state.fresh = await fetch("data/new.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d) => { state.freshLog = (d && d.log) || []; return (d && d.flats) || {}; }).catch(() => ({}));
     if (!LITE) state.sun = await fetch("data/sun.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     // блок → сколько свободных (старый формат — просто список блоков)
     if (Array.isArray(index.blocks)) index.blocks.forEach((b) => state.blocksFree.set(b, 0));
@@ -1488,41 +1488,25 @@
   // ---------- новые в продаже (data/new.json: когда квартира появилась; export/fresh.py) ----------
   const freshOf = (a) => (state.fresh || {})[a.id];
   const dayShort = (d) => `${d.slice(8, 10)}.${d.slice(5, 7)}`;
+  // простой список изменений: что появилось и что ушло с продажи за выбранное обновление
   function bindFresh() {
-    const sec = $("#fresh"), all = Object.entries(state.fresh || {}).filter(([id]) => CFG.blocks[blockOf(id)] && state.blocksFree.has(blockOf(id)));
-    if (LITE || !sec || !all.length) { if (sec) sec.hidden = true; return; }
-    const last = all.reduce((m, [, v]) => (v[0].slice(0, 10) > m ? v[0].slice(0, 10) : m), "");
-    const ago = (n) => new Date(Date.now() - n * 864e5 + 216e5).toISOString().slice(0, 10);
-    const P = [["last", `${dayShort(last)}`, (d) => d.slice(0, 10) === last], ["week", "За 7 дней", (d) => d.slice(0, 10) > ago(7)], ["month", "За 30 дней", () => true]]
-      .map(([k, t, f]) => ({ k, t, ids: all.filter(([, v]) => f(v[0])) })).filter((p) => p.ids.length);
-    let cur = P[0], shown = 0;
-    const step = (first) => (first && matchMedia("(max-width: 700px)").matches ? 3 : 12);   // на телефоне сначала три, чтобы до поиска было близко
-    const draw = async (reset) => {
-      const p = cur, list = p.ids;
-      if (reset) { shown = 0; $("#frCards").innerHTML = `<div class="empty">Загружаем…</div>`; }
-      await loadBlocksFor(list.map(([id]) => id));
-      if (p !== cur) return;
-      const flats = list.map(([id]) => state.byId.get(id)).filter(Boolean)
-        .sort((x, y) => (freshOf(y)[0] > freshOf(x)[0] ? 1 : freshOf(y)[0] < freshOf(x)[0] ? -1 : parseInt(x.b, 10) - parseInt(y.b, 10) || x.f - y.f));
-      const blocks = [...new Set(flats.map((a) => a.b))].sort((x, y) => parseInt(x, 10) - parseInt(y, 10));
-      $("#frCount").textContent = `${flats.length} ${plural(flats.length, "квартира", "квартиры", "квартир")}. Блоки: ${blocks.join(", ")}`;
-      if (reset) $("#frCards").innerHTML = "";
-      $("#frCards").insertAdjacentHTML("beforeend", flats.slice(shown, shown + step(reset)).map(cardHtml).join(""));
-      shown += step(reset); $("#frMore").hidden = shown >= flats.length;
+    const sec = $("#fresh"), log = state.freshLog || [];
+    if (LITE || !sec || !log.length) { if (sec) sec.hidden = true; return; }
+    const sel = $("#frWhen"), name = (id) => { const p = id.split("-"); return `<b>Блок ${p[0].replace("_", "/")}</b> · ${p[2]} этаж · №${p[3]}`; };
+    sel.innerHTML = log.map((u, i) => `<option value="${i}">${dayShort(u.t)}.${u.t.slice(0, 4)}, ${u.t.slice(11)}${i ? "" : " (последнее)"}: +${u.add.length} / −${u.gone.length}</option>`).join("");
+    const row = (kind) => ([id, area, r, flag]) => {
+      const note = flag ? `<i>${kind === "add" ? "снова" : "бронь"}</i>` : "";
+      const text = `<span>${name(id)}${note}</span><small>${roomsLabel(r)} · ${fmtArea(area)} м²</small>`;
+      return kind === "add" && state.blocksFree.has(blockOf(id)) ? `<li><a href="#/kv/${id}">${text}</a></li>` : `<li>${text}</li>`;
     };
-    $("#frChips").innerHTML = P.map((p, i) => `<button type="button" class="chip${i ? "" : " on"}" data-fresh="${p.k}">${p.t} · ${p.ids.length}</button>`).join("");
-    $("#frChips").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-fresh]"); if (!b) return;
-      $$("#frChips .chip").forEach((x) => x.classList.toggle("on", x === b));
-      cur = P.find((p) => p.k === b.dataset.fresh); draw(true); track("fresh", { budget: cur.k });
-    });
-    $("#frMore").addEventListener("click", () => draw(false));
-    $("#frCards").addEventListener("click", (e) => {
-      const cmp = e.target.closest("[data-cmp]"); if (cmp) { e.stopPropagation(); toggleCmp(cmp.dataset.cmp); return; }
-      const fav = e.target.closest("[data-fav]"); if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
-      const card = e.target.closest(".card"); if (card) location.hash = `#/kv/${card.dataset.id}`;
-    });
-    draw(true);
+    const draw = () => {
+      const u = log[+sel.value];
+      $("#frAddN").textContent = u.add.length; $("#frGoneN").textContent = u.gone.length;
+      $("#frAdd").innerHTML = u.add.map(row("add")).join("") || "<li>Нет</li>";
+      $("#frGone").innerHTML = u.gone.map(row("gone")).join("") || "<li>Нет</li>";
+    };
+    sel.addEventListener("change", () => { draw(); track("fresh", { budget: log[+sel.value].t }); });
+    draw();
   }
   // ---------- поиск сразу во всех блоках ----------
   // Квартиры всех блоков грузятся, когда клиент дошёл до раздела (файлы маленькие). Бюджет — в долларах.

@@ -1,6 +1,6 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "export"))
-from fresh import update
+from fresh import update, changes
 F = lambda b, n, s="free": dict(b=b, p=1, f=2, n=n, s=s)
 # новая в знакомом блоке, проданная исчезает, бронь не считается
 s, seen = update({"10-1-2-1", "10-1-2-2"}, [F("10", 1), F("10", 3), F("10", 4, "hold")], "2026-12-23 09:00", {"10-1-2-2": ["2026-12-22 09:00", 0]}, [])
@@ -13,4 +13,8 @@ s3, _ = update({"10-1-2-1", "10-1-2-2"}, [F("10", 1), F("10", 2)], "2027-02-01 0
 # целый новый блок — не новинки; первый запуск — тоже
 s, _ = update({"10-1-2-1"}, [F("10", 1)] + [F("77/1", n) for n in range(9)], "2026-12-25 09:00", {}, seen); assert s == {}
 assert update(set(), [F("10", 1)], "2026-12-25 09:00", {}, [])[0] == {}
+G = lambda b, n, s="free": dict(F(b, n, s), a=50.5, r=2)
+c = changes([G("10", 1), G("10", 2), G("10", 5)] + [G("9", n) for n in range(8)], [G("10", 1), G("10", 3), G("10", 5, "hold")] + [G("55", n) for n in range(9)], "2026-12-23 09:00", [{"t": "2026-11-01 09:00", "add": [], "gone": []}], {"10-1-2-3"})
+assert len(c) == 1 and c[0]["add"] == [["10-1-2-3", 50.5, 2, 1]] and c[0]["gone"] == [["10-1-2-2", 50.5, 2, 0], ["10-1-2-5", 50.5, 2, 1]], c
+assert changes([G("10", 1)], [G("10", 1)], "2026-12-23 09:00", [], set()) == []
 print("fresh tests passed")

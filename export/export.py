@@ -334,7 +334,7 @@ def export_installments(ci=False):
     os.replace(tmp, OUT)
     try:                                       # раздел «Новые в продаже»; сбой не мешает обновлению
         import fresh
-        fresh.write(ROOT, {fresh.fid(a) for a in prev if a["s"] == "free"}, rows, data["updated"])
+        fresh.write(ROOT, prev, rows, data["updated"])
     except Exception as exc:
         print(f"::warning::new.json not updated: {type(exc).__name__}: {str(exc)[:300]}", flush=True)
     write_site_data(rows, data["updated"])
