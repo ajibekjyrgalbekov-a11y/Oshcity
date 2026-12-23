@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/photos/aerial-sm.webp" media="(max-width: 900px)">
 <link rel="preload" as="image" href="img/photos/aerial.webp" media="(min-width: 901px)">
-<link rel="stylesheet" href="css/style.css?v=20261223report">
+<link rel="stylesheet" href="css/style.css?v=20261223stat">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
   <nav class="topnav">
     <a href="catalog.html">Бишкек</a>
     <a href="resale.html">Перепродажа</a>
-    <a href="#fresh">Отчёт</a>
+    <a href="#fresh">Статистика</a>
     <a href="#find">Поиск</a>
     <a href="#genplan">Генплан</a>
     <a href="#commercial">Коммерция</a>
@@ -50,24 +50,11 @@
   <section class="section" id="fresh">
     <div class="wrap">
       <p class="eyebrow">Отчёт</p>
-      <h2 class="h2">Движение квартир</h2>
-      <div class="chips" id="frChips" role="group" aria-label="Период"><button type="button" class="chip on" data-fr="last">Последнее</button><button type="button" class="chip" data-fr="7">7 дней</button><button type="button" class="chip" data-fr="30">30 дней</button></div>
+      <h2 class="h2">Статистика продаж</h2>
+      <div class="fr-tabs" id="frTabs" role="group" aria-label="Что показать"><button type="button" data-tab="gone">Ушли</button><button type="button" data-tab="add">Новые</button><button type="button" data-tab="stock">В продаже</button></div>
+      <div class="chips" id="frChips" role="group" aria-label="Период"><button type="button" class="chip" data-fr="last">Последнее</button><button type="button" class="chip" data-fr="7">7 дней</button><button type="button" class="chip" data-fr="30">30 дней</button><button type="button" class="chip" data-fr="all">Всё</button></div>
       <p class="fr-period" id="frPeriod" aria-live="polite"></p>
-      <div class="fr-tiles">
-        <div class="fr-tile"><span><i class="dot add"></i>Появились</span><b id="frAddN">0</b></div>
-        <div class="fr-tile"><span><i class="dot gone"></i>Ушли</span><b id="frGoneN">0</b></div>
-        <div class="fr-tile dark"><span>Свободно сейчас</span><b id="frFree">0</b></div>
-      </div>
-      <div class="fr-grid">
-        <div class="fr-card"><h3>По дням</h3><p>Вверх — появились, вниз — ушли. Нажмите на день.</p><div class="fr-days" id="frDays"></div></div>
-        <div class="fr-card"><h3>По комнатам</h3><p><i class="dot add"></i>появились <i class="dot gone"></i>ушли</p><div id="frRooms"></div></div>
-      </div>
-      <div class="fr-card"><h3>По блокам: <span id="frBlocksN">0</span></h3><p>Цветное окно — квартира на своём этаже. Дом показан схематично.</p><div class="fr-houses" id="frHouses"></div></div>
-      <div class="fr-cols">
-        <details class="fr-box"><summary><i class="dot add"></i>Список: появились <b id="frAddL">0</b></summary><ul id="frAdd"></ul></details>
-        <details class="fr-box"><summary><i class="dot gone"></i>Список: ушли <b id="frGoneL">0</b></summary><ul id="frGone"></ul></details>
-      </div>
-      <p class="fr-note">«Ушли» — проданы или в брони. Если квартира ушла и вернулась, она считается один раз.</p>
+      <div id="frBody"></div>
     </div>
   </section>
   <section class="section section-tint" id="find">
@@ -378,6 +365,6 @@
 <script src="js/visitor.js?v=20261111135350" defer></script>
 <script src="js/view3d.js?v=20261223sun" defer></script>
 <script src="js/find-area.js?v=20261218floor" defer></script>
-<script src="js/app.js?v=20261223report" defer></script>
+<script src="js/app.js?v=20261223stat" defer></script>
 </body>
 </html>

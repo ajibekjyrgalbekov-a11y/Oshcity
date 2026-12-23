@@ -1488,81 +1488,122 @@
   // ---------- новые в продаже (data/new.json: когда квартира появилась; export/fresh.py) ----------
   const freshOf = (a) => (state.fresh || {})[a.id];
   const dayShort = (d) => `${d.slice(8, 10)}.${d.slice(5, 7)}`;
-  // отчёт об изменениях: цифры, диаграмма по дням, комнаты, блоки-домики и списки под кнопкой
+  // ---------- статистика: что ушло, что появилось и что осталось в продаже ----------
   function bindFresh() {
     const sec = $("#fresh"), log = state.freshLog || [];
     if (LITE || !sec || !log.length) { if (sec) sec.hidden = true; return; }
-    const parts = (id) => { const p = id.split("-"); return { b: p[0].replace("_", "/"), f: +p[2], n: +p[3] }; };
-    // у каждой квартиры за период берём последнее событие: ушла и вернулась — считаем один раз
+    const flat = ([id, a, r, flag], t) => { const p = id.split("-"); return { id, a, r, flag, t, b: p[0].replace("_", "/"), f: +p[2], n: +p[3] }; };
+    const word = (n) => plural(n, "квартира", "квартиры", "квартир"), num = (n) => Math.round(n).toLocaleString("ru-RU");
+    const pct = (n, all) => (n && n / all < .005 ? "<1%" : Math.round(n / all * 100) + "%").replace("<", "&lt;");
+    const day = (u) => u.t.slice(0, 10), lastDay = day(log[0]), firstDay = day(log[log.length - 1]);
+    const shift = (d, n) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+    // за период у квартиры считается последнее событие: ушла и вернулась — один раз
     const sum = (ups) => {
       const last = new Map();
-      ups.slice().reverse().forEach((u) => { u.gone.forEach((x) => last.set(x[0], ["gone", x])); u.add.forEach((x) => last.set(x[0], ["add", x])); });
-      const of = (k) => [...last.values()].filter((v) => v[0] === k).map((v) => v[1])
-        .sort((x, y) => { const p = parts(x[0]), q = parts(y[0]); return parseInt(p.b, 10) - parseInt(q.b, 10) || p.f - q.f || p.n - q.n; });
+      ups.slice().reverse().forEach((u) => { u.gone.forEach((x) => last.set(x[0], ["gone", flat(x, day(u))])); u.add.forEach((x) => last.set(x[0], ["add", flat(x, day(u))])); });
+      const of = (k) => [...last.values()].filter((v) => v[0] === k).map((v) => v[1]);
       return { add: of("add"), gone: of("gone") };
     };
-    const day = (u) => u.t.slice(0, 10), days = [...new Set(log.map(day))].reverse();
-    const byDay = days.map((d) => ({ d, ...sum(log.filter((u) => day(u) === d)) }));
-    const since = (n) => { const t = new Date(log[0].t.slice(0, 10) + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() - n + 1); return t.toISOString().slice(0, 10); };
-    const colsOf = {};                                                    // сколько квартир на этаже рисовать у домика
-    log.forEach((u) => u.add.concat(u.gone).forEach(([id]) => { const p = parts(id); colsOf[p.b] = Math.max(colsOf[p.b] || 6, p.n); }));
-    let cur = "last";
+    const between = (from, to) => sum(log.filter((u) => day(u) >= from && day(u) <= to));
+    let tab = "gone", per = "30", stock = null, fail = false;
 
-    // столбцы: вверх — появились, вниз — ушли
-    const top = Math.max(1, ...byDay.map((x) => x.add.length)), bot = Math.max(1, ...byDay.map((x) => x.gone.length)), k = 150 / (top + bot);
-    $("#frDays").innerHTML = byDay.map((x) => {
-      const a = x.add.length, g = x.gone.length;
-      return `<button type="button" class="fr-day" data-fr="${x.d}" aria-label="${dayShort(x.d)}: появились ${a}, ушли ${g}">
-        <span class="up" style="height:${top * k + 18}px"><em>${a || ""}</em><i style="height:${a * k}px"></i></span>
-        <span class="dn" style="height:${bot * k + 18}px"><i style="height:${g * k}px"></i><em>${g || ""}</em></span><small>${dayShort(x.d)}</small></button>`;
-    }).join("");
-
-    const house = (b, add, gone) => {
-      const cols = colsOf[b], on = new Map();
-      add.forEach(([id]) => { const p = parts(id); on.set(p.f + "-" + p.n, "add"); });
-      gone.forEach(([id]) => { const p = parts(id); on.set(p.f + "-" + p.n, "gone"); });
-      const H = Math.max(15, ...add.concat(gone).map(([id]) => parts(id).f)), w = cols * 11 + 9, h = H * 9 + 7;
-      let win = "";
-      for (let f = 1; f <= H; f++) for (let n = 1; n <= cols; n++) win += `<rect class="${on.get(f + "-" + n) || "off"}" x="${6 + (n - 1) * 11}" y="${8 + (H - f) * 9}" width="8" height="6" rx="1.5"/>`;
-      return `<svg viewBox="0 0 ${w} ${h + 5}" width="${w}" height="${h + 5}" aria-hidden="true"><path class="wall" d="M0 ${h + 5}V8a5 5 0 0 1 5-5H${w - 5}a5 5 0 0 1 5 5V${h + 5}Z"/>${win}</svg>`;
+    const ROOMS = [[1, "1-комнатные"], [2, "2-комнатные"], [3, "3-комнатные"], [4, "4 и больше"]];
+    const group = (list, key) => { const m = new Map(); list.forEach((x) => { const k = key(x); m.set(k, (m.get(k) || 0) + 1); }); return m; };
+    const sorted = (m) => [...m.entries()].sort((x, y) => y[1] - x[1] || parseInt(x[0], 10) - parseInt(y[0], 10));
+    const lotOf = (x) => { const b = CFG.blocks[x.b]; return b ? `Лот ${b.lot}` : "Другие"; };
+    const handOf = (x) => { const b = CFG.blocks[x.b] || {}, t = b.terms && CFG.terms[b.terms]; const h = t ? t.handover : CFG.baseHandover; return ((h || "").match(/\d{4}/) || ["Не указан"])[0]; };
+    const card = (title, say, body, cls) => `<div class="fr-card ${cls || ""}"><h3>${title}</h3>${say ? `<p>${say}</p>` : ""}${body}</div>`;
+    const bars = (rows, all) => { const max = Math.max(1, ...rows.map((r) => r[1])); return `<div class="fr-bars">${rows.map(([t, n]) => `<div class="fr-row"><span>${t}</span><span class="fr-track"><i style="width:${n / max * 100}%"></i></span><b>${num(n)}</b><small>${pct(n, all)}</small></div>`).join("")}</div>`; };
+    const cols = (rows) => { const max = Math.max(1, ...rows.map((r) => r[1])); return `<div class="fr-cols2">${rows.map(([t, n]) => `<div><b>${n}</b><i style="height:${n / max * 130}px"></i><small>${t}</small></div>`).join("")}</div>`; };
+    const donut = (list) => {
+      const all = list.length, m = group(list, (x) => Math.min(4, x.r)), R = 60, C = 2 * Math.PI * R; let at = 0;
+      const arcs = ROOMS.map(([r]) => {
+        const len = (m.get(r) || 0) / all * C, gap = len > 6 && len < C - 1 ? 3 : 0, a = `<circle class="rm${r}" cx="80" cy="80" r="${R}" stroke-dasharray="${Math.max(0, len - gap)} ${C}" stroke-dashoffset="${-at}"/>`; at += len; return len ? a : "";
+      }).join("");
+      return `<div class="fr-donut"><svg viewBox="0 0 160 160" role="img" aria-label="Доли по комнатам"><g transform="rotate(-90 80 80)">${arcs}</g><text x="80" y="82" class="n${all > 999 ? " s" : ""}">${num(all)}</text><text x="80" y="101" class="t">${word(all)}</text></svg>
+        <div class="fr-legend">${ROOMS.map(([r, t]) => `<div><i class="rm${r}"></i><span>${t}</span><b>${num(m.get(r) || 0)}</b><small>${pct(m.get(r) || 0, all)}</small></div>`).join("")}</div></div>`;
     };
-    const row = (kind) => ([id, area, r, flag]) => {
-      const p = parts(id), note = flag ? `<i>${kind === "add" ? "снова" : "бронь"}</i>` : "";
-      const text = `<span><b>Блок ${p.b}</b> · ${p.f} этаж · №${p.n}${note}</span><small>${roomsLabel(r)} · ${fmtArea(area)} м²</small>`;
-      return kind === "add" && state.blocksFree.has(blockOf(id)) ? `<li><a href="#/kv/${id}">${text}</a></li>` : `<li>${text}</li>`;
+    const topRoom = (list) => { const [r, n] = sorted(group(list, (x) => Math.min(4, x.r)))[0]; return `Больше всего — <b>${ROOMS[r - 1][1].replace("4 и больше", "4-комнатные и больше")}</b>: ${num(n)} из ${num(list.length)}.`; };
+    const FL = [["1–5", 1, 5], ["6–10", 6, 10], ["11–15", 11, 15], ["16+", 16, 99]];
+    const common = (list) => {
+      const all = list.length, fl = FL.map(([t, a, b]) => [t, list.filter((x) => x.f >= a && x.f <= b).length]).filter((x) => x[1]);
+      const lots = sorted(group(list, lotOf)), blocks = sorted(group(list, (x) => "Блок " + x.b)), hand = [...group(list, handOf).entries()].sort((x, y) => (x[0] < y[0] ? -1 : 1));
+      const best = fl.slice().sort((x, y) => y[1] - x[1])[0];
+      return { rooms: card("Комнаты", topRoom(list), donut(list)),
+        floors: card("Этажи", `Больше всего на этажах <b>${best[0]}</b>.`, cols(fl)),
+        blocks: card("Блоки", blocks.length > 8 ? `Первые 8 из ${blocks.length} блоков.` : "", bars(blocks.slice(0, 8), all)),
+        lots: card("Лоты", lots.length > 8 ? `Первые 8 из ${lots.length} лотов.` : "", bars(lots.slice(0, 8), all)),
+        hand: card("Год сдачи", "", bars(hand, all), "hand") };
     };
+    const tile = (t, v, cls) => `<div class="fr-tile ${cls || ""}"><span>${t}</span><b>${v}</b></div>`;
+    const range = (a, b) => (a === b ? dayShort(a) : `${dayShort(a)} – ${dayShort(b)}`);
 
+    function moves() {
+      const from = per === "all" ? firstDay : per === "last" ? lastDay : shift(lastDay, 1 - +per);
+      const cur = per === "last" ? sum([log[0]]) : between(from, lastDay), list = cur[tab], all = list.length, gone = tab === "gone";
+      const n = Math.round((new Date(lastDay) - new Date(from)) / 864e5) + 1;
+      $("#frPeriod").textContent = per === "last" ? `Обновление ${dayShort(lastDay)}, ${log[0].t.slice(11)}` : `${range(from, lastDay)} · ${n} ${plural(n, "день", "дня", "дней")}`;
+      if (!all) return `<div class="fr-card"><h3>${gone ? "Ничего не ушло" : "Новых квартир нет"}</h3><p>Выберите другой период.</p></div>`;
+      let cmp = "";
+      if ((per === "7" || per === "30") && shift(from, -per) >= firstDay) {
+        const was = between(shift(from, -per), shift(from, -1))[tab].length, d = all - was;
+        cmp = was ? (d ? `На ${Math.round(Math.abs(d) / was * 100)}% ${d > 0 ? "больше" : "меньше"}, чем за предыдущие ${per} дней (${was}).` : `Столько же, сколько за предыдущие ${per} дней.`) : "";
+      }
+      const big = `<div class="fr-hero ${tab}"><span>${gone ? "Ушло из продажи" : "Появилось в продаже"}</span><b>${num(all)}</b><em>${word(all)}</em>${cmp ? `<p>${cmp}</p>` : ""}</div>`;
+      const area = list.reduce((s, x) => s + x.a, 0);
+      const tiles = `<div class="fr-tiles">${per === "last" ? tile(gone ? "Появилось" : "Ушло", num(cur[gone ? "add" : "gone"].length)) : tile("В среднем за день", String(Math.round(all / n * 10) / 10).replace(".", ","))}${tile("Общая площадь", num(area) + " м²")}</div>`;
+      let time = "";
+      if (per !== "last") {
+        const buckets = [], step = per === "7" ? 1 : 7;
+        let a = from;
+        while (a <= lastDay) {
+          const wd = (new Date(a + "T00:00:00Z").getUTCDay() + 6) % 7, b = step === 1 ? a : shift(a, 6 - wd), to = b > lastDay ? lastDay : b;
+          buckets.push([a, to, list.filter((x) => x.t >= a && x.t <= to).length]); a = shift(to, 1);
+        }
+        const top = buckets.slice().sort((x, y) => y[2] - x[2])[0];
+        time = card(step === 1 ? "По дням" : "По неделям", `${step === 1 ? "Самый активный день" : "Самая активная неделя"} — <b>${range(top[0], top[1])}</b>: ${top[2]}.`,
+          cols(buckets.map(([x, y, c]) => [step === 1 || x === y ? dayShort(x) : `${dayShort(x)}<br>${dayShort(y)}`, c])), "wide");
+      }
+      const c = common(list);
+      const rows = list.slice().sort((x, y) => (x.t < y.t ? 1 : x.t > y.t ? -1 : parseInt(x.b, 10) - parseInt(y.b, 10) || x.f - y.f || x.n - y.n)).map((x) => {
+        const text = `<span><b>Блок ${x.b}</b> · ${x.f} этаж · №${x.n}${x.flag ? `<i>${gone ? "бронь" : "снова"}</i>` : ""}</span><small>${roomsLabel(x.r)} · ${fmtArea(x.a)} м² · ${dayShort(x.t)}</small>`;
+        return !gone && state.blocksFree.has(x.b) ? `<li><a href="#/kv/${x.id}">${text}</a></li>` : `<li>${text}</li>`;
+      }).join("");
+      return big + tiles + `<div class="fr-grid">${time}${c.rooms}${c.floors}${c.blocks}${c.lots}${c.hand}</div><details class="fr-box"><summary>Список квартир: ${num(all)}</summary><ul>${rows}</ul></details>`
+        + (gone ? `<p class="fr-note">«Ушло» — проданы или в брони. Если квартира вернулась в продажу, она не считается.</p>` : `<p class="fr-note">«Снова» — квартира уже продавалась раньше и вернулась. Блоки, добавленные на сайт целиком, сюда не входят.</p>`);
+    }
+
+    function stocks() {
+      $("#frPeriod").textContent = `На ${dayShort(lastDay)}, ${log[0].t.slice(11)}`;
+      if (!stock) return `<div class="fr-card"><h3>${fail ? "Не удалось загрузить" : "Считаем…"}</h3><p>${fail ? "Проверьте интернет и откройте вкладку ещё раз." : "Загружаем квартиры всех блоков."}</p></div>`;
+      const all = stock.length, area = stock.reduce((s, x) => s + x.a, 0), c = common(stock), gone = between(shift(lastDay, -29), lastDay).gone;
+      const pace = ROOMS.map(([r, t]) => { const f = (l) => l.filter((x) => Math.min(4, x.r) === r).length, a = f(stock), g = f(gone); return [t, a, g, g ? a / g : 0]; });
+      const max = Math.max(1, ...pace.filter((x) => x[2] >= 5).map((x) => x[3]));
+      const left = `<div class="fr-pace">${pace.map(([t, a, g, m]) => { const ok = g >= 5; return `<div><span><b>${t}</b><em>${ok ? "≈ " + String(Math.round(m * 10) / 10).replace(".", ",") + " мес." : "мало продаж"}</em></span><span class="fr-track"><i style="width:${ok ? m / max * 100 : 0}%"></i></span><small>свободно ${num(a)}, ушло за 30 дней ${g}</small></div>`; }).join("")}</div>`;
+      return `<div class="fr-hero stock"><span>Сейчас в продаже</span><b>${num(all)}</b><em>${word(all)}</em></div><div class="fr-tiles">${tile("Общая площадь", num(area) + " м²")}${tile("Средняя квартира", String(Math.round(area / all * 10) / 10).replace(".", ",") + " м²")}</div>
+        <div class="fr-grid">${c.rooms}${card("На сколько хватит квартир", "Если они будут уходить так же, как за последние 30 дней.", left)}${c.floors}${c.hand}${c.lots}${c.blocks}</div>`;
+    }
     const draw = () => {
-      const one = cur.length === 10, ups = cur === "last" ? [log[0]] : one ? log.filter((u) => day(u) === cur) : log.filter((u) => day(u) >= since(+cur));
-      const { add, gone } = sum(ups);
-      $$("#frChips .chip").forEach((c) => c.classList.toggle("on", c.dataset.fr === cur));
-      const lit = new Set(ups.map(day));
-      $$("#frDays .fr-day").forEach((c) => c.classList.toggle("on", cur !== "30" && lit.has(c.dataset.fr)));
-      $("#frPeriod").textContent = cur === "last" ? `Обновление ${dayShort(log[0].t)}, ${log[0].t.slice(11)}` : one ? `За ${dayShort(cur)}` : `С ${dayShort(ups[ups.length - 1].t)} по ${dayShort(ups[0].t)}`;
-      $("#frAddN").textContent = $("#frAddL").textContent = add.length;
-      $("#frGoneN").textContent = $("#frGoneL").textContent = gone.length;
-      // комнаты
-      const kinds = [[1, "1-комн."], [2, "2-комн."], [3, "3-комн."], [4, "4+ комн."]].map(([r, t]) => {
-        const c = (l) => l.filter((x) => (r === 4 ? x[2] >= 4 : x[2] === r)).length; return { t, a: c(add), g: c(gone) };
-      });
-      const max = Math.max(1, ...kinds.map((x) => Math.max(x.a, x.g)));
-      const bar = (c, n) => `<span class="fr-hb ${c}"><i style="width:${n / max * 86}%"></i><em>${n}</em></span>`;
-      $("#frRooms").innerHTML = kinds.map((x) => `<div class="fr-room"><b>${x.t}</b><div>${bar("add", x.a)}${bar("gone", x.g)}</div></div>`).join("");
-      // домики
-      const m = new Map(), put = (key) => (x) => { const b = parts(x[0]).b; if (!m.has(b)) m.set(b, { add: [], gone: [] }); m.get(b)[key].push(x); };
-      add.forEach(put("add")); gone.forEach(put("gone"));
-      const list = [...m.entries()].sort((x, y) => (y[1].add.length + y[1].gone.length) - (x[1].add.length + x[1].gone.length) || parseInt(x[0], 10) - parseInt(y[0], 10));
-      $("#frBlocksN").textContent = list.length;
-      $("#frHouses").innerHTML = list.map(([b, x]) => `<div class="fr-house" role="img" aria-label="Блок ${b}: появились ${x.add.length}, ушли ${x.gone.length}">${house(b, x.add, x.gone)}<b>Блок ${b}</b><small>${x.add.length ? `<span><i class="dot add"></i>+${x.add.length}</span>` : ""}${x.gone.length ? `<span><i class="dot gone"></i>−${x.gone.length}</span>` : ""}</small></div>`).join("");
-      $("#frHouses").scrollLeft = 0;
-      $("#frAdd").innerHTML = add.map(row("add")).join("") || "<li>Нет</li>";
-      $("#frGone").innerHTML = gone.map(row("gone")).join("") || "<li>Нет</li>";
+      $$("#frTabs button").forEach((c) => { const on = c.dataset.tab === tab; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
+      $$("#frChips .chip").forEach((c) => c.classList.toggle("on", c.dataset.fr === per));
+      $("#frChips").hidden = tab === "stock";
+      $("#frBody").className = "fr-" + tab; $("#frBody").innerHTML = tab === "stock" ? stocks() : moves();
     };
-    let free = 0; state.blocksFree.forEach((n) => { free += n; });
-    $("#frFree").textContent = free.toLocaleString("ru-RU");
-    sec.addEventListener("click", (e) => { const c = e.target.closest("[data-fr]"); if (!c) return; cur = c.dataset.fr; draw(); track("fresh", { budget: cur }); });
+    const loadStock = async () => {
+      if (stock) return;
+      fail = false;
+      const want = [...state.blocksFree.entries()].filter(([b, n]) => n && CFG.blocks[b]).map(([b]) => b);
+      const lists = await Promise.all(want.map((b) => loadBlock(b)));
+      if (lists.some((l) => !l.length)) { fail = true; lists.forEach((l, k) => { if (!l.length) state.loaded.delete(want[k]); }); } else stock = lists.flat();
+      if (tab === "stock") draw();
+    };
+    sec.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-tab]"), c = e.target.closest("[data-fr]");
+      if (t) tab = t.dataset.tab; else if (c) per = c.dataset.fr; else return;
+      draw(); if (tab === "stock") loadStock();
+      track("fresh", { budget: tab + " " + per });
+    });
     draw();
-    const box = $("#frDays"); box.scrollLeft = box.scrollWidth;           // свежие дни справа
   }
   // ---------- поиск сразу во всех блоках ----------
   // Квартиры всех блоков грузятся, когда клиент дошёл до раздела (файлы маленькие). Бюджет — в долларах.

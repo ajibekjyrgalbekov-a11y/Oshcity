@@ -3,7 +3,8 @@
 import json, os
 from datetime import datetime, timedelta
 
-DAYS = 30
+DAYS = 30          # сколько держится метка «новая»
+LOG_DAYS = 400     # сколько хранится история для статистики
 fid = lambda a: f'{a["b"].replace("/", "_")}-{a["p"]}-{a["f"]}-{a["n"]}'
 
 
@@ -26,7 +27,7 @@ def update(old_ids, rows, updated, state, seen):
 
 
 def changes(old_rows, rows, updated, log, seen):
-    """Список обновлений за 30 дней: add — появились [id, м², комнат, снова], gone — ушли [id, м², комнат, 1 если бронь]."""
+    """История обновлений: add — появились [id, м², комнат, снова], gone — ушли [id, м², комнат, 1 если бронь]."""
     old, cur = {fid(a): a for a in old_rows if a["s"] == "free"}, {fid(a): a for a in rows if a["s"] == "free"}
     hold = {fid(a) for a in rows if a["s"] != "free"}
     blk = lambda i: i.split("-")[0]
@@ -40,7 +41,7 @@ def changes(old_rows, rows, updated, log, seen):
         log.insert(0, {"t": updated,
                        "add": [[i, cur[i]["a"], cur[i]["r"], 1 if i in seen else 0] for i in sorted(add, key=order)],
                        "gone": [[i, old[i]["a"], old[i]["r"], 1 if i in hold else 0] for i in sorted(gone, key=order)]})
-    edge = (datetime.strptime(updated, "%Y-%m-%d %H:%M") - timedelta(days=DAYS)).strftime("%Y-%m-%d %H:%M")
+    edge = (datetime.strptime(updated, "%Y-%m-%d %H:%M") - timedelta(days=LOG_DAYS)).strftime("%Y-%m-%d %H:%M")
     return [u for u in log if u["t"] >= edge]
 
 
