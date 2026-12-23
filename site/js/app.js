@@ -113,6 +113,7 @@
     state.byBlockPos = plans.byBlockPos || {};
     state.lots = plans.lots || {};
     state.updated = index.updated;
+    if (!LITE) state.fresh = await fetch("data/new.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d) => (d && d.flats) || {}).catch(() => ({}));
     if (!LITE) state.sun = await fetch("data/sun.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     // блок → сколько свободных (старый формат — просто список блоков)
     if (Array.isArray(index.blocks)) index.blocks.forEach((b) => state.blocksFree.set(b, 0));
@@ -893,7 +894,8 @@
       <div class="card-plan">
         ${a.layout ? `<img loading="lazy" decoding="async" src="${a.layout.realThumb || a.layout.thumb || a.layout.img}" alt="Планировка ${fmtArea(a.a)} м²" width="${a.layout.rw || a.layout.w}" height="${a.layout.rh || a.layout.h}">` : `<span class="card-meta">Планировка по запросу</span>`}
         <span class="card-tag">${roomsLabel(a.r)}</span>
-        ${cheapest ? `<span class="card-tag cheap">лучшая цена</span>` : a.new ? `<span class="card-tag cheap">новинка</span>` : ""}
+        ${cheapest ? `<span class="card-tag cheap">лучшая цена</span>` : ""}
+        ${freshOf(a) ? `<span class="card-tag fresh">🆕 ${dayShort(freshOf(a)[0])}${freshOf(a)[1] ? " · снова" : ""}</span>` : ""}
         <button class="fav-btn ${state.fav.includes(a.id) ? "on" : ""}" data-fav="${a.id}" aria-label="${state.fav.includes(a.id) ? "Убрать из избранного" : "В избранное"}" aria-pressed="${state.fav.includes(a.id)}">
           <svg class="ico"><use href="#i-heart"/></svg></button>
         <button class="cmp-btn ${on ? "on" : ""}" data-cmp="${a.id}" aria-label="${on ? "Убрать из сравнения" : "Добавить к сравнению"}" aria-pressed="${on}">
@@ -1143,6 +1145,7 @@
           <p class="eyebrow" style="margin:0">${blockName(a.b)} · лот ${CFG.blocks[a.b].lot}</p>
           <h3 id="sheetTitle">${roomsLabel(a.r)} квартира ${fmtArea(a.a)} м²</h3>
           <p>${a.f} этаж · подъезд ${a.p} · квартира №${a.n}</p>
+          ${freshOf(a) ? `<p class="fresh-line">🆕 ${freshOf(a)[1] ? "Снова в продаже" : "Появилась в продаже"} ${dayShort(freshOf(a)[0])}</p>` : ""}
         </div>
         <div style="margin-top:14px">
           ${lay ? `<div class="tabs" role="tablist"><button class="on" data-tab="draw" role="tab">Чертёж</button>${lay.reno ? `<button data-tab="reno" role="tab">✨ С ремонтом</button>` : ""}${fp ? `<button data-tab="floor" role="tab">На этаже</button>` : ""}${lay.real ? `<button data-tab="plan" role="tab">Планировка</button>` : ""}</div>` : ""}
@@ -1482,6 +1485,45 @@
 
   // ---------- калькулятор ----------
   // Калькулятор: сначала срок сдачи (у каждой группы блоков свои условия), потом квартира, этаж и взнос
+  // ---------- новые в продаже (data/new.json: когда квартира появилась; export/fresh.py) ----------
+  const freshOf = (a) => (state.fresh || {})[a.id];
+  const dayShort = (d) => `${d.slice(8, 10)}.${d.slice(5, 7)}`;
+  function bindFresh() {
+    const sec = $("#fresh"), all = Object.entries(state.fresh || {}).filter(([id]) => CFG.blocks[blockOf(id)] && state.blocksFree.has(blockOf(id)));
+    if (LITE || !sec || !all.length) { if (sec) sec.hidden = true; return; }
+    const last = all.reduce((m, [, v]) => (v[0].slice(0, 10) > m ? v[0].slice(0, 10) : m), "");
+    const ago = (n) => new Date(Date.now() - n * 864e5 + 216e5).toISOString().slice(0, 10);
+    const P = [["last", `${dayShort(last)}`, (d) => d.slice(0, 10) === last], ["week", "За 7 дней", (d) => d.slice(0, 10) > ago(7)], ["month", "За 30 дней", () => true]]
+      .map(([k, t, f]) => ({ k, t, ids: all.filter(([, v]) => f(v[0])) })).filter((p) => p.ids.length);
+    let cur = P[0], shown = 0;
+    const step = (first) => (first && matchMedia("(max-width: 700px)").matches ? 3 : 12);   // на телефоне сначала три, чтобы до поиска было близко
+    const draw = async (reset) => {
+      const p = cur, list = p.ids;
+      if (reset) { shown = 0; $("#frCards").innerHTML = `<div class="empty">Загружаем…</div>`; }
+      await loadBlocksFor(list.map(([id]) => id));
+      if (p !== cur) return;
+      const flats = list.map(([id]) => state.byId.get(id)).filter(Boolean)
+        .sort((x, y) => (freshOf(y)[0] > freshOf(x)[0] ? 1 : freshOf(y)[0] < freshOf(x)[0] ? -1 : parseInt(x.b, 10) - parseInt(y.b, 10) || x.f - y.f));
+      const blocks = [...new Set(flats.map((a) => a.b))].sort((x, y) => parseInt(x, 10) - parseInt(y, 10));
+      $("#frCount").textContent = `${flats.length} ${plural(flats.length, "квартира", "квартиры", "квартир")}. Блоки: ${blocks.join(", ")}`;
+      if (reset) $("#frCards").innerHTML = "";
+      $("#frCards").insertAdjacentHTML("beforeend", flats.slice(shown, shown + step(reset)).map(cardHtml).join(""));
+      shown += step(reset); $("#frMore").hidden = shown >= flats.length;
+    };
+    $("#frChips").innerHTML = P.map((p, i) => `<button type="button" class="chip${i ? "" : " on"}" data-fresh="${p.k}">${p.t} · ${p.ids.length}</button>`).join("");
+    $("#frChips").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-fresh]"); if (!b) return;
+      $$("#frChips .chip").forEach((x) => x.classList.toggle("on", x === b));
+      cur = P.find((p) => p.k === b.dataset.fresh); draw(true); track("fresh", { budget: cur.k });
+    });
+    $("#frMore").addEventListener("click", () => draw(false));
+    $("#frCards").addEventListener("click", (e) => {
+      const cmp = e.target.closest("[data-cmp]"); if (cmp) { e.stopPropagation(); toggleCmp(cmp.dataset.cmp); return; }
+      const fav = e.target.closest("[data-fav]"); if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
+      const card = e.target.closest(".card"); if (card) location.hash = `#/kv/${card.dataset.id}`;
+    });
+    draw(true);
+  }
   // ---------- поиск сразу во всех блоках ----------
   // Квартиры всех блоков грузятся, когда клиент дошёл до раздела (файлы маленькие). Бюджет — в долларах.
   function bindFind() {
@@ -1758,6 +1800,7 @@
     state.cmp = state.cmp.filter((id) => state.byId.has(id));
     renderGenplan();
     bindFilters();
+    bindFresh();
     bindFind();
     bindSheet();
     bindZoom();

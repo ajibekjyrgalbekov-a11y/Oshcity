@@ -1166,3 +1166,9 @@ html.big .infra li span, html.big .infra li b { font-size: 18px; } html.big .inf
 .fp-wrap img.swap { opacity: 0; transform: scale(.96); }
 @media (prefers-reduced-motion: reduce) { .fp-wrap img { transition: none; } }
 
+
+/* новые в продаже */
+#fresh { padding-bottom: 24px; } #frChips { flex-wrap: wrap; margin-bottom: 4px; }
+.card-tag.fresh { top: auto; bottom: 10px; left: 10px; right: auto; background: #0d3326; color: #fff; }
+.fresh-line { font-weight: 700; color: #1c7a4c !important; }
+.lite #fresh { display: none !important; }

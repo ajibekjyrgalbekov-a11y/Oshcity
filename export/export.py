@@ -332,6 +332,11 @@ def export_installments(ci=False):
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, OUT)
+    try:                                       # раздел «Новые в продаже»; сбой не мешает обновлению
+        import fresh
+        fresh.write(ROOT, {fresh.fid(a) for a in prev if a["s"] == "free"}, rows, data["updated"])
+    except Exception as exc:
+        print(f"::warning::new.json not updated: {type(exc).__name__}: {str(exc)[:300]}", flush=True)
     write_site_data(rows, data["updated"])
     log(f"OK: свободных {free}, бронь {len(rows) - free}, ушло с продажи {sold}, новых {sum(1 for a in rows if a.get('new'))}")
     return True
