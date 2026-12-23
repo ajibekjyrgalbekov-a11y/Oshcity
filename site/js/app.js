@@ -831,7 +831,7 @@
     // подсказка под этажами: для новых лотов — их условия вместо цен по этажам
     const tid = CFG.blocks[b].terms, tt = tid && CFG.terms[tid];
     $("#floorNote").textContent = LITE ? "" : tt && tt.ask ? "цену и условия оплаты уточняйте у менеджера" : !tt ? "до 13 этажа — 92 400 сом/м², с 14 этажа — 88 000 сом/м²"
-      : tt.plans ? `наличными — $${tt.cashUsd}/м²; рассрочка ${tt.months} мес.: взнос от ${fmt(tt.plans[0].down)} сом — $${tt.plans[0].usd}/м². 1–${tt.cashOnly.maxRooms}-комн. до ${tt.cashOnly.maxFloor} этажа — только наличными${tt.roomUsd ? Object.entries(tt.roomUsd).map(([r, p]) => `. ${r}-комн. в рассрочку — $${p}/м² при любом взносе`).join("") : ""}`
+      : tt.plans ? `наличными — $${tt.cashUsd}/м²; рассрочка ${tt.months} мес.: взнос от ${fmt(tt.plans[0].down)} сом — $${tt.plans[0].usd}/м². 1–${tt.cashOnly.maxRooms}-комн.: с ${tt.cashOnly.maxFloor + 1} этажа — в рассрочку, до ${tt.cashOnly.maxFloor} этажа — только наличными${tt.roomUsd ? Object.entries(tt.roomUsd).map(([r, p]) => `. ${r}-комн. в рассрочку — $${p}/м² при любом взносе`).join("") : ""}`
       : `только наличными — $${tt.cashUsd}/м² (${fmt(tt.cashUsd * CFG.usdRate)} сом)`;
     $("#blockFree").textContent = (n && LITE ? "Есть свободные квартиры" : n ? `Свободно ${n} ${plural(n, "квартира", "квартиры", "квартир")}` : "") + (hv ? ` · сдача ${hv}` : "");
     $("#flatsPick").hidden = true; $("#flatsBlock").hidden = false;
