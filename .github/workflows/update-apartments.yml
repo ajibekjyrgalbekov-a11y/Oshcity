@@ -1,10 +1,15 @@
 name: Обновить квартиры
-# Сам каждые 10 минут с 8:00 до 21:00 по Бишкеку (GitHub иногда опаздывает) или вручную: Actions → «Обновить квартиры» → Run workflow.
+# Сам каждые 10 минут с 8:00 до 21:00 по Бишкеку (расписание GitHub опаздывает на часы, поэтому основной запуск — таймер google/timer.gs) или вручную: Actions → «Обновить квартиры» → Run workflow.
 # О новых квартирах сразу пишет в Telegram (секреты TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID).
 # Изменение экспортёра коммерции также запускает проверочную выгрузку.
 # Публикация уже закоммиченных файлов — отдельный workflow «Публикация сайта».
 on:
   workflow_dispatch:
+    inputs:
+      auto:
+        description: "Запуск таймером: публиковать, только если что-то изменилось"
+        type: boolean
+        default: false
   schedule:
     - cron: '3-59/10 2-14 * * *'   # время UTC: 8:03–20:53 по Бишкеку
   push:
@@ -45,7 +50,7 @@ jobs:
       - name: Проверить, есть ли что публиковать
         id: check
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ] || python -X utf8 export/changed.py; then echo "publish=yes" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ github.event_name }}" != "schedule" -a "${{ inputs.auto }}" != "true" ] || python -X utf8 export/changed.py; then echo "publish=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Сохранить изменения
         if: steps.check.outputs.publish == 'yes'
         run: |
