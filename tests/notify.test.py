@@ -16,4 +16,7 @@ m, _ = notify.build(t, {"t": "2026-12-29 13:46", "blocks": ["45"], "skipped": []
 assert len(m) == 1 and "Блок 152: 9 кв." in m[0], m                          # целый блок
 put("export/skipped.json", {"200": 40})
 assert "Блок 200" in notify.build(t, s, now)[0][0]
+k = "1234567890:" + "Ab_-9" * 7                                               # выдуманный токен
+for x in (k, k[:30] + "\n" + k[30:], "API:\n" + k + "\nKeep your token", "HTTP API: " + k): assert notify.find_token(x) == k, x
+assert notify.find_token("Baaase_bot") == ""
 print("OK"); print(m[0])

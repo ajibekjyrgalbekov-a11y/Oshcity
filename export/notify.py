@@ -83,10 +83,19 @@ def api(token, method, **data):
     raise RuntimeError(why)
 
 
+def find_token(text):
+    """Токен из секрета, даже если вместе с ним вставили пробелы, перенос строки или всё сообщение BotFather."""
+    m = re.search(r"\d{6,}:[A-Za-z0-9_-]{35}(?![A-Za-z0-9_-])", text) or re.search(r"\d{6,}:[A-Za-z0-9_-]{35}", re.sub(r"\s+", "", text))
+    return m.group() if m else ""
+
+
 def main():
     token, chat = (os.environ.get(k, "").strip() for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"))
     if not token:
         print("Telegram ещё не подключён"); return
+    token = find_token(token)
+    if not token:
+        print("::warning::Telegram: в секрете TELEGRAM_BOT_TOKEN нет токена вида 123456:ABC..."); return
     try:
         if not chat:
             ids = {u["message"]["chat"]["id"] for u in api(token, "getUpdates")
