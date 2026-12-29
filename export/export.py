@@ -287,7 +287,7 @@ def export_installments(ci=False):
         return False
     with _playwright() as p:
         if ci:
-            browser = p.chromium.launch(headless=True)
+            browser = p.chromium.launch(headless=True, channel=os.environ.get("BROWSER_CHANNEL") or None)
             ctx = browser.new_context()
             page = ctx.new_page()
             if not ci_login(page):

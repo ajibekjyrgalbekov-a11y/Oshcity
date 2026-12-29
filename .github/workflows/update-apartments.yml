@@ -25,6 +25,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15   # зависшая проверка не держит очередь
     environment:
       name: github-pages
       url: ${{ steps.first-deploy.outputs.page_url || steps.deployment.outputs.page_url }}
@@ -36,10 +37,13 @@ jobs:
         with:
           python-version: "3.11"
       - name: Установить браузер
+        timeout-minutes: 4
         run: |
-          pip install playwright==1.64.0
-          python -m playwright install --with-deps chromium
+          timeout 60 pip install -q playwright==1.64.0 || timeout 90 pip install -q playwright==1.64.0
+          # на сервере уже есть Chrome: ничего не скачиваем, скачивание иногда зависало
+          if google-chrome --version; then echo "BROWSER_CHANNEL=chrome" >> "$GITHUB_ENV"; else python -m playwright install --with-deps chromium; fi
       - name: Выгрузить квартиры из базы
+        timeout-minutes: 8
         env:
           BASE_EMAIL: ${{ secrets.BASE_EMAIL }}
           BASE_PASSWORD: ${{ secrets.BASE_PASSWORD }}
