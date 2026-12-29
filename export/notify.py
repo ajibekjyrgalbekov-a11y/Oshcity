@@ -22,8 +22,16 @@ def flat_line(item, site):
     i, area, rooms, again = item
     b, p, f, n = i.split("-", 3)
     size = f"{area:g}".replace(".", ",")
-    return (f'• Блок {b.replace("_", "/")}, {f} этаж, №{n}: {rooms}-комн., {size} м²' + (" (снова)" if again else "")
+    return (f'• Блок {b.replace("_", "/")}, {f} этаж, №{n}: {rooms}-комн., {size} м²' + (" (вернулась в продажу)" if again else "")
             + f"\n{site}/#/kv/{i}")
+
+
+def blocks_2030(cfg):
+    """Блоки со сдачей в 2030 году: у них в config.js нет своих условий (terms), действует baseHandover."""
+    if "2030" not in (re.search(r'baseHandover:\s*"([^"]*)"', cfg) or [0, ""])[1]:
+        return set()
+    part = cfg.split("blocks:", 1)[1].split("layouts:", 1)[0]
+    return {b for b, body in re.findall(r'"([\d/]+)"\s*:\s*\{([^}]*)', part) if "terms:" not in body}
 
 
 def build(root, state, now):
@@ -42,7 +50,18 @@ def build(root, state, now):
         for a in u["add"]:
             if a[0] in free and a[0] not in had:
                 had.add(a[0]); items.append(a)
-    lines = [flat_line(a, site) for a in items]
+    first = blocks_2030(cfg)                             # эти квартиры ждут клиенты: отдельным сообщением и первыми
+    name = lambda a: a[0].split("-")[0].replace("_", "/")
+    if state:                                            # в блоке 2030 года не было свободных, и вышло сразу много
+        for b in blocks:
+            if b in first and b not in state.get("blocks", []):
+                for x in load(root, f'site/data/blocks/{b.replace("/", "_")}.json', {}).get("apartments", []):
+                    i = f'{b.replace("/", "_")}-{x["p"]}-{x["f"]}-{x["n"]}'
+                    if i not in had:
+                        had.add(i); items.append([i, x["a"], x["r"], 0])
+    hot = [flat_line(a, site) for a in items if name(a) in first]
+    lines = [flat_line(a, site) for a in items if name(a) not in first]
+    rest = len(lines)
     if state:                                            # целый блок вышел в продажу
         named = {a[0].split("-")[0].replace("_", "/") for a in items}
         extra = [f"• Блок {b}: {n} кв. вышел в продажу целиком" for b, n in blocks.items()
@@ -52,12 +71,15 @@ def build(root, state, now):
         lines = extra + lines
     msgs = []
     if not state:
-        msgs.append("✅ Уведомления о новых квартирах включены." + ("" if lines else " Новых квартир пока нет."))
-    if lines:
-        cur = "🆕 Новое в продаже, Ош Сити" + (f": {len(items)} кв." if items else "")
-        for l in lines:
+        msgs.append("✅ Уведомления о новых квартирах включены." + ("" if lines or hot else " Новых квартир пока нет."))
+    for mark, title, part in (("🔥", f"СДАЧА 2030 ГОД: {len(hot)} кв.", hot),
+                              ("🆕", "Новое в продаже, Ош Сити" + (f": {rest} кв." if rest else ""), lines)):
+        if not part:
+            continue
+        cur = f"{mark} {title}"
+        for l in part:
             if len(cur) + len(l) > LIMIT:
-                msgs.append(cur); cur = "🆕 Продолжение"
+                msgs.append(cur); cur = f"{mark} Продолжение"
             cur += "\n\n" + l
         msgs.append(cur)
     t = max([since] + [u["t"] for u in entries])

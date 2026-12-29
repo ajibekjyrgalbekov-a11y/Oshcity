@@ -1,5 +1,5 @@
 name: Обновить квартиры
-# Сам каждые 10 минут с 8:00 до 21:00 по Бишкеку (расписание GitHub опаздывает на часы, поэтому основной запуск — таймер google/timer.gs) или вручную: Actions → «Обновить квартиры» → Run workflow.
+# Сам каждые 5 минут с 8:00 до 21:00 по Бишкеку (расписание GitHub опаздывает на часы, поэтому основной запуск — таймер google/timer.gs) или вручную: Actions → «Обновить квартиры» → Run workflow.
 # О новых квартирах сразу пишет в Telegram (секреты TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID).
 # Изменение экспортёра коммерции также запускает проверочную выгрузку.
 # Публикация уже закоммиченных файлов — отдельный workflow «Публикация сайта».
@@ -43,6 +43,7 @@ jobs:
         env:
           BASE_EMAIL: ${{ secrets.BASE_EMAIL }}
           BASE_PASSWORD: ${{ secrets.BASE_PASSWORD }}
+          AUTO: ${{ github.event_name == 'schedule' || inputs.auto == true }}
         run: python -X utf8 export/export.py --ci
       - name: Сообщить о новых квартирах в Telegram
         if: always()   # и при сбое базы: через 2 часа придёт предупреждение

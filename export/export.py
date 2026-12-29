@@ -267,6 +267,18 @@ def previous_rows():
     return rows
 
 
+def side_data_fresh(minutes=55):
+    """При запуске таймером Бишкек и коммерцию обновляем раз в час, чтобы новые квартиры Оша находились быстрее."""
+    if os.environ.get("AUTO") != "true":
+        return False
+    try:
+        stamp = json.load(open(os.path.join(SITE_DATA, "commercial.json"), encoding="utf-8"))["updated"]
+        t = datetime.datetime.strptime(stamp, "%Y-%m-%d %H:%M").replace(tzinfo=BISHKEK)
+        return datetime.timedelta(0) <= now_local() - t < datetime.timedelta(minutes=minutes)
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 def export_installments(ci=False):
     """Обновить Ош и Бишкек из базы. True — запись сделана (или список Оша сознательно оставлен)."""
     blocks = my_blocks()
@@ -291,15 +303,18 @@ def export_installments(ci=False):
             return False
         payload = page.evaluate(SCRAPE_JS, blocks)
         from projects import export_projects, fetch_failed
+        quick = side_data_fresh()
         try:
-            export_projects(page, ROOT, now_local().strftime("%Y-%m-%d %H:%M"))
+            if not quick:
+                export_projects(page, ROOT, now_local().strftime("%Y-%m-%d %H:%M"))
         except Exception as exc:
             # Один сбой записи файла не должен отменять уже собранный список Оша.
             print(f"::warning::Bishkek export stopped: {type(exc).__name__}: {str(exc)[:1500]}", flush=True)
         try:
-            from commercial import export_commercial
-            count = export_commercial(page, ROOT, now_local().strftime("%Y-%m-%d %H:%M"))
-            log(f"Commercial rooms available: {count}")
+            if not quick:
+                from commercial import export_commercial
+                count = export_commercial(page, ROOT, now_local().strftime("%Y-%m-%d %H:%M"))
+                log(f"Commercial rooms available: {count}")
         except Exception as exc:
             print(f"::warning::Commercial inventory retained: {type(exc).__name__}: {str(exc)[:500]}", flush=True)
         ctx.close()
