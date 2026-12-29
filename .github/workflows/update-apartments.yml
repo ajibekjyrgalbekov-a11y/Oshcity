@@ -1,9 +1,12 @@
 name: Обновить квартиры
-# Только вручную: GitHub → Actions → «Обновить квартиры» → Run workflow.
+# Сам каждые 10 минут с 8:00 до 21:00 по Бишкеку (GitHub иногда опаздывает) или вручную: Actions → «Обновить квартиры» → Run workflow.
+# О новых квартирах сразу пишет в Telegram (секреты TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID).
 # Изменение экспортёра коммерции также запускает проверочную выгрузку.
 # Публикация уже закоммиченных файлов — отдельный workflow «Публикация сайта».
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '3-59/10 2-14 * * *'   # время UTC: 8:03–20:53 по Бишкеку
   push:
     branches: [main]
     paths: ['export/commercial.py']
@@ -34,11 +37,22 @@ jobs:
           BASE_EMAIL: ${{ secrets.BASE_EMAIL }}
           BASE_PASSWORD: ${{ secrets.BASE_PASSWORD }}
         run: python -X utf8 export/export.py --ci
+      - name: Сообщить о новых квартирах в Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -X utf8 export/notify.py
+      - name: Проверить, есть ли что публиковать
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || python -X utf8 export/changed.py; then echo "publish=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Сохранить изменения
+        if: steps.check.outputs.publish == 'yes'
         run: |
           git config user.name "oshcity-bot"
           git config user.email "oshcity-bot@users.noreply.github.com"
           git add -A site/data site/kv export/seen.json
+          if [ -f export/notified.json ]; then git add export/notified.json; fi
           git reset -q site/data/updated.json
           if git diff --cached --quiet; then echo "Без изменений"; exit 0; fi
           printf '%s\n' "{\"text\":\"$(TZ=Asia/Bishkek date +%d.%m.%Y,\ %H:%M)\"}" > site/data/updated.json
@@ -52,10 +66,13 @@ jobs:
           # сайт всё равно обновим ниже, а в репозиторий данные попадут при следующем запуске
           echo "::warning::Не удалось сохранить данные в репозиторий (сбой GitHub), сайт обновляется без сохранения"
       - uses: actions/configure-pages@v5
+        if: steps.check.outputs.publish == 'yes'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.publish == 'yes'
         with:
           path: site
       - id: first-deploy
+        if: steps.check.outputs.publish == 'yes'
         continue-on-error: true
         uses: actions/deploy-pages@v4
       - name: Подождать доступности файлов публикации

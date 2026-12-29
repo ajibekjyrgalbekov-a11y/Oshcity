@@ -17,3 +17,4 @@ export/apartments.json
 *.mov
 *.MOV
 videos/
+export/skipped.json

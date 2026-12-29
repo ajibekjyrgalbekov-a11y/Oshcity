@@ -311,6 +311,8 @@ def export_installments(ci=False):
         return True
     rows = payload.get("rows") or []
     skipped = payload.get("skipped") or {}
+    with open(os.path.join(ROOT, "export", "skipped.json"), "w", encoding="utf-8") as f:   # для notify.py, в git не попадает
+        json.dump(skipped, f, ensure_ascii=False)
     if skipped:
         text = ", ".join(f"{b} ({n})" for b, n in sorted(skipped.items()))
         log(f"ПРЕДУПРЕЖДЕНИЕ: есть свободные квартиры в блоках, которых нет в config.js: {text}")
