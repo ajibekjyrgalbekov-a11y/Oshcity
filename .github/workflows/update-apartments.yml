@@ -45,6 +45,7 @@ jobs:
           BASE_PASSWORD: ${{ secrets.BASE_PASSWORD }}
         run: python -X utf8 export/export.py --ci
       - name: Сообщить о новых квартирах в Telegram
+        if: always()   # и при сбое базы: через 2 часа придёт предупреждение
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

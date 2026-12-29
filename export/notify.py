@@ -89,6 +89,12 @@ def find_token(text):
     return m.group() if m else ""
 
 
+def stale(updated, now):
+    """Пора ли предупредить: база не читается 2 часа. Одно сообщение на 120-й минуте и одно утром в 10:00."""
+    age = (now.replace(tzinfo=None) - datetime.datetime.strptime(updated, "%Y-%m-%d %H:%M")).total_seconds() / 60
+    return age >= 120 and (age < 130 and now.hour >= 10 or now.hour == 10 and now.minute < 10)
+
+
 def main():
     token, chat = (os.environ.get(k, "").strip() for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"))
     if not token:
@@ -104,6 +110,10 @@ def main():
                 api(token, "sendMessage", chat_id=c, text=f"Номер вашего чата: {c}\nВнесите его на GitHub в секрет TELEGRAM_CHAT_ID.")
             print("Нет TELEGRAM_CHAT_ID; номер чата отправлен" if ids else "Нет TELEGRAM_CHAT_ID; напишите боту /start"); return
         now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=6)))
+        updated = load(ROOT, "site/data/index.json", {}).get("updated", "")
+        if updated and stale(updated, now):
+            api(token, "sendMessage", chat_id=chat, text=f"⚠️ Не получается проверить базу, последняя удачная проверка: {updated}. "
+                "Новые квартиры пока смотрите в базе сами.")
         msgs, state = build(ROOT, load(ROOT, "export/notified.json", {}), now)
         for m in msgs:
             api(token, "sendMessage", chat_id=chat, text=m, disable_web_page_preview=True)

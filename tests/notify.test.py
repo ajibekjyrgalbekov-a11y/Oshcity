@@ -19,4 +19,7 @@ assert "Блок 200" in notify.build(t, s, now)[0][0]
 k = "1234567890:" + "Ab_-9" * 7                                               # выдуманный токен
 for x in (k, k[:30] + "\n" + k[30:], "API:\n" + k + "\nKeep your token", "HTTP API: " + k): assert notify.find_token(x) == k, x
 assert notify.find_token("Baaase_bot") == ""
+d = lambda h, m: datetime.datetime(2026, 12, 29, h, m)
+assert notify.stale("2026-12-29 13:00", d(15, 4)) and not notify.stale("2026-12-29 13:00", d(15, 14)) and not notify.stale("2026-12-29 14:00", d(15, 4))
+assert not notify.stale("2026-12-28 20:58", d(8, 5)) and notify.stale("2026-12-28 20:58", d(10, 5))
 print("OK"); print(m[0])
