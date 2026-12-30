@@ -1,4 +1,4 @@
-/** Таймер Google Apps Script: каждые 5 минут с 8:00 до 21:00 по Бишкеку запускает на GitHub «Обновить квартиры».
+/** Таймер Google Apps Script: каждые 5 минут круглосуточно запускает на GitHub «Обновить квартиры».
  *  Ключ GitHub (fine-grained, только репозиторий Oshcity, право Actions: Read and write) хранится
  *  в Настройки проекта → Свойства скрипта → GITHUB_TOKEN. В код его не вписывать: репозиторий открытый.
  *  Один раз запустить install(). */
@@ -13,8 +13,7 @@ function install() {
 }
 
 function tick() {
-  var hour = Number(Utilities.formatDate(new Date(), 'Asia/Bishkek', 'H'));
-  if (hour >= 8 && hour < 21) run_();
+  run_();
 }
 
 function run_() {

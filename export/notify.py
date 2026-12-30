@@ -114,7 +114,7 @@ def find_token(text):
 def stale(updated, now):
     """Пора ли предупредить: база не читается 2 часа. Одно сообщение на 120-й минуте и одно утром в 10:00."""
     age = (now.replace(tzinfo=None) - datetime.datetime.strptime(updated, "%Y-%m-%d %H:%M")).total_seconds() / 60
-    return age >= 120 and (age < 130 and now.hour >= 10 or now.hour == 10 and now.minute < 10)
+    return age >= 120 and (age < 130 or now.hour == 10 and now.minute < 10)
 
 
 def main():
